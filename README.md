@@ -17,6 +17,7 @@ A reproducible director layer for building coherent one-minute narrative videos 
 | Complex one-minute director preview | Pass | 26 shots, 1440 frames, 60 s | Draft assembled at 640×352; first pass took 317.16 s, then only rejected shots were repaired |
 | Portrait live-action thriller | Technical pass / quality fail | 24 shots, exact 1440 frames | Identity and direction held, but too many scripted actions failed; selective repair remains in progress |
 | Portrait watercolor fantasy | Director preview conditional | 24 shots, exact 60 s | 23 pass, 1 choreography downgrade, 0 reject after seven shot-level repairs |
+| End-to-end ComfyUI workbench | Pass | 7 visible stages, 24-shot compiler | Editable story/asset/shot JSON, anchor jobs, H3 queueing, state ledger, EDL and run status are available inside the 8188 instance |
 
 The selected 60-second director preview and its review sheet are checked in as experiment evidence:
 
@@ -92,6 +93,7 @@ A watercolor girl and an origami fox chase one glowing seed up a vertical paper 
 project*/                 story bibles, asset registries, shot manifests
 production/               state ledgers, EDLs, API workflows, anchor jobs
 workflows/ui/              importable ComfyUI workflow canvases
+custom_nodes/              end-to-end workbench nodes, routes and UI
 tools/                     compilers, validators, render/review utilities
 assets/                    experiment anchor and review assets
 runs/                      selected small experiment outputs and evidence
@@ -101,6 +103,19 @@ PERFORMANCE_ARCHITECTURE.md
 ```
 
 ## Quick start
+
+### 0. Install the end-to-end workbench
+
+Link both custom-node packages into ComfyUI, set the project root, and copy the explanatory canvas into the user's workflow directory:
+
+```bash
+ln -s /path/to/h3-director-comfyui/vendor/ComfyUI_MiniMaxH3_Director /path/to/ComfyUI/custom_nodes/ComfyUI_MiniMaxH3_Director
+ln -s /path/to/h3-director-comfyui/custom_nodes/ComfyUI_H3DirectorWorkbench /path/to/ComfyUI/custom_nodes/ComfyUI_H3DirectorWorkbench
+export H3_DIRECTOR_PROJECT_ROOT=/path/to/h3-director-comfyui
+cp workflows/ui/H3D_END_TO_END_DIRECTOR_WORKBENCH.json /path/to/ComfyUI/user/default/workflows/
+```
+
+Restart ComfyUI, open `http://127.0.0.1:8188`, and load `H3D_END_TO_END_DIRECTOR_WORKBENCH` from Workflows. The purple **H3 Director** button opens `http://127.0.0.1:8188/h3d/workbench`, where the two 60-second presets can be edited and compiled. A successful compile creates six anchor jobs plus the H3 API workflow, 24-shot state ledger, and EDL under `workbench_runs/`. Queue anchors first, inspect them, and only then queue the 24-shot Draft.
 
 ### 1. Requirements
 

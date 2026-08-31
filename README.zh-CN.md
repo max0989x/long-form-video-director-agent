@@ -17,6 +17,7 @@
 | 复杂一分钟导演预览 | 通过 | 26镜，1440帧，60秒 | 640×352 Draft首轮317.16秒，之后只返工拒绝镜头 |
 | 竖屏写实悬疑 | 技术通过 / 质量失败 | 24镜，精确1440帧 | 人物身份与方向稳定，但大量剧本动作失败，继续选择性返工 |
 | 竖屏水彩幻想 | 导演预览条件通过 | 24镜，精确60秒 | 7个失败镜头局部返工后，23通过、1编舞降级、0拒绝 |
+| ComfyUI端到端导演台 | 通过 | 7层可视流程、24镜编译器 | 在8188内编辑故事/资产/分镜JSON，生成锚图任务、H3队列、状态账本、EDL并追踪运行状态 |
 
 [查看当前选定的一分钟导演预览](runs/EXP-0017-SELECTED/H3D_v5_60S_SELECTED_PREVIEW.mp4)
 
@@ -78,6 +79,7 @@
 project*/                 故事圣经、资产注册表、分镜清单
 production/               状态台账、EDL、API工作流、锚点任务
 workflows/ui/              可直接导入ComfyUI的可视化工作流
+custom_nodes/              端到端导演台节点、接口与界面
 tools/                     编译、验证、渲染和审片工具
 assets/                    实验锚图与评审资产
 runs/                      精选实验结果和审计证据
@@ -94,6 +96,17 @@ cd h3-director-comfyui
 python -m pip install -r requirements.txt
 python tools/validate_portrait_cases.py
 ```
+
+把两个自定义节点包链接到 ComfyUI，并安装可解释流程画布：
+
+```bash
+ln -s /path/to/h3-director-comfyui/vendor/ComfyUI_MiniMaxH3_Director /path/to/ComfyUI/custom_nodes/ComfyUI_MiniMaxH3_Director
+ln -s /path/to/h3-director-comfyui/custom_nodes/ComfyUI_H3DirectorWorkbench /path/to/ComfyUI/custom_nodes/ComfyUI_H3DirectorWorkbench
+export H3_DIRECTOR_PROJECT_ROOT=/path/to/h3-director-comfyui
+cp workflows/ui/H3D_END_TO_END_DIRECTOR_WORKBENCH.json /path/to/ComfyUI/user/default/workflows/
+```
+
+重启 ComfyUI 后，从“工作流”加载 `H3D_END_TO_END_DIRECTOR_WORKBENCH`。右上角紫色 **H3 Director** 按钮会打开 `http://127.0.0.1:8188/h3d/workbench`；可编辑两个成熟60秒预设的 Story Bible、Asset Registry 与 Shot Manifest。编译成功后会在 `workbench_runs/` 生成6个锚图任务、H3 API workflow、24镜状态账本和EDL。正确顺序是先排队并检查锚图，再运行24镜Draft。
 
 验证输出应包含 `"status": "passed"`，两个案例各24镜、1440目标帧、60秒和6个生产锚点。
 

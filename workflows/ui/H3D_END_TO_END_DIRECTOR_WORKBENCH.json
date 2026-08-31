@@ -1,0 +1,588 @@
+{
+  "id": "h3-director-end-to-end-workbench",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "H3DirectorProjectInput",
+      "pos": [
+        -1700,
+        -120
+      ],
+      "size": [
+        430,
+        300
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preset",
+          "localized_name": "preset",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "preset"
+          }
+        },
+        {
+          "name": "profile",
+          "localized_name": "profile",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "profile"
+          }
+        },
+        {
+          "name": "seed",
+          "localized_name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "target_seconds",
+          "localized_name": "target_seconds",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "target_seconds"
+          }
+        },
+        {
+          "name": "notes",
+          "localized_name": "notes",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "notes"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "project",
+          "localized_name": "project",
+          "type": "H3D_PROJECT",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "story_bible_json",
+          "localized_name": "story_bible_json",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "asset_registry_json",
+          "localized_name": "asset_registry_json",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "shot_manifest_json",
+          "localized_name": "shot_manifest_json",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "01｜剧本与项目输入",
+      "properties": {
+        "Node name for S&R": "H3DirectorProjectInput"
+      },
+      "widgets_values": [
+        "project_portrait_upward_rain",
+        "draft",
+        42,
+        60,
+        "点击右上角 🎬 H3 Director 打开完整 JSON 编辑、锚图、排队与状态工作台。"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "H3DirectorCompile",
+      "pos": [
+        -1080,
+        -120
+      ],
+      "size": [
+        470,
+        235
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "project",
+          "localized_name": "project",
+          "type": "H3D_PROJECT",
+          "link": 1
+        },
+        {
+          "name": "story_bible_json",
+          "localized_name": "story_bible_json",
+          "type": "STRING",
+          "link": 2
+        },
+        {
+          "name": "asset_registry_json",
+          "localized_name": "asset_registry_json",
+          "type": "STRING",
+          "link": 3
+        },
+        {
+          "name": "shot_manifest_json",
+          "localized_name": "shot_manifest_json",
+          "type": "STRING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "api_workflow",
+          "localized_name": "api_workflow",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "state_ledger",
+          "localized_name": "state_ledger",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "edit_decision_list",
+          "localized_name": "edit_decision_list",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "02｜导演大脑：24 镜状态机编译",
+      "properties": {
+        "Node name for S&R": "H3DirectorCompile"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 3,
+      "type": "H3DirectorAnchorStage",
+      "pos": [
+        -450,
+        -120
+      ],
+      "size": [
+        420,
+        150
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "link": 5
+        },
+        {
+          "name": "operator_note",
+          "localized_name": "operator_note",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "operator_note"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "stage_status",
+          "localized_name": "stage_status",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "03｜角色 / 服装 / 场景锚图库",
+      "properties": {
+        "Node name for S&R": "H3DirectorAnchorStage"
+      },
+      "widgets_values": [
+        "先逐张检查身份、服装、道具、空间地理；不合格锚图不可进入 Draft。"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "H3DirectorDraftStage",
+      "pos": [
+        120,
+        -120
+      ],
+      "size": [
+        420,
+        150
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "link": 6
+        },
+        {
+          "name": "operator_note",
+          "localized_name": "operator_note",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "operator_note"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "stage_status",
+          "localized_name": "stage_status",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "04｜H3 Draft：24 个 2.5 秒原子镜头",
+      "properties": {
+        "Node name for S&R": "H3DirectorDraftStage"
+      },
+      "widgets_values": [
+        "每镜独立 Prompt 合同；模型常驻；原始合法窗口 73 帧，剪辑窗口 60 帧。"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "H3DirectorReviewGate",
+      "pos": [
+        690,
+        -120
+      ],
+      "size": [
+        420,
+        175
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "link": 7
+        },
+        {
+          "name": "operator_note",
+          "localized_name": "operator_note",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "operator_note"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "stage_status",
+          "localized_name": "stage_status",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "05｜四重质检 Gate",
+      "properties": {
+        "Node name for S&R": "H3DirectorReviewGate"
+      },
+      "widgets_values": [
+        "Identity：脸/服装/角色数\nReality：动作与物理常理\nCinema：构图/轴线/运动\nStory：状态与因果推进"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "H3DirectorRepairStage",
+      "pos": [
+        1260,
+        -120
+      ],
+      "size": [
+        420,
+        165
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "link": 8
+        },
+        {
+          "name": "operator_note",
+          "localized_name": "operator_note",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "operator_note"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "stage_status",
+          "localized_name": "stage_status",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "06｜选择性单镜返工",
+      "properties": {
+        "Node name for S&R": "H3DirectorRepairStage"
+      },
+      "widgets_values": [
+        "只重跑失败 Shot ID；修复 Prompt、锚图次序或动作复杂度，禁止整片盲目重跑。"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "H3DirectorConformStage",
+      "pos": [
+        1830,
+        -120
+      ],
+      "size": [
+        440,
+        175
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "link": 9
+        },
+        {
+          "name": "operator_note",
+          "localized_name": "operator_note",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "operator_note"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "run",
+          "localized_name": "run",
+          "type": "H3D_RUN",
+          "links": null
+        },
+        {
+          "name": "stage_status",
+          "localized_name": "stage_status",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "07｜逐镜 Trim / 转场 / 声音 / 精确 60 秒",
+      "properties": {
+        "Node name for S&R": "H3DirectorConformStage"
+      },
+      "widgets_values": [
+        "逐镜 73→60 帧，不在拼接末尾暴力截断；按 EDL 处理转场与声画桥；输出 1440 帧竖屏 master。"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "H3D_PROJECT"
+    ],
+    [
+      2,
+      1,
+      1,
+      2,
+      1,
+      "STRING"
+    ],
+    [
+      3,
+      1,
+      2,
+      2,
+      2,
+      "STRING"
+    ],
+    [
+      4,
+      1,
+      3,
+      2,
+      3,
+      "STRING"
+    ],
+    [
+      5,
+      2,
+      0,
+      3,
+      0,
+      "H3D_RUN"
+    ],
+    [
+      6,
+      3,
+      0,
+      4,
+      0,
+      "H3D_RUN"
+    ],
+    [
+      7,
+      4,
+      0,
+      5,
+      0,
+      "H3D_RUN"
+    ],
+    [
+      8,
+      5,
+      0,
+      6,
+      0,
+      "H3D_RUN"
+    ],
+    [
+      9,
+      6,
+      0,
+      7,
+      0,
+      "H3D_RUN"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "A｜导演前期：剧本、角色库、场景库、分镜与连续性状态机",
+      "bounding": [
+        -1780,
+        -230,
+        1840,
+        520
+      ],
+      "color": "#6652cc",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "B｜GPU 制片：锚图 → H3 Draft",
+      "bounding": [
+        40,
+        -230,
+        600,
+        520
+      ],
+      "color": "#26735b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "C｜后期闭环：QA → 单镜返工 → 精确成片",
+      "bounding": [
+        620,
+        -230,
+        1740,
+        520
+      ],
+      "color": "#925a27",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.64,
+      "offset": [
+        1170,
+        500
+      ]
+    }
+  },
+  "version": 0.4
+}

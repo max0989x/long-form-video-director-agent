@@ -25,6 +25,7 @@ output/
 temp/
 user/
 comfyui.log
+workbench_runs/
 *.safetensors
 *.ckpt
 *.pt

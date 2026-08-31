@@ -1,0 +1,22 @@
+{
+  "seed": 20402033,
+  "output_prefix": "video/v5/H3D_UPWARD_RAIN_PORTRAIT_V1_DRAFT_REPAIR_003",
+  "replace_reference_locks": ["W09", "W13", "W20"],
+  "extra_loaders": {
+    "BALCONY": "p20_balcony_anchor_rawref.png",
+    "CLOCK": "p20_clock_roof_anchor_rawref.png",
+    "GARDEN": "p20_garden_anchor_rawref.png",
+    "NONO": "p20_nono_anchor_rawref.png",
+    "FOX": "p20_fox_anchor_rawref.png"
+  },
+  "ref_overrides": {
+    "W09": ["BALCONY", "NONO", "FOX"],
+    "W13": ["CLOCK", "NONO", "FOX"],
+    "W20": ["GARDEN", "NONO", "FOX"]
+  },
+  "shots": {
+    "W09": "LOCATION FIRST. <Picture 1> is the mandatory full-frame balcony bridge over the deep alley. <Picture 2> is the only Nono. <Picture 3> is the only fox. Never use a blank or studio background. Show one clear rescue action only: Nono kneels on the bridge, opens one wooden clothespin with her right hand, and catches the small fox against her saffron cape. The bridge, clothespin and alley drop remain visible. No transformation and no extra subject.",
+    "W13": "LOCATION FIRST. <Picture 1> is the mandatory full-frame blue clock roof and brass gutter. <Picture 2> is the only Nono. <Picture 3> is the only fox, folded as a small glider beside her. Never use a blank or studio background. Show the end of one jump only: Nono lands with both red boots together on the brass gutter, bends her knees to absorb impact, and steadies herself. Keep the clock roof and skyline visible. No floating portrait and no extra subject.",
+    "W20": "LOCATION FIRST. <Picture 1> is the mandatory full-frame circular rooftop garden and central soil bowl. <Picture 2> is the only Nono. <Picture 3> is the only fox. Never use a blank or studio background. Locked overhead-medium shot: Nono kneels at the central soil bowl and presses exactly one small glowing green seed into the soil with both thumbs; the fox curls beside the bowl as a windbreak. Keep planters, water wheel and skyline visible. No tree yet, no extra seed or subject."
+  }
+}

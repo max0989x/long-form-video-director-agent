@@ -316,7 +316,8 @@
       "location": "impossible_corridor",
       "shot_role": "choice_to_follow",
       "refs": [
-        "LIN_MING_DUO",
+        "LIN_PORTRAIT",
+        "MING_PORTRAIT",
         "SPECTRAL_CORRIDOR"
       ],
       "action": "Ming's spectral silhouette rolls the red toy airplane toward Lin, then retreats; the plane stops at her boot and points nose-first down the corridor.",
@@ -470,7 +471,8 @@
       "location": "impossible_corridor",
       "shot_role": "door_yields",
       "refs": [
-        "LIN_MING_DUO",
+        "LIN_PORTRAIT",
+        "MING_PORTRAIT",
         "SPECTRAL_CORRIDOR"
       ],
       "action": "The spectral boy places his hand over Lin's on the handle; a lightning pulse crosses the corridor and the previously unlatched door swings inward while his hand becomes transparent.",
@@ -509,7 +511,8 @@
       "location": "apartment_1204",
       "shot_role": "double_reveal",
       "refs": [
-        "LIN_MING_DUO",
+        "LIN_PORTRAIT",
+        "MING_PORTRAIT",
         "APARTMENT_DAWN"
       ],
       "action": "Inside, the real Ming lies beside the sofa in the same blue pajamas; the spectral guide stands over him for one second, then dissolves into rainlike light.",
@@ -588,7 +591,8 @@
       "location": "apartment_1204",
       "shot_role": "inhaler_prepared",
       "refs": [
-        "LIN_MING_DUO",
+        "LIN_PORTRAIT",
+        "MING_PORTRAIT",
         "APARTMENT_DAWN"
       ],
       "action": "Lin removes the single inhaler with her left hand, supports Ming upright with her right forearm, checks his airway, and brings the spacer gently into position.",
@@ -627,7 +631,8 @@
       "location": "apartment_1204",
       "shot_role": "medicine_delivered",
       "refs": [
-        "LIN_MING_DUO",
+        "LIN_PORTRAIT",
+        "MING_PORTRAIT",
         "APARTMENT_DAWN"
       ],
       "action": "Lin administers one measured inhaler dose through the spacer and waits; Ming's chest rises slowly while her right hand remains steady behind his shoulders.",
@@ -666,7 +671,8 @@
       "location": "apartment_1204",
       "shot_role": "breath_returns",
       "refs": [
-        "LIN_MING_DUO",
+        "LIN_PORTRAIT",
+        "MING_PORTRAIT",
         "APARTMENT_DAWN"
       ],
       "action": "Ming completes one deeper breath, opens his eyes, and grips Lin's jacket sleeve; Lin relaxes only after seeing his breathing stabilize.",

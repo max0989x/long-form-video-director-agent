@@ -1,0 +1,16 @@
+{
+  "seed": 20402024,
+  "output_prefix": "video/v5/H3D_UPWARD_RAIN_PORTRAIT_V1_DRAFT_REPAIR_002",
+  "replace_reference_locks": ["W24"],
+  "extra_loaders": {
+    "BLOOMED_GARDEN": "p20_garden_bloomed_anchor_rawref.png",
+    "NONO": "p20_nono_anchor_rawref.png",
+    "FOX": "p20_fox_anchor_rawref.png"
+  },
+  "ref_overrides": {
+    "W24": ["BLOOMED_GARDEN", "NONO", "FOX"]
+  },
+  "shots": {
+    "W24": "FINAL TABLEAU — LOCATION FIRST. <Picture 1> is the mandatory full-frame completed luminous rooftop garden and its single huge glowing paper tree; preserve that exact tree, circular planter and night skyline in every frame. <Picture 2> is the only Nono. <Picture 3> is the only small origami fox. Start already in the final state: Nono sits calmly on the near rim beneath the glowing tree, facing three-quarter toward camera, while the tiny fox rests securely on her right shoulder. Do not transform, grow or replace the tree. Do not use a white, beige, blank, studio, portrait, product-shot, or cutout background. Perform only one slow camera pullback; near the end one small upward droplet becomes a star, then fade cleanly to black. No extra person, animal, tree or seed."
+  }
+}

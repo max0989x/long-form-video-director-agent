@@ -43,10 +43,17 @@ def main() -> int:
         node_id = str(30 + original_index)
         node = graph[node_id]
         prompt = re.sub(r"\nDIALOGUE / VOICE:.*?(?=\nEND STATE LOCKS:)", "", node["inputs"]["prompt"], flags=re.S)
+        if sid in plan.get("replace_reference_locks", []):
+            prompt = re.sub(r"^REFERENCE LOCKS:.*?(?=\n\nATOMIC CINEMATIC SHOT)", "", prompt, flags=re.S)
         node["inputs"]["prompt"] = plan["shots"][sid] + "\n\n" + prompt
         if sid in set(plan.get("use_negative_anchor", [])):
             node["inputs"]["ref_images.ref_image_0"] = [extra_loader_nodes["NEGATIVE_ANCHOR"], 0]
-        for slot, alias in enumerate(plan.get("ref_overrides", {}).get(sid, [])):
+        overrides = plan.get("ref_overrides", {}).get(sid)
+        if overrides is not None:
+            for key in list(node["inputs"]):
+                if key.startswith("ref_images.ref_image_"):
+                    node["inputs"].pop(key)
+        for slot, alias in enumerate(overrides or []):
             if alias == "__REMOVE__":
                 node["inputs"].pop(f"ref_images.ref_image_{slot}", None)
             elif alias:
@@ -63,7 +70,9 @@ def main() -> int:
     graph["70"]["inputs"]["seed"] = int(plan["seed"])
     graph["70"]["inputs"]["total_frames"] = sum(int(shot_by_id[sid]["frames"]) for sid in ordered_ids)
     graph["70"]["inputs"]["global_prompt"] += ", strict role exclusion, small physically plausible props, absolutely no on-screen text"
-    graph["81"]["inputs"]["filename_prefix"] = "video/v5/H3D_NEGATIVE_13_DRAFT_REPAIR_TAKE2"
+    graph["81"]["inputs"]["filename_prefix"] = plan.get(
+        "output_prefix", f"video/v5/{manifest['project_id']}_DRAFT_REPAIR"
+    )
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(graph, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     repair_manifest = {

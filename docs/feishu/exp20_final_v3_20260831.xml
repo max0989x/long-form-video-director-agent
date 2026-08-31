@@ -1,0 +1,7 @@
+<h1>EXP-0020-FINAL-V3｜精确一分钟导演预览</h1>
+<table><thead><tr><th background-color="light-gray"><p>最终指标</p></th><th background-color="light-gray"><p>结果</p></th></tr></thead><tbody><tr><td><p>母版</p></td><td><p>1440 帧 / 24 fps / 60.00 秒 / 352×640 / H.264 + AAC</p></td></tr><tr><td><p>镜头门禁</p></td><td background-color="light-green"><p>23 PASS / 1 CONDITIONAL / 0 FAIL</p></td></tr><tr><td><p>返工镜头</p></td><td><p>W08、W09、W11、W13、W16、W20、W24</p></td></tr><tr><td><p>最终条件项</p></td><td background-color="light-yellow"><p>W24：原编舞“坐下、狐狸落肩”降级为“站立、抱狐狸”；故事终态与视觉收束成立</p></td></tr></tbody></table>
+<img path="@./runs/EXP-0020-FINAL-V3/overview_24shots.jpg" caption="V3 精确 60 秒母版：24 镜中点总览"/>
+<figure view-type="Card"><source path="@./runs/EXP-0020-FINAL-V3/upward_rain_exact_60s_portrait.mp4" name="EXP-0020-FINAL-V3｜雨向上走的那天｜352x640｜60s.mp4"/></figure>
+<h2>最终结论</h2>
+<callout emoji="✅" background-color="light-green" border-color="green"><p><b>一分钟导演预览成立。</b>角色与狐狸身份、竖向城市地理、桥—钟楼—屋顶花园的剧情推进、唯一种子和终态发光树均可读；成片精确 60 秒。它仍是 12 步 Draft，不应冒充 25 步 Final 母版。</p></callout>
+<p><b>关键架构结论：</b>地点优先参考顺序、终态场景锚、逐镜 73→60 帧整形、按 EDL 选择性回填，是本轮从失败 Draft 得到可用一分钟预览的四个决定性模块。</p>

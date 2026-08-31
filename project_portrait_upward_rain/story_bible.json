@@ -5,10 +5,20 @@
   "fps": 24,
   "duration_seconds": 60,
   "orientation": "portrait",
-  "delivery_resolution": "480x864 native; 720x1280 conform",
+  "delivery_resolution": "H3 raw 864x480 sideways portrait tensor; rotate clockwise without crop to 480x864, optionally scale to 720x1280",
+  "portrait_render_policy": {
+    "mode": "native_landscape_rotate_clockwise",
+    "draft_render": "640x352",
+    "draft_transform": "rotate_clockwise_90",
+    "draft_delivery": "352x640",
+    "final_render": "864x480",
+    "final_transform": "rotate_clockwise_90",
+    "final_delivery": "480x864"
+  },
   "format": "vertical watercolor paper-craft fantasy animation",
   "logline": "城市暴雨突然逆流向天，女孩诺诺与苏醒的折纸狐狸沿阳台向上追赶一颗发光种子，在雨停前让荒废屋顶重新开花。",
-  "style_prompt": "premium original vertical watercolor and layered paper-craft animated short, visible fibrous paper texture, hand-painted indigo rain and warm vermilion accents, consistent girl Nono and small white origami fox, expressive silhouettes, physically legible stylized motion, strong 9:16 upward geography, elegant East Asian picture-book color script, no photorealism, no visible text, no subtitles, no logos, no watermark",
+  "style_prompt": "premium original watercolor and layered paper-craft animated short composed as a portrait image stored counter-clockwise in the raw landscape tensor for a lossless clockwise delivery rotation, visible fibrous paper texture, hand-painted indigo rain and warm vermilion accents, consistent girl Nono and one small white origami fox, expressive silhouettes, physically legible stylized motion, elegant East Asian picture-book color script, no extra fox, no extra child, no crowd, no photorealism, no visible text, no subtitles, no logos, no watermark",
+  "anchor_style_prompt": "premium original watercolor and layered paper-craft look-development, visible fibrous handmade paper, indigo vermilion and saffron palette, clean uncluttered handmade-paper background, no photorealism, no visible text, no subtitles, no logos, no watermark",
   "narrative_contract": {
     "hook_by_seconds": 7,
     "inciting_by_seconds": 15,

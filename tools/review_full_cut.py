@@ -27,8 +27,9 @@ def parse_args() -> argparse.Namespace:
 
 
 def label(frame: np.ndarray, text: str) -> np.ndarray:
-    frame = cv2.resize(frame, (432, 240), interpolation=cv2.INTER_AREA)
-    cv2.rectangle(frame, (0, 0), (432, 32), (0, 0, 0), -1)
+    target = (240, 432) if frame.shape[0] > frame.shape[1] else (432, 240)
+    frame = cv2.resize(frame, target, interpolation=cv2.INTER_AREA)
+    cv2.rectangle(frame, (0, 0), (target[0], 32), (0, 0, 0), -1)
     cv2.putText(frame, text, (8, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (255, 255, 255), 1, cv2.LINE_AA)
     return frame
 

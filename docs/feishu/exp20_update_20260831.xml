@@ -1,0 +1,9 @@
+<h1>EXP-0020-DRAFT-001｜5090 全量实渲与选择性返工</h1>
+<table><thead><tr><th background-color="light-gray"><p>项目</p></th><th background-color="light-gray"><p>实测</p></th></tr></thead><tbody><tr><td><p>规模</p></td><td><p>24 个原子镜头，1440 帧，24 fps，60.00 秒</p></td></tr><tr><td><p>分辨率</p></td><td><p>H3 原始张量 640×352；无裁切顺时针旋转后交付 352×640</p></td></tr><tr><td><p>全量 Draft 耗时</p></td><td><p>约 350 秒（5 分 50 秒）</p></td></tr><tr><td><p>首轮门禁</p></td><td><p>20 镜保留，4 镜返工（W08、W11、W16、W24）</p></td></tr><tr><td><p>返工后</p></td><td background-color="light-yellow"><p>22 PASS / 1 CONDITIONAL / 1 FAIL</p></td></tr><tr><td><p>当前状态</p></td><td background-color="light-yellow"><p>DIRECTOR PREVIEW CONDITIONAL：故事可读、角色稳定，终镜仍需修复</p></td></tr></tbody></table>
+<img path="@./runs/EXP-0020-DRAFT-001/review/overview_24shots.jpg" caption="EXP-0020 首轮 60 秒全片 24 镜联系表"/>
+<img path="@./runs/EXP-0020-DRAFT-001/review/repair_001_contact.jpg" caption="四镜选择性返工：每行依次为 W08、W11、W16、W24"/>
+<h2>逐镜返工结论</h2>
+<ul><li><b>W08 CONDITIONAL：</b>桥和巷道环境恢复，狐狸动作可读，但衣夹夹尾的接触不够明确。</li><li><b>W11 PASS：</b>场景覆盖全画面，诺诺在倾斜绳桥上下跪抓绳，白底角色卡问题消失。</li><li><b>W16 PASS：</b>时钟屋顶、排水沟、单一种子和双手接住动作均清晰。</li><li><b>W24 FAIL：</b>人物、狐狸、花园和淡出存在，但缺少核心终态“发光纸树”，不得以氛围相似替代剧情终态。</li></ul>
+<h2>Prompt 模块结论</h2>
+<p>对容易退化成白底肖像的镜头，参考图必须改为“场景第一、人物第二、道具或动物第三”，并在镜头提示词开头加入全帧环境硬约束。此变更在 W11 与 W16 上得到直接验证。</p>
+<callout emoji="🔧" background-color="light-yellow" border-color="orange"><p><b>下一步：</b>先生成“盛开的发光屋顶花园”终态场景锚，再单独重跑 W24；通过后按 24 fps 精确替换四个镜头并重新输出 60 秒母版。</p></callout>

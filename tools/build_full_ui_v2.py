@@ -49,7 +49,11 @@ def main() -> int:
     nodes = {i: copy.deepcopy(source[i]) for i in core_ids}
 
     load_api_ids = sorted(int(i) for i, n in api.items() if n["class_type"] == "LoadImage")
-    asset_by_file = {asset["file"]: (asset_id, asset) for asset_id, asset in registry.items()}
+    asset_by_file = {}
+    for asset_id, asset in registry.items():
+        asset_by_file[asset["file"]] = (asset_id, asset)
+        if asset.get("render_file"):
+            asset_by_file[asset["render_file"]] = (asset_id, asset)
     ui_load_by_api: dict[int, int] = {}
     for offset, api_id in enumerate(load_api_ids):
         ui_id = 200 + offset

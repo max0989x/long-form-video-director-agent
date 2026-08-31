@@ -1,0 +1,168 @@
+{
+  "prompt": [
+    1,
+    "cc23d493-f856-4637-affa-b7dfaa8de57e",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3Director",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "video_vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "clip": [
+            "2",
+            0
+          ],
+          "task_type": "t2v — 文生视频(Text to Video)",
+          "global_prompt": "photorealistic restrained live-action supernatural rescue thriller, upright native-landscape overscan designed for a 9:16 center crop, every essential face hand body prop and action stays inside the center 30 percent of frame width, consistent East Asian cast and wardrobe, realistic child anatomy and safe medical handling, wet concrete tower at night, cool cyan emergency light with controlled red medicine-case accent, natural 35mm texture, no rotated frame, no crowd, no bystanders, no duplicate people, no visible text, no subtitles, no logos, no watermark. Exactly one Lin Yao, alone in an empty neutral concrete lobby, full-body three-quarter portrait, short black bob, unmistakable matte olive waterproof delivery jacket over charcoal courier uniform, black cargo trousers and reflective ankle boots, one plain red insulated medicine case in her right hand, both hands visible, locked 70mm camera, one restrained breath and blink, no walking, no white coat, no blazer, no business suit, no hospital uniform, no doctors, no nurses, no crowd. UPRIGHT NATIVE-LANDSCAPE OVERSCAN FOR A VERTICAL 9:16 CENTER CROP. Keep the horizon and every face upright; never rotate the camera, frame, or subject. Keep every essential face, hand, body, prop, and interaction inside the center 30 percent of the horizontal frame; side areas are expendable overscan. Show only the explicitly described subject or subjects. No crowd, no bystanders, no staff, no duplicate person, no extra animal, and no background face.",
+          "bd_grp_sample": "采样设置",
+          "cfg": 1.0,
+          "seed": 2026091900,
+          "frame_rate": 24.0,
+          "width": 640,
+          "height": 352,
+          "ref_max_size": 640,
+          "total_frames": 60,
+          "timeline_data": "",
+          "bd_grp_advanced": "高级采样 Advanced",
+          "steps": 16,
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "shift_video": 12.0,
+          "shift_audio": 3.0,
+          "bd_grp_perf": "性能 Performance",
+          "clear_vram_between_segments": false,
+          "export_source_images": false
+        }
+      },
+      "6": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "5",
+            0
+          ],
+          "audio": [
+            "5",
+            1
+          ],
+          "fps": [
+            "5",
+            2
+          ],
+          "bit_depth": 8
+        }
+      },
+      "7": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "6",
+            0
+          ],
+          "filename_prefix": "video/bootstrap/p19_lin_anchor",
+          "format": "auto",
+          "codec": "auto"
+        }
+      }
+    },
+    {
+      "client_id": "43edad46-85a0-4521-9773-04a0bd246958",
+      "create_time": 1788151301138
+    },
+    [
+      "7"
+    ]
+  ],
+  "outputs": {
+    "7": {
+      "images": [
+        {
+          "filename": "p19_lin_anchor_00002_.mp4",
+          "subfolder": "video/bootstrap",
+          "type": "output"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "cc23d493-f856-4637-affa-b7dfaa8de57e",
+          "timestamp": 1788151301139
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "prompt_id": "cc23d493-f856-4637-affa-b7dfaa8de57e",
+          "timestamp": 1788151301141
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "cc23d493-f856-4637-affa-b7dfaa8de57e",
+          "timestamp": 1788151313600
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "7": {
+      "node_id": "7",
+      "display_node": "7",
+      "parent_node": null,
+      "real_node_id": "7"
+    }
+  }
+}

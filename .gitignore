@@ -35,10 +35,10 @@ comfyui.log
 draft_*_folder/
 *.tar.gz
 *.tgz
+runs/EXP-0020-FINAL-V2/
 
 # Editors and operating systems
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
-

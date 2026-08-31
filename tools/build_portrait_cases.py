@@ -48,10 +48,16 @@ def live_action_case() -> tuple[dict, dict, dict]:
     story = {
         "version": 1, "project_id": project_id, "title": "不存在的十三层",
         "fps": 24, "duration_seconds": 60, "orientation": "portrait",
-        "delivery_resolution": "480x864 native; 720x1280 conform",
+        "delivery_resolution": "H3 raw 864x480 sideways portrait tensor; rotate clockwise without crop to 480x864, optionally scale to 720x1280",
+        "portrait_render_policy": {
+            "mode": "native_landscape_rotate_clockwise",
+            "draft_render": "640x352", "draft_transform": "rotate_clockwise_90", "draft_delivery": "352x640",
+            "final_render": "864x480", "final_transform": "rotate_clockwise_90", "final_delivery": "480x864",
+        },
         "format": "photorealistic vertical supernatural rescue micro-thriller",
         "logline": "暴雨停电夜，药品配送员林遥被一个幽灵般的男孩引出故障电梯，穿过不存在的楼层，及时救回公寓里真正缺氧的孩子。",
-        "style_prompt": "photorealistic restrained vertical live-action supernatural rescue thriller, consistent East Asian cast and wardrobe, realistic child anatomy and safe medical handling, wet concrete tower at night, cool cyan emergency light with controlled red medicine-case accent, strong 9:16 foreground depth and vertical architecture, natural 35mm texture, physically plausible hands and objects, no visible text, no subtitles, no logos, no watermark",
+        "style_prompt": "photorealistic restrained live-action supernatural rescue thriller composed as a portrait image stored counter-clockwise in the raw landscape tensor for a lossless clockwise delivery rotation, consistent East Asian cast and wardrobe, realistic child anatomy and safe medical handling, wet concrete tower at night, cool cyan emergency light with controlled red medicine-case accent, natural 35mm texture, no crowd, no bystanders, no duplicate people, no visible text, no subtitles, no logos, no watermark",
+        "anchor_style_prompt": "photorealistic restrained cinematic character and location look-development, natural 35mm texture, controlled cyan and red palette, realistic anatomy and materials, uncluttered unmarked background, no visible text, no subtitles, no logos, no watermark",
         "narrative_contract": {
             "hook_by_seconds": 7, "inciting_by_seconds": 15,
             "reversal_window_seconds": [27, 36], "climax_window_seconds": [40, 52],
@@ -76,14 +82,16 @@ def live_action_case() -> tuple[dict, dict, dict]:
         },
     }
     assets = {
-        "LIN_PORTRAIT": asset("p19_lin_anchor.png", "immutable Lin Yao identity, body, wardrobe and red case", "the same Lin Yao with short black bob, olive waterproof jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one rectangular red insulated medicine case", "One Lin Yao full-body three-quarter portrait in a neutral concrete lobby, red medicine case in right hand, both hands visible, locked 70mm vertical camera, one restrained breath and blink, no walking", "character"),
-        "MING_PORTRAIT": asset("p19_ming_anchor.png", "immutable Ming identity, pajamas, age and red toy airplane", "the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small red toy airplane", "One eight-year-old Ming standing safely in a neutral apartment doorway, blue cloud pajamas, holding one red toy airplane, locked 85mm vertical portrait, one blink, no redesign", "character"),
-        "LIN_MING_DUO": asset("p19_lin_ming_duo_anchor.png", "immutable Lin and Ming scale and interaction anchor", "the same Lin kneeling beside the same Ming, correct adult-child scale, Lin keeps the red medicine case beside her and Ming wears pale blue pajamas", "Lin kneels at Ming's left side on an apartment floor, correct adult-child scale, red case beside Lin, Ming conscious and seated, locked vertical two-shot, medically safe distance", "character"),
-        "TOWER_LOBBY": asset("p19_tower_lobby_anchor.png", "rain tower exterior and lobby geography", "the same aging residential tower entrance in hard rain, narrow glass doors, concrete lobby, elevator centered at the far wall, cool emergency strip lights and no readable signage", "Empty aging tower exterior flowing into a narrow concrete lobby, elevator centered deep in the vertical frame, hard rain outside, slow 28mm push, fixed geography"),
+        "LIN_PORTRAIT": asset("p19_lin_anchor.png", "immutable Lin Yao identity, body, wardrobe and red case", "the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker", "Exactly one Lin Yao, alone in an empty neutral concrete lobby, full-body three-quarter portrait, short black bob, unmistakable matte olive waterproof delivery jacket over charcoal courier uniform, black cargo trousers and reflective ankle boots, one plain red insulated medicine case in her right hand, both hands visible, locked 70mm camera, one restrained breath and blink, no walking, no white coat, no blazer, no business suit, no hospital uniform, no doctors, no nurses, no crowd", "character"),
+        "MING_PORTRAIT": asset("p19_ming_anchor.png", "immutable Ming identity, pajamas, age and red toy airplane", "the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane", "Exactly one eight-year-old East Asian boy Ming alone, standing safely in an empty neutral apartment doorway, straight black bowl-cut hair, pale blue cotton pajamas with tiny white cloud shapes, holding one small plain red toy airplane with no letters or labels, locked 85mm full-body portrait, one blink, no adult, no second child, no crowd, no redesign", "character"),
+        "TOWER_LOBBY": asset("p19_tower_lobby_anchor.png", "rain tower street entrance and lobby geography", "the same street-level entrance of an aging residential tower in hard rain, narrow glass entrance doors, concrete lobby visible through the glass, elevator centered at the far interior wall, cool emergency strips and no readable signage", "Street-level eye-level view from the wet sidewalk directly into an empty aging residential tower: narrow glass entrance doors in the foreground, a deep narrow concrete lobby visible through them, one elevator centered on the far interior wall, hard rain outside, cool emergency light. Never a rooftop, bridge, terrace, exterior lift or elevated walkway"),
         "ELEVATOR_CAB": asset("p19_elevator_anchor.png", "elevator cabin geography, mirror and emergency light", "the same narrow stainless elevator cabin, tall rear mirror, two ceiling emergency strips, scuffed gray floor and one handrail, no readable floor numbers", "Empty narrow stainless elevator in vertical composition, tall rear mirror and emergency lights, one subtle light flicker, locked 24mm camera, no text"),
-        "SPECTRAL_CORRIDOR": asset("p19_corridor_anchor.png", "impossible corridor geography and supernatural lighting", "the same impossibly long residential corridor, damp green walls, repeating ceiling lamps, apartment door at the vanishing point, shallow water on floor and cyan emergency glow", "Empty impossibly long damp corridor in 9:16, apartment door at high vanishing point, repeating lamps extinguish upward one by one, locked 32mm camera"),
+        "SPECTRAL_CORRIDOR": asset("p19_corridor_anchor.png", "impossible corridor geography and supernatural lighting", "the same windowless impossibly long interior residential corridor at night, damp green walls on both sides, repeating ceiling lamps, closed apartment door at the vanishing point, shallow water on floor and cyan emergency glow", "Empty enclosed windowless interior apartment corridor at night, impossibly long and damp, green walls and closed red-brown doors on both sides, shallow water reflecting cyan emergency lamps, repeating ceiling lights toward one closed door at the vanishing point. No daylight, no windows, no balcony, no exterior railing"),
         "APARTMENT_DAWN": asset("p19_apartment_anchor.png", "apartment 1204 and dawn lobby payoff geography", "the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography", "Empty modest apartment during outage, entry door frame-left and sofa center, inhaler table near floor, cool window rain light, locked vertical wide, no readable labels"),
     }
+    for anchor in assets.values():
+        anchor_path = Path(anchor["file"])
+        anchor["render_file"] = f"{anchor_path.stem}_rawref{anchor_path.suffix}"
     specs = [
         ("HOOK", "rain_tower_exterior", "storm_arrival", ["LIN_PORTRAIT", "TOWER_LOBBY"], "Lin runs through hard rain toward the aging tower, protecting one red medicine case under her jacket; lightning reveals the elevator deep beyond the glass lobby.", "28mm low vertical tracking, rain streaks lead upward to the tower", {}, {"lin_location": "tower_lobby"}),
         ("HOOK", "rain_tower_exterior", "mission_lock", ["LIN_PORTRAIT", "TOWER_LOBBY"], "Inside the dark lobby Lin checks the intact case seal, hears one weak cough through her phone, then looks toward the waiting elevator.", "65mm chest-level portrait, red case foreground and elevator high background", {"lin_location": "tower_lobby", "medicine_case": "closed_and_sealed"}, {"emergency_call": "weak_audio_received"}),
@@ -110,6 +118,12 @@ def live_action_case() -> tuple[dict, dict, dict]:
         ("PAYOFF", "dawn_lobby", "quiet_exit", ["LIN_PORTRAIT", "TOWER_LOBBY"], "At first blue dawn Lin pauses beside the now-normal elevator, hears one toy wheel turn inside her closed red case, and looks down without opening it.", "65mm portrait with elevator rising behind, slow five-percent pull", {"lin_location": "dawn_lobby", "medicine_case": "closed_after_use"}, {"toy_plane": "sound_inside_closed_case"}),
         ("PAYOFF", "dawn_lobby", "supernatural_tag", ["LIN_PORTRAIT", "TOWER_LOBBY"], "Outside under clearing rain, Lin finds a tiny red airplane charm newly attached to the case zipper; it flashes once as the tower's top light goes dark, then cut to black.", "85mm charm insert rising to Lin and tower, one pulse only", {"toy_plane": "sound_inside_closed_case", "lin_right_hand": "red_medicine_case"}, {"toy_plane": "red_charm_on_case", "lin_location": "outside_at_dawn"}),
     ]
+    specs = [
+        (*spec[:3], [item for ref in spec[3] for item in (
+            ["LIN_PORTRAIT", "MING_PORTRAIT"] if ref == "LIN_MING_DUO" else [ref]
+        )], *spec[4:])
+        for spec in specs
+    ]
     shots, previous = [], "START"
     for i, spec in enumerate(specs, 1):
         stage, loc, role, refs, action_text, camera, guards, changes = spec[:8]
@@ -126,10 +140,16 @@ def watercolor_case() -> tuple[dict, dict, dict]:
     story = {
         "version": 1, "project_id": project_id, "title": "雨向上走的那天",
         "fps": 24, "duration_seconds": 60, "orientation": "portrait",
-        "delivery_resolution": "480x864 native; 720x1280 conform",
+        "delivery_resolution": "H3 raw 864x480 sideways portrait tensor; rotate clockwise without crop to 480x864, optionally scale to 720x1280",
+        "portrait_render_policy": {
+            "mode": "native_landscape_rotate_clockwise",
+            "draft_render": "640x352", "draft_transform": "rotate_clockwise_90", "draft_delivery": "352x640",
+            "final_render": "864x480", "final_transform": "rotate_clockwise_90", "final_delivery": "480x864",
+        },
         "format": "vertical watercolor paper-craft fantasy animation",
         "logline": "城市暴雨突然逆流向天，女孩诺诺与苏醒的折纸狐狸沿阳台向上追赶一颗发光种子，在雨停前让荒废屋顶重新开花。",
-        "style_prompt": "premium original vertical watercolor and layered paper-craft animated short, visible fibrous paper texture, hand-painted indigo rain and warm vermilion accents, consistent girl Nono and small white origami fox, expressive silhouettes, physically legible stylized motion, strong 9:16 upward geography, elegant East Asian picture-book color script, no photorealism, no visible text, no subtitles, no logos, no watermark",
+        "style_prompt": "premium original watercolor and layered paper-craft animated short composed as a portrait image stored counter-clockwise in the raw landscape tensor for a lossless clockwise delivery rotation, visible fibrous paper texture, hand-painted indigo rain and warm vermilion accents, consistent girl Nono and one small white origami fox, expressive silhouettes, physically legible stylized motion, elegant East Asian picture-book color script, no extra fox, no extra child, no crowd, no photorealism, no visible text, no subtitles, no logos, no watermark",
+        "anchor_style_prompt": "premium original watercolor and layered paper-craft look-development, visible fibrous handmade paper, indigo vermilion and saffron palette, clean uncluttered handmade-paper background, no photorealism, no visible text, no subtitles, no logos, no watermark",
         "narrative_contract": {
             "hook_by_seconds": 7, "inciting_by_seconds": 15,
             "reversal_window_seconds": [27, 36], "climax_window_seconds": [41, 53],
@@ -150,14 +170,16 @@ def watercolor_case() -> tuple[dict, dict, dict]:
         "audio_motifs": {"RAIN": "watercolor rain taps", "FOX": "paper fold flicks", "SEED": "three glassy notes", "GARDEN": "soft leaf chorus"},
     }
     assets = {
-        "NONO_PORTRAIT": asset("p20_nono_anchor.png", "immutable Nono design, wardrobe and proportions", "the same ten-year-old Nono with black twin braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch", "One Nono full-body three-quarter paper-craft portrait, saffron cape and red boots, both hands visible, neutral handmade-paper backdrop, locked 70mm vertical camera", "character"),
-        "FOX_PORTRAIT": asset("p20_fox_anchor.png", "immutable origami fox shape, scale and palette", "the same small white origami fox, knee-high to Nono, vermilion ear tips, one indigo brushstroke tail and two ink-dot eyes", "One small white origami fox centered on handmade paper, vermilion ears and indigo tail, folds once and holds shape, locked vertical product portrait", "character"),
-        "NONO_FOX_DUO": asset("p20_nono_fox_duo_anchor.png", "immutable Nono and fox scale and interaction", "the same Nono crouched beside the same knee-high origami fox, saffron cape, red boots, white folded fox with vermilion ears", "Nono crouches beside the origami fox on wet paper pavement, correct scale, both face upward, locked vertical two-shot", "character"),
+        "NONO_PORTRAIT": asset("p20_nono_anchor.png", "immutable Nono design, wardrobe and proportions", "the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch", "Exactly one ten-year-old East Asian girl Nono alone, full-body three-quarter layered paper-craft portrait, TWO clearly visible long black braids reaching below her shoulders, never a bob haircut, saffron hooded rain cape, indigo shorts, red rubber boots, one round canvas seed pouch, both hands visible, neutral handmade-paper backdrop, locked 70mm camera, no fox, no animal, no second child, no black bars", "character"),
+        "FOX_PORTRAIT": asset("p20_fox_anchor.png", "immutable origami fox shape, scale and palette", "the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes", "Exactly one small white four-legged origami FOX alone, centered full-body standing on clean handmade paper: broad fox head, TWO tall triangular ears on top of its head with vermilion painted only inside the ears, short white square muzzle with one black nose, four distinct folded legs touching the ground, one large indigo folded bushy tail, two ink-dot eyes. It is unmistakably a fox figurine, never a bird, mouse, rabbit or dragon; no beak, no wings, no red shape at the mouth. Locked product portrait, no girl, no human, no other animal, no black bars", "character"),
         "FLOODED_ALLEY": asset("p20_alley_anchor.png", "flooded alley vertical geography", "the same narrow watercolor alley with blue paper puddles, red drainpipe climbing frame-right, stacked windows above and no readable signs", "Empty narrow flooded paper-craft alley in 9:16, red drainpipe climbs to high balconies, indigo rain falls, slow 28mm upward tilt"),
-        "BALCONY_BRIDGE": asset("p20_balcony_anchor.png", "stacked balconies and laundry bridge geography", "the same stacked balconies joined by one sagging laundry line bridge, red drainpipe frame-right, paper awnings and deep vertical drop below", "Empty stacked paper balconies and wet laundry bridge, vertical drop visible, cloth strips move gently, fixed architecture"),
+        "BALCONY_BRIDGE": asset("p20_balcony_anchor.png", "stacked balconies and laundry bridge geography", "the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below", "Architectural wide environment plate: two opposing watercolor paper-craft balcony towers rise on left and right, one unmistakable sagging rope bridge with flat laundry cloth panels spans horizontally between them over a deep narrow alley, a single red drainpipe climbs frame-right, wet awnings and the vertical drop are visible. No person and no hanging garment shaped like a human"),
         "CLOCK_ROOF": asset("p20_clock_roof_anchor.png", "clock roof and wind vane geography", "the same steep blue-paper clock roof with round brass bell, long wind vane and gutter leading upward toward the garden tower", "Empty steep watercolor clock roof in vertical composition, brass bell and wind vane high in frame, slow controlled tilt, no characters"),
         "ROOFTOP_GARDEN": asset("p20_garden_anchor.png", "dormant rooftop garden and skyline payoff", "the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below", "Empty dormant paper-craft rooftop garden under indigo storm, dry folded plants and central soil bowl, locked 28mm vertical wide"),
     }
+    for anchor in assets.values():
+        anchor_path = Path(anchor["file"])
+        anchor["render_file"] = f"{anchor_path.stem}_rawref{anchor_path.suffix}"
     specs = [
         ("HOOK", "flooded_alley", "rain_world", ["NONO_PORTRAIT", "FLOODED_ALLEY"], "Nono splashes into the flooded alley under ordinary downward rain; a warm seed glow pulses beneath blue paper water near her red boot.", "28mm low vertical track from puddle to stacked balconies", {}, {"nono_location": "alley_seed_puddle"}),
         ("HOOK", "flooded_alley", "seed_found", ["NONO_PORTRAIT", "FLOODED_ALLEY"], "She kneels, cups one glowing seed in her right palm, and shields it with her saffron cape while the surrounding puddle becomes still.", "70mm hand-to-face tilt, seed stays single and centered", {"seed": "glowing_in_gutter"}, {"seed": "in_nono_right_palm", "nono_right_hand": "glowing_seed"}),
@@ -183,6 +205,12 @@ def watercolor_case() -> tuple[dict, dict, dict]:
         ("PAYOFF", "rooftop_garden", "garden_blooms", ["NONO_FOX_DUO", "ROOFTOP_GARDEN"], "One paper stem rises from the bowl and unfolds into a luminous tree; waves of smaller folded flowers open outward across every planter.", "28mm center-out crane, single continuous bloom wave", {"seed": "germinating", "garden": "dry_and_dormant"}, {"garden": "fully_bloomed", "seed": "luminous_tree"}),
         ("PAYOFF", "rooftop_garden", "city_waterfall", ["NONO_PORTRAIT", "ROOFTOP_GARDEN"], "The bamboo water wheel turns, sending clean blue ribbons down the drainpipes; below, the stacked city windows warm one vertical row at a time.", "24mm high wide down the vertical city canyon", {"garden": "fully_bloomed", "rain": "falling_gently_on_garden"}, {"sky": "indigo_clearing", "drainpipe": "clean_water_downward"}),
         ("PAYOFF", "rooftop_garden", "friendship_finale", ["NONO_FOX_DUO", "ROOFTOP_GARDEN"], "Nono sits beneath the luminous paper tree; the fox refolds into fox form on her shoulder, and one last upward droplet becomes a star before the handmade page closes to black.", "50mm rear three-quarter two-shot, slow pull revealing the vertical city", {"garden": "fully_bloomed", "fox": "curled_as_windbreak"}, {"fox": "resting_on_nono_shoulder", "rain": "stopped", "sky": "clear_with_one_new_star"}),
+    ]
+    specs = [
+        (*spec[:3], [item for ref in spec[3] for item in (
+            ["NONO_PORTRAIT", "FOX_PORTRAIT"] if ref == "NONO_FOX_DUO" else [ref]
+        )], *spec[4:])
+        for spec in specs
     ]
     shots, previous = [], "START"
     for i, spec in enumerate(specs, 1):

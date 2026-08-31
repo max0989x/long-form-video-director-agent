@@ -1,0 +1,165 @@
+{
+  "project_id": "H3D_UPWARD_RAIN_PORTRAIT_V1",
+  "fps": 24,
+  "total_frames": 240,
+  "total_duration_seconds": 10.0,
+  "shots": [
+    {
+      "shot_id": "W08",
+      "stage": "DEVELOPMENT",
+      "frames": 60,
+      "location": "drainpipe_balconies",
+      "shot_role": "fox_caught",
+      "refs": [
+        "FOX_PORTRAIT",
+        "BALCONY_BRIDGE"
+      ],
+      "action": "The fox jumps through rising rain but its indigo tail catches on a wooden clothespin; it hangs safely by one fold and kicks once.",
+      "camera": "85mm close vertical, deep alley drop soft behind",
+      "requires": {
+        "beat": "W07",
+        "fox": "guiding_one_level_above"
+      },
+      "sets": {
+        "beat": "W08",
+        "fox": "caught_by_tail_clothespin"
+      },
+      "transition": {
+        "in": "match_cut_on_shape",
+        "out": "hard_cut_on_motion",
+        "audio_in": "W_A07",
+        "audio_out": "W_A08"
+      },
+      "pass": [
+        "single readable paper-craft action",
+        "seed and fox state remain unique",
+        "vertical geography remains coherent"
+      ],
+      "fail": [
+        "photorealism",
+        "extra seed or fox",
+        "unmotivated flight or broken paper anatomy"
+      ]
+    },
+    {
+      "shot_id": "W11",
+      "stage": "DEVELOPMENT",
+      "frames": 60,
+      "location": "laundry_bridge",
+      "shot_role": "bridge_break",
+      "refs": [
+        "NONO_PORTRAIT",
+        "BALCONY_BRIDGE"
+      ],
+      "action": "The rear knot tears once; the bridge tilts steeply and Nono drops to one knee, gripping the front rope while the seed pouch swings but stays closed.",
+      "camera": "40mm side profile, one physical tilt with fixed horizon reference",
+      "requires": {
+        "beat": "W10",
+        "laundry_bridge": "intact_but_wet",
+        "seed_pouch": "closed_with_seed"
+      },
+      "sets": {
+        "beat": "W11",
+        "laundry_bridge": "rear_knot_torn",
+        "nono_location": "tilted_bridge_center"
+      },
+      "transition": {
+        "in": "foreground_wipe",
+        "out": "sound_bridge_cut",
+        "audio_in": "W_A10",
+        "audio_out": "W_A11"
+      },
+      "pass": [
+        "single readable paper-craft action",
+        "seed and fox state remain unique",
+        "vertical geography remains coherent"
+      ],
+      "fail": [
+        "photorealism",
+        "extra seed or fox",
+        "unmotivated flight or broken paper anatomy"
+      ]
+    },
+    {
+      "shot_id": "W16",
+      "stage": "CLIMAX",
+      "frames": 60,
+      "location": "clock_roof",
+      "shot_role": "edge_catch",
+      "refs": [
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
+        "CLOCK_ROOF"
+      ],
+      "action": "Nono slides down two roof tiles, catches the returning seed in both hands at the gutter edge, and stops with one boot against the brass drain bracket.",
+      "camera": "40mm steep top-down vertical, clear stopping contact",
+      "requires": {
+        "beat": "W15",
+        "seed": "redirected_toward_nono",
+        "nono_location": "clock_roof_gutter"
+      },
+      "sets": {
+        "beat": "W16",
+        "seed": "secured_in_both_hands",
+        "nono_location": "clock_roof_edge_safe"
+      },
+      "transition": {
+        "in": "eyeline_cut",
+        "out": "foreground_wipe",
+        "audio_in": "W_A15",
+        "audio_out": "W_A16"
+      },
+      "pass": [
+        "single readable paper-craft action",
+        "seed and fox state remain unique",
+        "vertical geography remains coherent"
+      ],
+      "fail": [
+        "photorealism",
+        "extra seed or fox",
+        "unmotivated flight or broken paper anatomy"
+      ]
+    },
+    {
+      "shot_id": "W24",
+      "stage": "PAYOFF",
+      "frames": 60,
+      "location": "rooftop_garden",
+      "shot_role": "friendship_finale",
+      "refs": [
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
+        "ROOFTOP_GARDEN"
+      ],
+      "action": "Nono sits beneath the luminous paper tree; the fox refolds into fox form on her shoulder, and one last upward droplet becomes a star before the handmade page closes to black.",
+      "camera": "50mm rear three-quarter two-shot, slow pull revealing the vertical city",
+      "requires": {
+        "beat": "W23",
+        "garden": "fully_bloomed",
+        "fox": "curled_as_windbreak"
+      },
+      "sets": {
+        "beat": "W24",
+        "fox": "resting_on_nono_shoulder",
+        "rain": "stopped",
+        "sky": "clear_with_one_new_star"
+      },
+      "transition": {
+        "in": "sound_bridge_cut",
+        "out": "blackout_reveal",
+        "audio_in": "W_A23",
+        "audio_out": "W_A24"
+      },
+      "pass": [
+        "single readable paper-craft action",
+        "seed and fox state remain unique",
+        "vertical geography remains coherent"
+      ],
+      "fail": [
+        "photorealism",
+        "extra seed or fox",
+        "unmotivated flight or broken paper anatomy"
+      ]
+    }
+  ]
+}

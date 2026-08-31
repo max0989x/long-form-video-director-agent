@@ -78,8 +78,8 @@ def simulate(story: dict[str, Any], manifest: dict[str, Any]) -> tuple[list[dict
         if int(shot["frames"]) < 24:
             raise ValueError(f"{sid}: shots under one second are forbidden")
         refs = shot.get("refs", [])
-        if len(refs) > 2:
-            raise ValueError(f"{sid}: at most two image references")
+        if len(refs) > 3:
+            raise ValueError(f"{sid}: at most three image references")
         for key, expected in shot.get("requires", {}).items():
             actual = state.get(key, "<MISSING>")
             if actual != expected:
@@ -128,7 +128,10 @@ def simulate(story: dict[str, Any], manifest: dict[str, Any]) -> tuple[list[dict
     return ledger, edl
 
 
-def prompt_for(shot: dict[str, Any], assets: dict[str, Any], state_row: dict[str, Any], fps: int = 24) -> tuple[str, list[str]]:
+def prompt_for(
+    shot: dict[str, Any], assets: dict[str, Any], state_row: dict[str, Any],
+    fps: int = 24, orientation: str = "landscape",
+) -> tuple[str, list[str]]:
     definitions = []
     files = []
     for i, asset_id in enumerate(shot.get("refs", []), 1):
@@ -136,11 +139,19 @@ def prompt_for(shot: dict[str, Any], assets: dict[str, Any], state_row: dict[str
             raise ValueError(f"{shot['shot_id']}: unknown asset {asset_id}")
         asset = assets[asset_id]
         definitions.append(f"<Picture {i}> LOCKS {asset['role']}: {asset['canonical_prompt']}.")
-        files.append(asset["file"])
+        files.append(asset.get("render_file", asset["file"]))
     req = "; ".join(f"{k}={v}" for k, v in shot.get("requires", {}).items()) or "none"
     changes = "; ".join(f"{k}={v}" for k, v in shot.get("sets", {}).items()) or "none"
     tr = shot["transition"]
     dialogue = f"\nDIALOGUE / VOICE: {shot['dialogue']}" if shot.get("dialogue") else ""
+    portrait_policy = (
+        "PORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise "
+        "after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in "
+        "the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, "
+        "hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add "
+        "background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\n"
+        if orientation == "portrait" else ""
+    )
     prompt = (
         "REFERENCE LOCKS:\n" + "\n".join(definitions)
         + f"\n\nATOMIC CINEMATIC SHOT {shot['shot_id']} — {shot['stage']} / {shot['shot_role']} — "
@@ -149,6 +160,7 @@ def prompt_for(shot: dict[str, Any], assets: dict[str, Any], state_row: dict[str
         + f"START STATE LOCKS: {req}.\n"
         + f"PRIMARY ACTION: {shot['action']}\n"
         + f"CAMERA AND AXIS: {shot['camera']}; preserve established screen direction and spatial geography.\n"
+        + portrait_policy
         + f"ENTRY TRANSITION: {tr.get('in')}. EXIT TRANSITION: {tr.get('out')}.\n"
         + f"SOUND BRIDGE: enter={tr.get('audio_in', 'none')}; leave={tr.get('audio_out', 'none')}."
         + dialogue
@@ -158,8 +170,8 @@ def prompt_for(shot: dict[str, Any], assets: dict[str, Any], state_row: dict[str
         + "; visible text; subtitles; logos; watermarks; identity or wardrobe drift."
     )
     words = len(prompt.split())
-    if not 95 <= words <= 290:
-        raise ValueError(f"{shot['shot_id']}: prompt budget {words}, expected 95-290")
+    if not 95 <= words <= 360:
+        raise ValueError(f"{shot['shot_id']}: prompt budget {words}, expected 95-360")
     return prompt, files
 
 
@@ -171,8 +183,6 @@ def workflow(story: dict, manifest: dict, registry: dict, ledger: list[dict], *,
     orientation = story.get("orientation", "landscape")
     if orientation not in {"landscape", "portrait"}:
         raise ValueError(f"unsupported orientation: {orientation}")
-    if orientation == "portrait":
-        width, height = height, width
     assets = registry["assets"]
     graph: dict[str, Any] = {
         "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors", "weight_dtype": "default"}},
@@ -185,10 +195,10 @@ def workflow(story: dict, manifest: dict, registry: dict, ledger: list[dict], *,
     for offset, asset_id in enumerate(used, 10):
         node_id = str(offset)
         asset_nodes[asset_id] = node_id
-        graph[node_id] = {"class_type": "LoadImage", "inputs": {"image": assets[asset_id]["file"]}}
+        graph[node_id] = {"class_type": "LoadImage", "inputs": {"image": assets[asset_id].get("render_file", assets[asset_id]["file"])}}
     combine = {}
     for index, (shot, state_row) in enumerate(zip(manifest["shots"], ledger)):
-        prompt, _ = prompt_for(shot, assets, state_row, int(story["fps"]))
+        prompt, _ = prompt_for(shot, assets, state_row, int(story["fps"]), orientation)
         inputs: dict[str, Any] = {"prompt": prompt, "duration_sec": shot["frames"] / story["fps"]}
         for ref_index, asset_id in enumerate(shot.get("refs", [])):
             inputs[f"ref_images.ref_image_{ref_index}"] = [asset_nodes[asset_id], 0]

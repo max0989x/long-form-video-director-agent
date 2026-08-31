@@ -1,0 +1,8 @@
+<h1>EXP-0019-DRAFT-001｜5090 全量实渲与视觉门禁</h1>
+<table><thead><tr><th background-color="light-gray"><p>项目</p></th><th background-color="light-gray"><p>实测</p></th></tr></thead><tbody><tr><td><p>机器</p></td><td><p>RTX 5090 31.36 GiB，PyTorch 2.12.1+cu130，ComfyUI 0.30.1</p></td></tr><tr><td><p>规模</p></td><td><p>24 个原子镜头，1440 帧，24 fps，60.00 秒</p></td></tr><tr><td><p>分辨率</p></td><td><p>H3 原始张量 640×352；无裁切顺时针旋转后交付 352×640</p></td></tr><tr><td><p>耗时</p></td><td><p>约 342 秒（5 分 42 秒）</p></td></tr><tr><td><p>技术状态</p></td><td background-color="light-green"><p>TECH PASS：完整视频、音频、时长和画幅均生成成功</p></td></tr><tr><td><p>视觉状态</p></td><td background-color="light-red"><p>QUALITY FAIL：人物基本稳定，但大量关键动作和剧情状态未被执行</p></td></tr></tbody></table>
+<img path="@./runs/EXP-0019-DRAFT-001/review/overview_24shots.jpg" caption="EXP-0019 全片 24 镜联系表：仅用于视觉审计，不代表质量通过"/>
+<h2>关键发现</h2>
+<ul><li>人物身份与竖屏方向合同基本成立，说明“角色锚 + 场景锚 + 旋转交付”可用。</li><li>H3 在多角色、镜中人、开箱、递药、双重揭示等复合动作上经常只保留人物肖像，忽略动作与场景。</li><li>一次渲染整分钟即便拥有 24 段提示词，仍会出现跨段语义挤压；导演台必须支持镜头级拒绝、单镜重跑与精确替换。</li><li>双人合影锚会污染角色和医疗情境，已从生产架构删除；双人镜头改为两个独立人物锚加一个场景锚，最多三参考图。</li></ul>
+<h2>结论</h2>
+<callout emoji="⛔" background-color="light-red" border-color="red"><p><b>本片不能交付。</b>技术链路通过，但故事动作门禁失败。下一轮不重算全部 60 秒，只针对被拒镜头使用更小的原子动作、地点优先参考顺序和镜头级替换。</p></callout>
+

@@ -163,7 +163,8 @@
       "location": "flooded_alley",
       "shot_role": "upward_route",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "FLOODED_ALLEY"
       ],
       "action": "The fox taps the red drainpipe, then springs onto it; a ribbon of upward water becomes temporary steps and Nono secures the seed inside her round pouch.",
@@ -203,7 +204,8 @@
       "location": "drainpipe_balconies",
       "shot_role": "first_climb",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "BALCONY_BRIDGE"
       ],
       "action": "Nono climbs the drainpipe footholds while the fox bounds one balcony ahead; upward rain supports her boots but never carries her body.",
@@ -316,7 +318,8 @@
       "location": "drainpipe_balconies",
       "shot_role": "rescue_fox",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "BALCONY_BRIDGE"
       ],
       "action": "Nono braces both red boots, reaches with her right hand, releases the single clothespin, and catches the fox against her cape without crushing its folds.",
@@ -354,7 +357,8 @@
       "location": "laundry_bridge",
       "shot_role": "bridge_entry",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "BALCONY_BRIDGE"
       ],
       "action": "They step onto the wet laundry-line bridge, Nono leading and the fox following one pace behind; cloth panels rise like curtains in the reversed rain.",
@@ -470,7 +474,8 @@
       "location": "laundry_bridge",
       "shot_role": "leap_to_roof",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "BALCONY_BRIDGE"
       ],
       "action": "Using the glider's lift, Nono pushes from the tilted bridge and lands with both boots on the clock-roof gutter; the broken bridge falls back, not into the street.",
@@ -587,7 +592,8 @@
       "location": "clock_roof",
       "shot_role": "edge_catch",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "CLOCK_ROOF"
       ],
       "action": "Nono slides down two roof tiles, catches the returning seed in both hands at the gutter edge, and stops with one boot against the brass drain bracket.",
@@ -626,7 +632,8 @@
       "location": "clock_roof",
       "shot_role": "bell_step",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "CLOCK_ROOF"
       ],
       "action": "The fox pulls the bell rope once; the brass bell swings and its rising sound becomes a circular water step leading toward the garden tower.",
@@ -741,7 +748,8 @@
       "location": "rooftop_garden",
       "shot_role": "planting",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "ROOFTOP_GARDEN"
       ],
       "action": "She presses the single glowing seed into the center bowl with both thumbs while the fox curls around it as a white paper windbreak.",
@@ -780,7 +788,8 @@
       "location": "rooftop_garden",
       "shot_role": "rain_returns",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "ROOFTOP_GARDEN"
       ],
       "action": "Upward rain pauses above the garden, turns into suspended blue beads, then falls gently into the center bowl without touching Nono or deforming the fox.",
@@ -819,7 +828,8 @@
       "location": "rooftop_garden",
       "shot_role": "garden_blooms",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "ROOFTOP_GARDEN"
       ],
       "action": "One paper stem rises from the bowl and unfolds into a luminous tree; waves of smaller folded flowers open outward across every planter.",
@@ -897,7 +907,8 @@
       "location": "rooftop_garden",
       "shot_role": "friendship_finale",
       "refs": [
-        "NONO_FOX_DUO",
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
         "ROOFTOP_GARDEN"
       ],
       "action": "Nono sits beneath the luminous paper tree; the fox refolds into fox form on her shoulder, and one last upward droplet becomes a star before the handmade page closes to black.",

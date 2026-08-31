@@ -4,7 +4,7 @@
 
 这是一套基于 MiniMax H3 和 ComfyUI 的“一分钟叙事视频导演层”。它不要求视频模型一次自由发挥一分钟，而是把剧本编译为原子镜头、显式世界状态、角色/场景锚点、逐镜 Prompt、分级渲染、质量门禁和精确剪辑表。
 
-> 仓库包含工作流、编排代码、实验记录和小体积预览证据，不包含 MiniMax H3 模型权重。两个新竖屏案例已完成编译和本地合同验证，但在 GPU 真正生成并审片以前，不把它们描述为已出片。
+> 仓库包含工作流、编排代码、实验记录和小体积预览证据，不包含 MiniMax H3 模型权重。两个竖屏案例均已在 RTX 5090 实渲，并按真实视觉门禁结果记录。
 
 ## 当前进展
 
@@ -15,12 +15,18 @@
 | 第一个一分钟基线 | 技术通过 / 质量失败 | 10镜，59.46秒 | 证明单纯拼接不等于导演系统 |
 | Draft性能架构 | 通过 | 640×352，12步 | 模型常驻使四镜批次从382.4秒降到264.3秒，改善30.9% |
 | 复杂一分钟导演预览 | 通过 | 26镜，1440帧，60秒 | 640×352 Draft首轮317.16秒，之后只返工拒绝镜头 |
-| 竖屏写实悬疑 | 编译通过 / GPU待运行 | 24镜，精确60秒 | Draft 352×640；Final 480×864；7个角色/场景锚点 |
-| 竖屏水彩幻想 | 编译通过 / GPU待运行 | 24镜，精确60秒 | Draft 352×640；Final 480×864；7个角色/场景锚点 |
+| 竖屏写实悬疑 | 技术通过 / 质量失败 | 24镜，精确1440帧 | 人物身份与方向稳定，但大量剧本动作失败，继续选择性返工 |
+| 竖屏水彩幻想 | 导演预览条件通过 | 24镜，精确60秒 | 7个失败镜头局部返工后，23通过、1编舞降级、0拒绝 |
 
 [查看当前选定的一分钟导演预览](runs/EXP-0017-SELECTED/H3D_v5_60S_SELECTED_PREVIEW.mp4)
 
 ![EXP-0017全片审片表](runs/EXP-0017-SELECTED/full_cut_shot_review.jpg)
+
+最新竖屏结果为 EXP-0020 V3：352×640、24 fps、精确60.00秒的12步Draft导演预览，不冒充25步Final母版。
+
+[查看 EXP-0020 V3](runs/EXP-0020-FINAL-V3/upward_rain_exact_60s_portrait.mp4)
+
+![EXP-0020 V3 24镜总览](runs/EXP-0020-FINAL-V3/overview_24shots.jpg)
 
 ## 导演台架构
 
@@ -49,6 +55,7 @@
 - 剧本/角色库/分镜：`project_portrait_floor13/`
 - 状态台账、EDL和API工作流：`production/portrait_floor13/`
 - ComfyUI画布：`workflows/ui/H3D_PORTRAIT_FLOOR13_*_60S.json`
+- 6个生产锚点：2个人物 + 4个场景
 - Draft：**352×640 / 12步**
 - Final：**480×864 / 25步**
 - 交付：可无裁切放大至 **720×1280**
@@ -60,6 +67,7 @@
 - 剧本/角色库/分镜：`project_portrait_upward_rain/`
 - 状态台账、EDL和API工作流：`production/portrait_upward_rain/`
 - ComfyUI画布：`workflows/ui/H3D_PORTRAIT_UPWARD_RAIN_*_60S.json`
+- 6个生产锚点；终镜返工另加1个“盛开花园”状态锚
 - Draft：**352×640 / 12步**
 - Final：**480×864 / 25步**
 - 交付：可无裁切放大至 **720×1280**
@@ -87,7 +95,15 @@ python -m pip install -r requirements.txt
 python tools/validate_portrait_cases.py
 ```
 
-验证输出应包含 `"status": "passed"`，两个案例各24镜、1440帧、60秒和7个锚点。
+验证输出应包含 `"status": "passed"`，两个案例各24镜、1440目标帧、60秒和6个生产锚点。
+
+H3会把请求的60帧镜头对齐到73帧合法潜空间窗口。不能从整片末尾一次裁掉312帧，否则会破坏结尾；必须逐镜保留前60帧，再旋转并按EDL回填：
+
+```bash
+python tools/conform_director_cut.py raw.mp4 shot_manifest.json exact_raw.mp4 --ffmpeg /path/to/ffmpeg
+python tools/conform_portrait.py exact_raw.mp4 exact_portrait.mp4 --profile draft --ffmpeg /path/to/ffmpeg
+python tools/splice_repair_cut.py base.mp4 repair.mp4 shot_manifest.json repair.manifest.json output.mp4 --ffmpeg /path/to/ffmpeg
+```
 
 性能实验使用的可选显存清理补丁也已保存。它删除重复的段间卸载，只保留下一段采样前的一次清理：
 

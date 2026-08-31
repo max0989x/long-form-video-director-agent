@@ -1,0 +1,49 @@
+{
+  "project_id": "H3D_UPWARD_RAIN_PORTRAIT_V1",
+  "fps": 24,
+  "total_frames": 60,
+  "total_duration_seconds": 2.5,
+  "shots": [
+    {
+      "shot_id": "W24",
+      "stage": "PAYOFF",
+      "frames": 60,
+      "location": "rooftop_garden",
+      "shot_role": "friendship_finale",
+      "refs": [
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
+        "ROOFTOP_GARDEN"
+      ],
+      "action": "Nono sits beneath the luminous paper tree; the fox refolds into fox form on her shoulder, and one last upward droplet becomes a star before the handmade page closes to black.",
+      "camera": "50mm rear three-quarter two-shot, slow pull revealing the vertical city",
+      "requires": {
+        "beat": "W23",
+        "garden": "fully_bloomed",
+        "fox": "curled_as_windbreak"
+      },
+      "sets": {
+        "beat": "W24",
+        "fox": "resting_on_nono_shoulder",
+        "rain": "stopped",
+        "sky": "clear_with_one_new_star"
+      },
+      "transition": {
+        "in": "sound_bridge_cut",
+        "out": "blackout_reveal",
+        "audio_in": "W_A23",
+        "audio_out": "W_A24"
+      },
+      "pass": [
+        "single readable paper-craft action",
+        "seed and fox state remain unique",
+        "vertical geography remains coherent"
+      ],
+      "fail": [
+        "photorealism",
+        "extra seed or fox",
+        "unmotivated flight or broken paper anatomy"
+      ]
+    }
+  ]
+}

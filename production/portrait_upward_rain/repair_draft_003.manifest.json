@@ -1,0 +1,127 @@
+{
+  "project_id": "H3D_UPWARD_RAIN_PORTRAIT_V1",
+  "fps": 24,
+  "total_frames": 180,
+  "total_duration_seconds": 7.5,
+  "shots": [
+    {
+      "shot_id": "W09",
+      "stage": "DEVELOPMENT",
+      "frames": 60,
+      "location": "drainpipe_balconies",
+      "shot_role": "rescue_fox",
+      "refs": [
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
+        "BALCONY_BRIDGE"
+      ],
+      "action": "Nono braces both red boots, reaches with her right hand, releases the single clothespin, and catches the fox against her cape without crushing its folds.",
+      "camera": "55mm medium, complete hand contact visible",
+      "requires": {
+        "beat": "W08",
+        "fox": "caught_by_tail_clothespin",
+        "nono_location": "middle_balconies"
+      },
+      "sets": {
+        "beat": "W09",
+        "fox": "safe_in_nono_right_arm"
+      },
+      "transition": {
+        "in": "hard_cut_on_motion",
+        "out": "eyeline_cut",
+        "audio_in": "W_A08",
+        "audio_out": "W_A09"
+      },
+      "pass": [
+        "single readable paper-craft action",
+        "seed and fox state remain unique",
+        "vertical geography remains coherent"
+      ],
+      "fail": [
+        "photorealism",
+        "extra seed or fox",
+        "unmotivated flight or broken paper anatomy"
+      ]
+    },
+    {
+      "shot_id": "W13",
+      "stage": "REVERSAL",
+      "frames": 60,
+      "location": "laundry_bridge",
+      "shot_role": "leap_to_roof",
+      "refs": [
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
+        "BALCONY_BRIDGE"
+      ],
+      "action": "Using the glider's lift, Nono pushes from the tilted bridge and lands with both boots on the clock-roof gutter; the broken bridge falls back, not into the street.",
+      "camera": "28mm upward arc ending on stable roof edge",
+      "requires": {
+        "beat": "W12",
+        "nono_location": "tilted_bridge_center",
+        "fox": "origami_glider"
+      },
+      "sets": {
+        "beat": "W13",
+        "nono_location": "clock_roof_gutter",
+        "laundry_bridge": "hanging_from_front_rope"
+      },
+      "transition": {
+        "in": "blackout_reveal",
+        "out": "match_cut_on_shape",
+        "audio_in": "W_A12",
+        "audio_out": "W_A13"
+      },
+      "pass": [
+        "single readable paper-craft action",
+        "seed and fox state remain unique",
+        "vertical geography remains coherent"
+      ],
+      "fail": [
+        "photorealism",
+        "extra seed or fox",
+        "unmotivated flight or broken paper anatomy"
+      ]
+    },
+    {
+      "shot_id": "W20",
+      "stage": "CLIMAX",
+      "frames": 60,
+      "location": "rooftop_garden",
+      "shot_role": "planting",
+      "refs": [
+        "NONO_PORTRAIT",
+        "FOX_PORTRAIT",
+        "ROOFTOP_GARDEN"
+      ],
+      "action": "She presses the single glowing seed into the center bowl with both thumbs while the fox curls around it as a white paper windbreak.",
+      "camera": "70mm overhead hands-and-fox insert, one seed only",
+      "requires": {
+        "beat": "W19",
+        "seed": "secured_in_both_hands",
+        "garden": "dry_and_dormant"
+      },
+      "sets": {
+        "beat": "W20",
+        "seed": "planted_in_center_bowl",
+        "fox": "curled_as_windbreak"
+      },
+      "transition": {
+        "in": "match_cut_on_shape",
+        "out": "hard_cut_on_motion",
+        "audio_in": "W_A19",
+        "audio_out": "W_A20"
+      },
+      "pass": [
+        "single readable paper-craft action",
+        "seed and fox state remain unique",
+        "vertical geography remains coherent"
+      ],
+      "fail": [
+        "photorealism",
+        "extra seed or fox",
+        "unmotivated flight or broken paper anatomy"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 A reproducible director layer for building coherent one-minute narrative videos with MiniMax H3 and ComfyUI. Instead of asking a video model to improvise for 60 seconds, this project compiles a script into atomic shots, explicit world-state transitions, reusable identity/location anchors, per-shot prompts, render tiers, review gates, and an exact edit decision list.
 
-> This repository contains workflows, orchestration code, experiment evidence, and small preview assets. It does **not** redistribute MiniMax H3 model weights. The two new portrait cases are fully compiled and locally validated, but are not presented as rendered results until GPU execution and visual review are complete.
+> This repository contains workflows, orchestration code, experiment evidence, and small preview assets. It does **not** redistribute MiniMax H3 model weights. Both portrait cases have now been rendered on an RTX 5090 and are reported with their actual visual-gate outcomes.
 
 ## What works today
 
@@ -15,14 +15,20 @@ A reproducible director layer for building coherent one-minute narrative videos 
 | First 60-second baseline | Technical pass / quality fail | 10 shots, 59.46 s | Proved that concatenation alone is not a director system |
 | Draft performance architecture | Pass | 640×352, 12 steps | Model residency improved a 4-shot batch from 382.4 s to 264.3 s (-30.9%) |
 | Complex one-minute director preview | Pass | 26 shots, 1440 frames, 60 s | Draft assembled at 640×352; first pass took 317.16 s, then only rejected shots were repaired |
-| Portrait live-action thriller | Compile pass / GPU pending | 24 shots, exact 60 s | Draft 352×640; final 480×864; seven identity/location anchors |
-| Portrait watercolor fantasy | Compile pass / GPU pending | 24 shots, exact 60 s | Draft 352×640; final 480×864; seven identity/location anchors |
+| Portrait live-action thriller | Technical pass / quality fail | 24 shots, exact 1440 frames | Identity and direction held, but too many scripted actions failed; selective repair remains in progress |
+| Portrait watercolor fantasy | Director preview conditional | 24 shots, exact 60 s | 23 pass, 1 choreography downgrade, 0 reject after seven shot-level repairs |
 
 The selected 60-second director preview and its review sheet are checked in as experiment evidence:
 
 [Open the selected preview](runs/EXP-0017-SELECTED/H3D_v5_60S_SELECTED_PREVIEW.mp4)
 
 ![EXP-0017 full-cut review sheet](runs/EXP-0017-SELECTED/full_cut_shot_review.jpg)
+
+The latest portrait result is EXP-0020 V3. It is a 352×640, 24 fps, exact 60.00-second Draft preview; it is not mislabeled as a 25-step Final master.
+
+[Open EXP-0020 V3](runs/EXP-0020-FINAL-V3/upward_rain_exact_60s_portrait.mp4)
+
+![EXP-0020 V3 24-shot review sheet](runs/EXP-0020-FINAL-V3/overview_24shots.jpg)
 
 ## Director architecture
 
@@ -40,7 +46,8 @@ flowchart TD
     I -->|reject| J[Repair only the failed shot]
     J --> H
     I -->|accept| K[Final render: 25 steps]
-    K --> L[EDL conform to exactly 1440 frames / 60 s]
+    K --> L[Per-shot H3 window conform: 73 to 60 frames]
+    L --> M[EDL splice to exactly 1440 frames / 60 s]
 ```
 
 The core rule is one important state change per shot. Each shot declares:
@@ -62,6 +69,7 @@ A pharmacy courier follows a spectral child through a stalled elevator and an im
 - Source: `project_portrait_floor13/`
 - API workflows: `production/portrait_floor13/`
 - ComfyUI canvases: `workflows/ui/H3D_PORTRAIT_FLOOR13_*_60S.json`
+- Six production anchors: two characters and four locations
 - Native draft: **352×640**, 12 steps
 - Native final: **480×864**, 25 steps
 - Delivery conform: **720×1280**, no crop
@@ -73,6 +81,7 @@ A watercolor girl and an origami fox chase one glowing seed up a vertical paper 
 - Source: `project_portrait_upward_rain/`
 - API workflows: `production/portrait_upward_rain/`
 - ComfyUI canvases: `workflows/ui/H3D_PORTRAIT_UPWARD_RAIN_*_60S.json`
+- Six production anchors: two characters and four locations; the repaired finale adds one state-specific bloomed-garden anchor
 - Native draft: **352×640**, 12 steps
 - Native final: **480×864**, 25 steps
 - Delivery conform: **720×1280**, no crop
@@ -130,7 +139,15 @@ git -C vendor/ComfyUI_MiniMaxH3_Director apply ../../patches/aimixer-pre-sample-
 python tools/validate_portrait_cases.py
 ```
 
-Expected result: `"status": "passed"`, with 24 shots, 1440 frames, 60 seconds, and seven anchors for each case.
+Expected result: `"status": "passed"`, with 24 shots, 1440 target frames, 60 seconds, and six production anchors for each case.
+
+H3 rounds a requested 60-frame shot to a legal 73-frame latent window. Do not trim 13×24 frames from the end of the whole movie: that would destroy the final shots. Conform each shot at its own boundary, then rotate and splice:
+
+```bash
+python tools/conform_director_cut.py raw.mp4 shot_manifest.json exact_raw.mp4 --ffmpeg /path/to/ffmpeg
+python tools/conform_portrait.py exact_raw.mp4 exact_portrait.mp4 --profile draft --ffmpeg /path/to/ffmpeg
+python tools/splice_repair_cut.py base.mp4 repair.mp4 shot_manifest.json repair.manifest.json output.mp4 --ffmpeg /path/to/ffmpeg
+```
 
 ### 3. Rebuild a portrait API workflow
 
@@ -181,4 +198,4 @@ The custom node under `vendor/ComfyUI_MiniMaxH3_Director` points to [AIMixer/Com
 
 ## Experiment log
 
-The experiment sequence is intentionally preserved, including failed attempts. EXP-0005 proved the quality failure of naive concatenation; EXP-0007 through EXP-0014 isolated transition and action failures; EXP-0015 established the speed architecture; EXP-0017 produced the current one-minute rendered milestone; EXP-0019 and EXP-0020 extend the compiler to portrait live action and watercolor animation.
+The experiment sequence is intentionally preserved, including failed attempts. EXP-0005 proved the quality failure of naive concatenation; EXP-0007 through EXP-0014 isolated transition and action failures; EXP-0015 established the speed architecture; EXP-0017 produced the first one-minute rendered milestone. EXP-0019 proved that technical completion still does not guarantee scripted action. EXP-0020 V3 validates location-first references, state-specific environment anchors, per-shot latent-window conform, and selective EDL replacement.

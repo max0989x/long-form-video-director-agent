@@ -1,0 +1,717 @@
+{
+  "prompt": [
+    39,
+    "5a918c96-9050-486b-8683-76844d26639f",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "10": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "p20_nono_anchor_rawref.png"
+        }
+      },
+      "11": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "p20_alley_anchor_rawref.png"
+        }
+      },
+      "12": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "p20_fox_anchor_rawref.png"
+        }
+      },
+      "13": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "p20_balcony_anchor_rawref.png"
+        }
+      },
+      "14": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "p20_clock_roof_anchor_rawref.png"
+        }
+      },
+      "15": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "p20_garden_anchor_rawref.png"
+        }
+      },
+      "30": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS flooded alley vertical geography: the same narrow watercolor alley with blue paper puddles, red drainpipe climbing frame-right, stacked windows above and no readable signs.\n\nATOMIC CINEMATIC SHOT W01 — HOOK / rain_world — 2.500s.\nLOCATION: flooded_alley.\nSTART STATE LOCKS: beat=START.\nPRIMARY ACTION: Nono splashes into the flooded alley under ordinary downward rain; a warm seed glow pulses beneath blue paper water near her red boot.\nCAMERA AND AXIS: 28mm low vertical track from puddle to stacked balconies; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: match_cut_on_shape.\nSOUND BRIDGE: enter=none; leave=W_A01.\nEND STATE LOCKS: beat=W01; nono_location=alley_seed_puddle.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "11",
+            0
+          ]
+        }
+      },
+      "31": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS flooded alley vertical geography: the same narrow watercolor alley with blue paper puddles, red drainpipe climbing frame-right, stacked windows above and no readable signs.\n\nATOMIC CINEMATIC SHOT W02 — HOOK / seed_found — 2.500s.\nLOCATION: flooded_alley.\nSTART STATE LOCKS: beat=W01; seed=glowing_in_gutter.\nPRIMARY ACTION: She kneels, cups one glowing seed in her right palm, and shields it with her saffron cape while the surrounding puddle becomes still.\nCAMERA AND AXIS: 70mm hand-to-face tilt, seed stays single and centered; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: match_cut_on_shape. EXIT TRANSITION: hard_cut_on_motion.\nSOUND BRIDGE: enter=W_A01; leave=W_A02.\nEND STATE LOCKS: beat=W02; seed=in_nono_right_palm; nono_right_hand=glowing_seed.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "11",
+            0
+          ]
+        }
+      },
+      "32": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS flooded alley vertical geography: the same narrow watercolor alley with blue paper puddles, red drainpipe climbing frame-right, stacked windows above and no readable signs.\n\nATOMIC CINEMATIC SHOT W03 — HOOK / rain_reverses — 2.500s.\nLOCATION: flooded_alley.\nSTART STATE LOCKS: beat=W02; rain=falling_downward; seed=in_nono_right_palm.\nPRIMARY ACTION: Every raindrop around Nono pauses, then rises upward in long indigo threads; her braids and cape lift gently as she looks toward the roofs.\nCAMERA AND AXIS: 35mm vertical crane following reversed drops upward; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: hard_cut_on_motion. EXIT TRANSITION: eyeline_cut.\nSOUND BRIDGE: enter=W_A02; leave=W_A03.\nEND STATE LOCKS: beat=W03; rain=flowing_upward; sky=storm_opening_above.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "11",
+            0
+          ]
+        }
+      },
+      "33": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 2> LOCKS flooded alley vertical geography: the same narrow watercolor alley with blue paper puddles, red drainpipe climbing frame-right, stacked windows above and no readable signs.\n\nATOMIC CINEMATIC SHOT W04 — INCITING / fox_unfolds — 2.500s.\nLOCATION: flooded_alley.\nSTART STATE LOCKS: beat=W03; fox=flat_folded_scrap; rain=flowing_upward.\nPRIMARY ACTION: A soaked white paper scrap beside the drain unfolds through four clear creases into the tiny origami fox; it shakes off square droplets and bows to the seed.\nCAMERA AND AXIS: 65mm floor-level locked shot, four readable folds; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: foreground_wipe.\nSOUND BRIDGE: enter=W_A03; leave=W_A04.\nEND STATE LOCKS: beat=W04; fox=awake_origami_fox.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "11",
+            0
+          ]
+        }
+      },
+      "34": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS flooded alley vertical geography: the same narrow watercolor alley with blue paper puddles, red drainpipe climbing frame-right, stacked windows above and no readable signs.\n\nATOMIC CINEMATIC SHOT W05 — INCITING / upward_route — 2.500s.\nLOCATION: flooded_alley.\nSTART STATE LOCKS: beat=W04; fox=awake_origami_fox; seed=in_nono_right_palm.\nPRIMARY ACTION: The fox taps the red drainpipe, then springs onto it; a ribbon of upward water becomes temporary steps and Nono secures the seed inside her round pouch.\nCAMERA AND AXIS: 40mm two-shot, eyeline and water steps lead upward; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: foreground_wipe. EXIT TRANSITION: sound_bridge_cut.\nSOUND BRIDGE: enter=W_A04; leave=W_A05.\nEND STATE LOCKS: beat=W05; seed=inside_seed_pouch; seed_pouch=closed_with_seed; nono_right_hand=empty.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "11",
+            0
+          ]
+        }
+      },
+      "35": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS stacked balconies and laundry bridge geography: the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below.\n\nATOMIC CINEMATIC SHOT W06 — INCITING / first_climb — 2.500s.\nLOCATION: drainpipe_balconies.\nSTART STATE LOCKS: beat=W05; seed_pouch=closed_with_seed.\nPRIMARY ACTION: Nono climbs the drainpipe footholds while the fox bounds one balcony ahead; upward rain supports her boots but never carries her body.\nCAMERA AND AXIS: 28mm side-on vertical tracking, preserve left-to-right climb axis; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: sound_bridge_cut. EXIT TRANSITION: blackout_reveal.\nSOUND BRIDGE: enter=W_A05; leave=W_A06.\nEND STATE LOCKS: beat=W06; nono_location=lower_balconies; fox=guiding_one_level_above.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "13",
+            0
+          ]
+        }
+      },
+      "36": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS stacked balconies and laundry bridge geography: the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below.\n\nATOMIC CINEMATIC SHOT W07 — INCITING / awning_obstacle — 2.500s.\nLOCATION: drainpipe_balconies.\nSTART STATE LOCKS: beat=W06; nono_location=lower_balconies; nono_right_hand=empty.\nPRIMARY ACTION: A heavy folded awning snaps open across the route; Nono ducks, catches its rope with her empty right hand, and swings beneath it to the next ledge.\nCAMERA AND AXIS: 35mm controlled pendulum shot, no full camera orbit; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: match_cut_on_shape.\nSOUND BRIDGE: enter=W_A06; leave=W_A07.\nEND STATE LOCKS: beat=W07; nono_location=middle_balconies.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "13",
+            0
+          ]
+        }
+      },
+      "37": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 2> LOCKS stacked balconies and laundry bridge geography: the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below.\n\nATOMIC CINEMATIC SHOT W08 — DEVELOPMENT / fox_caught — 2.500s.\nLOCATION: drainpipe_balconies.\nSTART STATE LOCKS: beat=W07; fox=guiding_one_level_above.\nPRIMARY ACTION: The fox jumps through rising rain but its indigo tail catches on a wooden clothespin; it hangs safely by one fold and kicks once.\nCAMERA AND AXIS: 85mm close vertical, deep alley drop soft behind; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: match_cut_on_shape. EXIT TRANSITION: hard_cut_on_motion.\nSOUND BRIDGE: enter=W_A07; leave=W_A08.\nEND STATE LOCKS: beat=W08; fox=caught_by_tail_clothespin.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "13",
+            0
+          ]
+        }
+      },
+      "38": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS stacked balconies and laundry bridge geography: the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below.\n\nATOMIC CINEMATIC SHOT W09 — DEVELOPMENT / rescue_fox — 2.500s.\nLOCATION: drainpipe_balconies.\nSTART STATE LOCKS: beat=W08; fox=caught_by_tail_clothespin; nono_location=middle_balconies.\nPRIMARY ACTION: Nono braces both red boots, reaches with her right hand, releases the single clothespin, and catches the fox against her cape without crushing its folds.\nCAMERA AND AXIS: 55mm medium, complete hand contact visible; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: hard_cut_on_motion. EXIT TRANSITION: eyeline_cut.\nSOUND BRIDGE: enter=W_A08; leave=W_A09.\nEND STATE LOCKS: beat=W09; fox=safe_in_nono_right_arm.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "13",
+            0
+          ]
+        }
+      },
+      "39": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS stacked balconies and laundry bridge geography: the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below.\n\nATOMIC CINEMATIC SHOT W10 — DEVELOPMENT / bridge_entry — 2.500s.\nLOCATION: laundry_bridge.\nSTART STATE LOCKS: beat=W09; fox=safe_in_nono_right_arm.\nPRIMARY ACTION: They step onto the wet laundry-line bridge, Nono leading and the fox following one pace behind; cloth panels rise like curtains in the reversed rain.\nCAMERA AND AXIS: 32mm frontal backward track through foreground cloth wipes; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: foreground_wipe.\nSOUND BRIDGE: enter=W_A09; leave=W_A10.\nEND STATE LOCKS: beat=W10; fox=following_on_bridge; nono_location=laundry_bridge_start.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "13",
+            0
+          ]
+        }
+      },
+      "40": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS stacked balconies and laundry bridge geography: the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below.\n\nATOMIC CINEMATIC SHOT W11 — DEVELOPMENT / bridge_break — 2.500s.\nLOCATION: laundry_bridge.\nSTART STATE LOCKS: beat=W10; laundry_bridge=intact_but_wet; seed_pouch=closed_with_seed.\nPRIMARY ACTION: The rear knot tears once; the bridge tilts steeply and Nono drops to one knee, gripping the front rope while the seed pouch swings but stays closed.\nCAMERA AND AXIS: 40mm side profile, one physical tilt with fixed horizon reference; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: foreground_wipe. EXIT TRANSITION: sound_bridge_cut.\nSOUND BRIDGE: enter=W_A10; leave=W_A11.\nEND STATE LOCKS: beat=W11; laundry_bridge=rear_knot_torn; nono_location=tilted_bridge_center.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "13",
+            0
+          ]
+        }
+      },
+      "41": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 2> LOCKS stacked balconies and laundry bridge geography: the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below.\n\nATOMIC CINEMATIC SHOT W12 — REVERSAL / fox_becomes_glider — 2.500s.\nLOCATION: laundry_bridge.\nSTART STATE LOCKS: beat=W11; fox=following_on_bridge; laundry_bridge=rear_knot_torn.\nPRIMARY ACTION: The fox unfolds its four legs and tail into one broad white paper glider, hooks its front fold under Nono's pouch strap, and pulls upward.\nCAMERA AND AXIS: 50mm transformation silhouette, exactly one readable fold sequence; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: sound_bridge_cut. EXIT TRANSITION: blackout_reveal.\nSOUND BRIDGE: enter=W_A11; leave=W_A12.\nEND STATE LOCKS: beat=W12; fox=origami_glider; seed_pouch=supported_by_fox_glider.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "13",
+            0
+          ]
+        }
+      },
+      "42": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS stacked balconies and laundry bridge geography: the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below.\n\nATOMIC CINEMATIC SHOT W13 — REVERSAL / leap_to_roof — 2.500s.\nLOCATION: laundry_bridge.\nSTART STATE LOCKS: beat=W12; nono_location=tilted_bridge_center; fox=origami_glider.\nPRIMARY ACTION: Using the glider's lift, Nono pushes from the tilted bridge and lands with both boots on the clock-roof gutter; the broken bridge falls back, not into the street.\nCAMERA AND AXIS: 28mm upward arc ending on stable roof edge; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: match_cut_on_shape.\nSOUND BRIDGE: enter=W_A12; leave=W_A13.\nEND STATE LOCKS: beat=W13; nono_location=clock_roof_gutter; laundry_bridge=hanging_from_front_rope.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "13",
+            0
+          ]
+        }
+      },
+      "43": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS clock roof and wind vane geography: the same steep blue-paper clock roof with round brass bell, long wind vane and gutter leading upward toward the garden tower.\n\nATOMIC CINEMATIC SHOT W14 — REVERSAL / seed_escapes — 2.500s.\nLOCATION: clock_roof.\nSTART STATE LOCKS: beat=W13; seed_pouch=supported_by_fox_glider; seed=inside_seed_pouch.\nPRIMARY ACTION: A sharp wind flips open the pouch flap; the single glowing seed lifts out and rides the upward rain toward the brass bell while Nono reaches too late.\nCAMERA AND AXIS: 65mm pouch insert to rapid vertical tilt; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: match_cut_on_shape. EXIT TRANSITION: hard_cut_on_motion.\nSOUND BRIDGE: enter=W_A13; leave=W_A14.\nEND STATE LOCKS: beat=W14; seed=airborne_above_clock_roof; seed_pouch=open_and_empty.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "14",
+            0
+          ]
+        }
+      },
+      "44": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 2> LOCKS clock roof and wind vane geography: the same steep blue-paper clock roof with round brass bell, long wind vane and gutter leading upward toward the garden tower.\n\nATOMIC CINEMATIC SHOT W15 — REVERSAL / bell_orbit — 2.500s.\nLOCATION: clock_roof.\nSTART STATE LOCKS: beat=W14; seed=airborne_above_clock_roof; fox=origami_glider.\nPRIMARY ACTION: The fox refolds in midair, races along the wind vane, and redirects the seed with one soft nose tap before it enters the bell opening.\nCAMERA AND AXIS: 55mm telephoto vertical chase, one nose contact; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: hard_cut_on_motion. EXIT TRANSITION: eyeline_cut.\nSOUND BRIDGE: enter=W_A14; leave=W_A15.\nEND STATE LOCKS: beat=W15; fox=fox_form_on_wind_vane; seed=redirected_toward_nono.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "14",
+            0
+          ]
+        }
+      },
+      "45": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS clock roof and wind vane geography: the same steep blue-paper clock roof with round brass bell, long wind vane and gutter leading upward toward the garden tower.\n\nATOMIC CINEMATIC SHOT W16 — CLIMAX / edge_catch — 2.500s.\nLOCATION: clock_roof.\nSTART STATE LOCKS: beat=W15; seed=redirected_toward_nono; nono_location=clock_roof_gutter.\nPRIMARY ACTION: Nono slides down two roof tiles, catches the returning seed in both hands at the gutter edge, and stops with one boot against the brass drain bracket.\nCAMERA AND AXIS: 40mm steep top-down vertical, clear stopping contact; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: foreground_wipe.\nSOUND BRIDGE: enter=W_A15; leave=W_A16.\nEND STATE LOCKS: beat=W16; seed=secured_in_both_hands; nono_location=clock_roof_edge_safe.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "14",
+            0
+          ]
+        }
+      },
+      "46": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS clock roof and wind vane geography: the same steep blue-paper clock roof with round brass bell, long wind vane and gutter leading upward toward the garden tower.\n\nATOMIC CINEMATIC SHOT W17 — CLIMAX / bell_step — 2.500s.\nLOCATION: clock_roof.\nSTART STATE LOCKS: beat=W16; clock_bell=silent; fox=fox_form_on_wind_vane.\nPRIMARY ACTION: The fox pulls the bell rope once; the brass bell swings and its rising sound becomes a circular water step leading toward the garden tower.\nCAMERA AND AXIS: 32mm low wide, bell high in frame and water ring above; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: foreground_wipe. EXIT TRANSITION: sound_bridge_cut.\nSOUND BRIDGE: enter=W_A16; leave=W_A17.\nEND STATE LOCKS: beat=W17; clock_bell=rung_once; fox=on_bell_rope.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "14",
+            0
+          ]
+        }
+      },
+      "47": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS clock roof and wind vane geography: the same steep blue-paper clock roof with round brass bell, long wind vane and gutter leading upward toward the garden tower.\n\nATOMIC CINEMATIC SHOT W18 — CLIMAX / final_ascent — 2.500s.\nLOCATION: clock_roof.\nSTART STATE LOCKS: beat=W17; seed=secured_in_both_hands; clock_bell=rung_once.\nPRIMARY ACTION: Holding the seed to her chest, Nono climbs three rising water rings; each ring dissolves only after her red boot leaves it.\nCAMERA AND AXIS: 28mm vertical crane, three distinct steps and no floating; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: sound_bridge_cut. EXIT TRANSITION: blackout_reveal.\nSOUND BRIDGE: enter=W_A17; leave=W_A18.\nEND STATE LOCKS: beat=W18; nono_location=garden_tower_lip.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "14",
+            0
+          ]
+        }
+      },
+      "48": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS dormant rooftop garden and skyline payoff: the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below.\n\nATOMIC CINEMATIC SHOT W19 — CLIMAX / dormant_reveal — 2.500s.\nLOCATION: rooftop_garden.\nSTART STATE LOCKS: beat=W18; nono_location=garden_tower_lip; garden=dry_and_dormant.\nPRIMARY ACTION: Nono rolls over the tower lip into the circular rooftop garden and sees every folded plant dry and collapsed around one empty central soil bowl.\nCAMERA AND AXIS: 24mm high vertical reveal, center bowl and skyline below; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: match_cut_on_shape.\nSOUND BRIDGE: enter=W_A18; leave=W_A19.\nEND STATE LOCKS: beat=W19; nono_location=rooftop_garden_center.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "15",
+            0
+          ]
+        }
+      },
+      "49": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS dormant rooftop garden and skyline payoff: the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below.\n\nATOMIC CINEMATIC SHOT W20 — CLIMAX / planting — 2.500s.\nLOCATION: rooftop_garden.\nSTART STATE LOCKS: beat=W19; seed=secured_in_both_hands; garden=dry_and_dormant.\nPRIMARY ACTION: She presses the single glowing seed into the center bowl with both thumbs while the fox curls around it as a white paper windbreak.\nCAMERA AND AXIS: 70mm overhead hands-and-fox insert, one seed only; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: match_cut_on_shape. EXIT TRANSITION: hard_cut_on_motion.\nSOUND BRIDGE: enter=W_A19; leave=W_A20.\nEND STATE LOCKS: beat=W20; seed=planted_in_center_bowl; fox=curled_as_windbreak.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "15",
+            0
+          ]
+        }
+      },
+      "50": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS dormant rooftop garden and skyline payoff: the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below.\n\nATOMIC CINEMATIC SHOT W21 — PAYOFF / rain_returns — 2.500s.\nLOCATION: rooftop_garden.\nSTART STATE LOCKS: beat=W20; seed=planted_in_center_bowl; rain=flowing_upward.\nPRIMARY ACTION: Upward rain pauses above the garden, turns into suspended blue beads, then falls gently into the center bowl without touching Nono or deforming the fox.\nCAMERA AND AXIS: 35mm locked vertical wide, direction change clearly staged; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: hard_cut_on_motion. EXIT TRANSITION: eyeline_cut.\nSOUND BRIDGE: enter=W_A20; leave=W_A21.\nEND STATE LOCKS: beat=W21; rain=falling_gently_on_garden; seed=germinating.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "15",
+            0
+          ]
+        }
+      },
+      "51": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS dormant rooftop garden and skyline payoff: the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below.\n\nATOMIC CINEMATIC SHOT W22 — PAYOFF / garden_blooms — 2.500s.\nLOCATION: rooftop_garden.\nSTART STATE LOCKS: beat=W21; seed=germinating; garden=dry_and_dormant.\nPRIMARY ACTION: One paper stem rises from the bowl and unfolds into a luminous tree; waves of smaller folded flowers open outward across every planter.\nCAMERA AND AXIS: 28mm center-out crane, single continuous bloom wave; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: foreground_wipe.\nSOUND BRIDGE: enter=W_A21; leave=W_A22.\nEND STATE LOCKS: beat=W22; garden=fully_bloomed; seed=luminous_tree.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "15",
+            0
+          ]
+        }
+      },
+      "52": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS dormant rooftop garden and skyline payoff: the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below.\n\nATOMIC CINEMATIC SHOT W23 — PAYOFF / city_waterfall — 2.500s.\nLOCATION: rooftop_garden.\nSTART STATE LOCKS: beat=W22; garden=fully_bloomed; rain=falling_gently_on_garden.\nPRIMARY ACTION: The bamboo water wheel turns, sending clean blue ribbons down the drainpipes; below, the stacked city windows warm one vertical row at a time.\nCAMERA AND AXIS: 24mm high wide down the vertical city canyon; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: foreground_wipe. EXIT TRANSITION: sound_bridge_cut.\nSOUND BRIDGE: enter=W_A22; leave=W_A23.\nEND STATE LOCKS: beat=W23; sky=indigo_clearing; drainpipe=clean_water_downward.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "15",
+            0
+          ]
+        }
+      },
+      "53": {
+        "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+        "inputs": {
+          "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Nono design, wardrobe and proportions: the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch.\n<Picture 2> LOCKS immutable origami fox shape, scale and palette: the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes.\n<Picture 3> LOCKS dormant rooftop garden and skyline payoff: the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below.\n\nATOMIC CINEMATIC SHOT W24 — PAYOFF / friendship_finale — 2.500s.\nLOCATION: rooftop_garden.\nSTART STATE LOCKS: beat=W23; garden=fully_bloomed; fox=curled_as_windbreak.\nPRIMARY ACTION: Nono sits beneath the luminous paper tree; the fox refolds into fox form on her shoulder, and one last upward droplet becomes a star before the handmade page closes to black.\nCAMERA AND AXIS: 50mm rear three-quarter two-shot, slow pull revealing the vertical city; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: sound_bridge_cut. EXIT TRANSITION: blackout_reveal.\nSOUND BRIDGE: enter=W_A23; leave=W_A24.\nEND STATE LOCKS: beat=W24; fox=resting_on_nono_shoulder; rain=stopped; sky=clear_with_one_new_star.\nPASS ONLY IF: single readable paper-craft action; seed and fox state remain unique; vertical geography remains coherent.\nFAIL IF: photorealism; extra seed or fox; unmotivated flight or broken paper anatomy; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+          "duration_sec": 2.5,
+          "ref_images.ref_image_0": [
+            "10",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "12",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "15",
+            0
+          ]
+        }
+      },
+      "60": {
+        "class_type": "MiniMaxH3DirectorGroupsCombine",
+        "inputs": {
+          "groups.group_0": [
+            "30",
+            0
+          ],
+          "groups.group_1": [
+            "31",
+            0
+          ],
+          "groups.group_2": [
+            "32",
+            0
+          ],
+          "groups.group_3": [
+            "33",
+            0
+          ],
+          "groups.group_4": [
+            "34",
+            0
+          ],
+          "groups.group_5": [
+            "35",
+            0
+          ],
+          "groups.group_6": [
+            "36",
+            0
+          ],
+          "groups.group_7": [
+            "37",
+            0
+          ],
+          "groups.group_8": [
+            "38",
+            0
+          ],
+          "groups.group_9": [
+            "39",
+            0
+          ],
+          "groups.group_10": [
+            "40",
+            0
+          ],
+          "groups.group_11": [
+            "41",
+            0
+          ],
+          "groups.group_12": [
+            "42",
+            0
+          ],
+          "groups.group_13": [
+            "43",
+            0
+          ],
+          "groups.group_14": [
+            "44",
+            0
+          ],
+          "groups.group_15": [
+            "45",
+            0
+          ],
+          "groups.group_16": [
+            "46",
+            0
+          ],
+          "groups.group_17": [
+            "47",
+            0
+          ],
+          "groups.group_18": [
+            "48",
+            0
+          ],
+          "groups.group_19": [
+            "49",
+            0
+          ],
+          "groups.group_20": [
+            "50",
+            0
+          ],
+          "groups.group_21": [
+            "51",
+            0
+          ],
+          "groups.group_22": [
+            "52",
+            0
+          ],
+          "groups.group_23": [
+            "53",
+            0
+          ]
+        }
+      },
+      "70": {
+        "class_type": "MiniMaxH3Director",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "video_vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "clip": [
+            "2",
+            0
+          ],
+          "r2v_groups": [
+            "60",
+            0
+          ],
+          "task_type": "r2v — 参考主体生视频(Reference to Video)",
+          "global_prompt": "premium original watercolor and layered paper-craft animated short composed as a portrait image stored counter-clockwise in the raw landscape tensor for a lossless clockwise delivery rotation, visible fibrous paper texture, hand-painted indigo rain and warm vermilion accents, consistent girl Nono and one small white origami fox, expressive silhouettes, physically legible stylized motion, elegant East Asian picture-book color script, no extra fox, no extra child, no crowd, no photorealism, no visible text, no subtitles, no logos, no watermark",
+          "bd_grp_sample": "采样设置",
+          "cfg": 1.0,
+          "seed": 2026092001,
+          "frame_rate": 24.0,
+          "width": 640,
+          "height": 352,
+          "ref_max_size": 640,
+          "total_frames": 1440,
+          "timeline_data": "",
+          "bd_grp_advanced": "高级采样 Advanced",
+          "steps": 12,
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "shift_video": 12.0,
+          "shift_audio": 3.0,
+          "bd_grp_perf": "性能 Performance",
+          "clear_vram_between_segments": false,
+          "export_source_images": false
+        }
+      },
+      "80": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "70",
+            0
+          ],
+          "audio": [
+            "70",
+            1
+          ],
+          "fps": [
+            "70",
+            2
+          ],
+          "bit_depth": 8
+        }
+      },
+      "81": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "80",
+            0
+          ],
+          "filename_prefix": "video/v5/H3D_UPWARD_RAIN_PORTRAIT_V1_DRAFT_60S",
+          "format": "auto",
+          "codec": "auto"
+        }
+      }
+    },
+    {
+      "client_id": "42d0ee91-e378-4a20-a48e-f67046ceea85",
+      "create_time": 1788158376356
+    },
+    [
+      "81"
+    ]
+  ],
+  "outputs": {
+    "81": {
+      "images": [
+        {
+          "filename": "H3D_UPWARD_RAIN_PORTRAIT_V1_DRAFT_60S_00001_.mp4",
+          "subfolder": "video/v5",
+          "type": "output"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "5a918c96-9050-486b-8683-76844d26639f",
+          "timestamp": 1788158376359
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "10",
+            "11",
+            "12",
+            "30"
+          ],
+          "prompt_id": "5a918c96-9050-486b-8683-76844d26639f",
+          "timestamp": 1788158376392
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "5a918c96-9050-486b-8683-76844d26639f",
+          "timestamp": 1788158726781
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "81": {
+      "node_id": "81",
+      "display_node": "81",
+      "parent_node": null,
+      "real_node_id": "81"
+    }
+  }
+}

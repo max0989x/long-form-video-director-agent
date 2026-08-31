@@ -1,0 +1,533 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p19_lin_anchor_rawref.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p19_tower_lobby_anchor_rawref.png"
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p19_elevator_anchor_rawref.png"
+    }
+  },
+  "13": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p19_ming_anchor_rawref.png"
+    }
+  },
+  "14": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p19_corridor_anchor_rawref.png"
+    }
+  },
+  "15": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p19_apartment_anchor_rawref.png"
+    }
+  },
+  "30": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS rain tower street entrance and lobby geography: the same street-level entrance of an aging residential tower in hard rain, narrow glass entrance doors, concrete lobby visible through the glass, elevator centered at the far interior wall, cool emergency strips and no readable signage.\n\nATOMIC CINEMATIC SHOT P01 — HOOK / storm_arrival — 2.500s.\nLOCATION: rain_tower_exterior.\nSTART STATE LOCKS: beat=START.\nPRIMARY ACTION: Lin runs through hard rain toward the aging tower, protecting one red medicine case under her jacket; lightning reveals the elevator deep beyond the glass lobby.\nCAMERA AND AXIS: 28mm low vertical tracking, rain streaks lead upward to the tower; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: match_cut_on_shape.\nSOUND BRIDGE: enter=none; leave=P_A01.\nEND STATE LOCKS: beat=P01; lin_location=tower_lobby.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "31": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS rain tower street entrance and lobby geography: the same street-level entrance of an aging residential tower in hard rain, narrow glass entrance doors, concrete lobby visible through the glass, elevator centered at the far interior wall, cool emergency strips and no readable signage.\n\nATOMIC CINEMATIC SHOT P02 — HOOK / mission_lock — 2.500s.\nLOCATION: rain_tower_exterior.\nSTART STATE LOCKS: beat=P01; lin_location=tower_lobby; medicine_case=closed_and_sealed.\nPRIMARY ACTION: Inside the dark lobby Lin checks the intact case seal, hears one weak cough through her phone, then looks toward the waiting elevator.\nCAMERA AND AXIS: 65mm chest-level portrait, red case foreground and elevator high background; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: match_cut_on_shape. EXIT TRANSITION: hard_cut_on_motion.\nSOUND BRIDGE: enter=P_A01; leave=P_A02.\nEND STATE LOCKS: beat=P02; emergency_call=weak_audio_received.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "32": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS rain tower street entrance and lobby geography: the same street-level entrance of an aging residential tower in hard rain, narrow glass entrance doors, concrete lobby visible through the glass, elevator centered at the far interior wall, cool emergency strips and no readable signage.\n\nATOMIC CINEMATIC SHOT P03 — HOOK / elevator_invitation — 2.500s.\nLOCATION: rain_tower_exterior.\nSTART STATE LOCKS: beat=P02; elevator=waiting_in_lobby.\nPRIMARY ACTION: The elevator doors open by themselves; cold light draws a tall rectangle across the wet lobby floor and Lin steps to the threshold without releasing the case.\nCAMERA AND AXIS: 35mm centered symmetry, slow push through the vertical door frame; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: hard_cut_on_motion. EXIT TRANSITION: eyeline_cut.\nSOUND BRIDGE: enter=P_A02; leave=P_A03.\nEND STATE LOCKS: beat=P03; elevator=doors_open; lin_location=elevator_threshold.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "33": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS elevator cabin geography, mirror and emergency light: the same narrow stainless elevator cabin, tall rear mirror, two ceiling emergency strips, scuffed gray floor and one handrail, no readable floor numbers.\n\nATOMIC CINEMATIC SHOT P04 — INCITING / ascent_begins — 2.500s.\nLOCATION: elevator_cab.\nSTART STATE LOCKS: beat=P03; lin_location=elevator_threshold; elevator=doors_open.\nPRIMARY ACTION: Lin enters, turns toward the doors and braces the red case against her right thigh as the doors close and the cabin begins rising.\nCAMERA AND AXIS: 32mm vertical full-body inside cabin, preserve mirror and door axis; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: foreground_wipe.\nSOUND BRIDGE: enter=P_A03; leave=P_A04.\nEND STATE LOCKS: beat=P04; lin_location=inside_elevator; elevator=ascending.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS elevator cabin geography, mirror and emergency light: the same narrow stainless elevator cabin, tall rear mirror, two ceiling emergency strips, scuffed gray floor and one handrail, no readable floor numbers.\n\nATOMIC CINEMATIC SHOT P05 — INCITING / power_failure — 2.500s.\nLOCATION: elevator_cab.\nSTART STATE LOCKS: beat=P04; elevator=ascending; power=storm_outage_flicker.\nPRIMARY ACTION: The cabin jolts once and stops; white lights die, two cyan emergency strips ignite, and Lin steadies the case before it touches the floor.\nCAMERA AND AXIS: 40mm profile, one controlled jolt then locked frame; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: foreground_wipe. EXIT TRANSITION: sound_bridge_cut.\nSOUND BRIDGE: enter=P_A04; leave=P_A05.\nEND STATE LOCKS: beat=P05; elevator=stalled_between_floors; power=emergency_cyan_only.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "35": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS elevator cabin geography, mirror and emergency light: the same narrow stainless elevator cabin, tall rear mirror, two ceiling emergency strips, scuffed gray floor and one handrail, no readable floor numbers.\n\nATOMIC CINEMATIC SHOT P06 — INCITING / thirteen_clicks — 2.500s.\nLOCATION: elevator_cab.\nSTART STATE LOCKS: beat=P05; elevator=stalled_between_floors.\nPRIMARY ACTION: Thirteen distinct relay clicks climb from below the floor to above the ceiling; Lin follows the sound upward with her eyes while the mirror reflection remains half a beat late.\nCAMERA AND AXIS: 70mm close portrait with tall mirror strip, no visible display; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: sound_bridge_cut. EXIT TRANSITION: blackout_reveal.\nSOUND BRIDGE: enter=P_A05; leave=P_A06.\nEND STATE LOCKS: beat=P06; spectral_guide=reflection_delay.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "36": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 2> LOCKS elevator cabin geography, mirror and emergency light: the same narrow stainless elevator cabin, tall rear mirror, two ceiling emergency strips, scuffed gray floor and one handrail, no readable floor numbers.\n\nATOMIC CINEMATIC SHOT P07 — INCITING / guide_appears — 2.500s.\nLOCATION: elevator_cab.\nSTART STATE LOCKS: beat=P06; spectral_guide=reflection_delay; toy_plane=beside_real_boy.\nPRIMARY ACTION: In the mirror only, Ming appears behind Lin holding one red toy airplane; when Lin turns the real cabin is empty, but the mirror boy points toward the doors.\nCAMERA AND AXIS: 55mm mirror composition, rack focus reflection to empty cabin; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: match_cut_on_shape.\nSOUND BRIDGE: enter=P_A06; leave=P_A07.\nEND STATE LOCKS: beat=P07; spectral_guide=visible_in_mirror_with_plane.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "37": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS elevator cabin geography, mirror and emergency light: the same narrow stainless elevator cabin, tall rear mirror, two ceiling emergency strips, scuffed gray floor and one handrail, no readable floor numbers.\n\nATOMIC CINEMATIC SHOT P08 — INCITING / impossible_opening — 2.500s.\nLOCATION: elevator_cab.\nSTART STATE LOCKS: beat=P07; elevator=stalled_between_floors; spectral_guide=visible_in_mirror_with_plane.\nPRIMARY ACTION: The doors peel open onto an impossibly long wet corridor; Lin keeps one foot inside, lifts the red case, and sees a small blue-pajama silhouette waiting far away.\nCAMERA AND AXIS: 24mm from cabin, elevator frame forms a tall portal; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: match_cut_on_shape. EXIT TRANSITION: hard_cut_on_motion.\nSOUND BRIDGE: enter=P_A07; leave=P_A08.\nEND STATE LOCKS: beat=P08; elevator=open_to_impossible_corridor; lin_location=corridor_threshold.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "38": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 3> LOCKS impossible corridor geography and supernatural lighting: the same windowless impossibly long interior residential corridor at night, damp green walls on both sides, repeating ceiling lamps, closed apartment door at the vanishing point, shallow water on floor and cyan emergency glow.\n\nATOMIC CINEMATIC SHOT P09 — DEVELOPMENT / choice_to_follow — 2.500s.\nLOCATION: impossible_corridor.\nSTART STATE LOCKS: beat=P08; lin_location=corridor_threshold; spectral_guide=visible_in_mirror_with_plane.\nPRIMARY ACTION: Ming's spectral silhouette rolls the red toy airplane toward Lin, then retreats; the plane stops at her boot and points nose-first down the corridor.\nCAMERA AND AXIS: 50mm floor-level eyeline, long vertical vanishing point; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: hard_cut_on_motion. EXIT TRANSITION: eyeline_cut.\nSOUND BRIDGE: enter=P_A08; leave=P_A09.\nEND STATE LOCKS: beat=P09; spectral_guide=in_corridor; toy_plane=spectral_plane_at_lin_boot.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "14",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS impossible corridor geography and supernatural lighting: the same windowless impossibly long interior residential corridor at night, damp green walls on both sides, repeating ceiling lamps, closed apartment door at the vanishing point, shallow water on floor and cyan emergency glow.\n\nATOMIC CINEMATIC SHOT P10 — DEVELOPMENT / corridor_chase — 2.500s.\nLOCATION: impossible_corridor.\nSTART STATE LOCKS: beat=P09; lin_location=corridor_threshold; spectral_guide=in_corridor.\nPRIMARY ACTION: Lin follows at a fast controlled walk, red case fixed in her right hand; ceiling lamps extinguish behind her while the boy remains three doorways ahead.\nCAMERA AND AXIS: 35mm backward tracking, vertical lamps compress overhead; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: foreground_wipe.\nSOUND BRIDGE: enter=P_A09; leave=P_A10.\nEND STATE LOCKS: beat=P10; lin_location=mid_corridor.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 2> LOCKS impossible corridor geography and supernatural lighting: the same windowless impossibly long interior residential corridor at night, damp green walls on both sides, repeating ceiling lamps, closed apartment door at the vanishing point, shallow water on floor and cyan emergency glow.\n\nATOMIC CINEMATIC SHOT P11 — DEVELOPMENT / plane_signal — 2.500s.\nLOCATION: impossible_corridor.\nSTART STATE LOCKS: beat=P10; toy_plane=spectral_plane_at_lin_boot.\nPRIMARY ACTION: The spectral boy kneels, spins one wheel of the red airplane, and sends it under a closed apartment door; he presses one palm to the wood as a faint wheeze answers inside.\nCAMERA AND AXIS: 65mm child-height medium, door fills upper vertical frame; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: foreground_wipe. EXIT TRANSITION: sound_bridge_cut.\nSOUND BRIDGE: enter=P_A10; leave=P_A11.\nEND STATE LOCKS: beat=P11; toy_plane=under_door_1204; spectral_guide=at_door_1204.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "41": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS impossible corridor geography and supernatural lighting: the same windowless impossibly long interior residential corridor at night, damp green walls on both sides, repeating ceiling lamps, closed apartment door at the vanishing point, shallow water on floor and cyan emergency glow.\n\nATOMIC CINEMATIC SHOT P12 — REVERSAL / real_breath_detected — 2.500s.\nLOCATION: impossible_corridor.\nSTART STATE LOCKS: beat=P11; lin_location=mid_corridor; medicine_case=closed_and_sealed.\nPRIMARY ACTION: Lin reaches the door, kneels, and hears a real child's strained breath through the lower gap; she sets the red case upright without opening it.\nCAMERA AND AXIS: 85mm tight profile, ear and door gap aligned vertically; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: sound_bridge_cut. EXIT TRANSITION: blackout_reveal.\nSOUND BRIDGE: enter=P_A11; leave=P_A12.\nEND STATE LOCKS: beat=P12; lin_location=door_1204; emergency_call=real_breath_confirmed.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "42": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 3> LOCKS impossible corridor geography and supernatural lighting: the same windowless impossibly long interior residential corridor at night, damp green walls on both sides, repeating ceiling lamps, closed apartment door at the vanishing point, shallow water on floor and cyan emergency glow.\n\nATOMIC CINEMATIC SHOT P13 — REVERSAL / door_yields — 2.500s.\nLOCATION: impossible_corridor.\nSTART STATE LOCKS: beat=P12; door_1204=unlatched_but_closed; spectral_guide=at_door_1204.\nPRIMARY ACTION: The spectral boy places his hand over Lin's on the handle; a lightning pulse crosses the corridor and the previously unlatched door swings inward while his hand becomes transparent.\nCAMERA AND AXIS: 50mm hand-to-face tilt, one motivated lightning exposure change; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: match_cut_on_shape.\nSOUND BRIDGE: enter=P_A12; leave=P_A13.\nEND STATE LOCKS: beat=P13; door_1204=open; spectral_guide=fading_at_threshold.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "14",
+        0
+      ]
+    }
+  },
+  "43": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 3> LOCKS apartment 1204 and dawn lobby payoff geography: the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography.\n\nATOMIC CINEMATIC SHOT P14 — REVERSAL / double_reveal — 2.500s.\nLOCATION: apartment_1204.\nSTART STATE LOCKS: beat=P13; door_1204=open; boy_condition=acute_breathing_distress.\nPRIMARY ACTION: Inside, the real Ming lies beside the sofa in the same blue pajamas; the spectral guide stands over him for one second, then dissolves into rainlike light.\nCAMERA AND AXIS: 32mm doorway reveal, Lin foreground and both Ming states aligned; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: match_cut_on_shape. EXIT TRANSITION: hard_cut_on_motion.\nSOUND BRIDGE: enter=P_A13; leave=P_A14.\nEND STATE LOCKS: beat=P14; lin_location=inside_apartment; spectral_guide=dissolved; boy_location=apartment_floor_visible.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "15",
+        0
+      ]
+    }
+  },
+  "44": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS apartment 1204 and dawn lobby payoff geography: the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography.\n\nATOMIC CINEMATIC SHOT P15 — REVERSAL / case_open — 2.500s.\nLOCATION: apartment_1204.\nSTART STATE LOCKS: beat=P14; medicine_case=closed_and_sealed; silver_inhaler=inside_case.\nPRIMARY ACTION: Lin places the red case flat, breaks only its tamper seal, opens both latches in order, and finds one silver rescue inhaler secured in foam.\nCAMERA AND AXIS: 70mm overhead insert, hands and latch order fully visible; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: hard_cut_on_motion. EXIT TRANSITION: eyeline_cut.\nSOUND BRIDGE: enter=P_A14; leave=P_A15.\nEND STATE LOCKS: beat=P15; medicine_case=open; silver_inhaler=visible_in_foam.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "45": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 3> LOCKS apartment 1204 and dawn lobby payoff geography: the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography.\n\nATOMIC CINEMATIC SHOT P16 — CLIMAX / inhaler_prepared — 2.500s.\nLOCATION: apartment_1204.\nSTART STATE LOCKS: beat=P15; medicine_case=open; silver_inhaler=visible_in_foam.\nPRIMARY ACTION: Lin removes the single inhaler with her left hand, supports Ming upright with her right forearm, checks his airway, and brings the spacer gently into position.\nCAMERA AND AXIS: 55mm safe medical two-shot, no glamorized panic; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: foreground_wipe.\nSOUND BRIDGE: enter=P_A15; leave=P_A16.\nEND STATE LOCKS: beat=P16; silver_inhaler=in_lin_left_hand; boy_condition=supported_for_inhaler.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "15",
+        0
+      ]
+    }
+  },
+  "46": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 3> LOCKS apartment 1204 and dawn lobby payoff geography: the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography.\n\nATOMIC CINEMATIC SHOT P17 — CLIMAX / medicine_delivered — 2.500s.\nLOCATION: apartment_1204.\nSTART STATE LOCKS: beat=P16; silver_inhaler=in_lin_left_hand; boy_condition=supported_for_inhaler.\nPRIMARY ACTION: Lin administers one measured inhaler dose through the spacer and waits; Ming's chest rises slowly while her right hand remains steady behind his shoulders.\nCAMERA AND AXIS: 85mm profile close-up, one complete medically plausible action; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: foreground_wipe. EXIT TRANSITION: sound_bridge_cut.\nSOUND BRIDGE: enter=P_A16; leave=P_A17.\nEND STATE LOCKS: beat=P17; silver_inhaler=one_dose_delivered; boy_condition=breath_beginning_to_return.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "15",
+        0
+      ]
+    }
+  },
+  "47": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 3> LOCKS apartment 1204 and dawn lobby payoff geography: the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography.\n\nATOMIC CINEMATIC SHOT P18 — CLIMAX / breath_returns — 2.500s.\nLOCATION: apartment_1204.\nSTART STATE LOCKS: beat=P17; boy_condition=breath_beginning_to_return.\nPRIMARY ACTION: Ming completes one deeper breath, opens his eyes, and grips Lin's jacket sleeve; Lin relaxes only after seeing his breathing stabilize.\nCAMERA AND AXIS: 70mm intimate vertical two-shot, restrained emotional release; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: sound_bridge_cut. EXIT TRANSITION: blackout_reveal.\nSOUND BRIDGE: enter=P_A17; leave=P_A18.\nEND STATE LOCKS: beat=P18; boy_condition=awake_and_stable.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "15",
+        0
+      ]
+    }
+  },
+  "48": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS apartment 1204 and dawn lobby payoff geography: the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography.\n\nATOMIC CINEMATIC SHOT P19 — CLIMAX / signal_restored — 2.500s.\nLOCATION: apartment_1204.\nSTART STATE LOCKS: beat=P18; boy_condition=awake_and_stable; emergency_call=real_breath_confirmed.\nPRIMARY ACTION: The apartment emergency lamp turns warm and Lin's phone reconnects; she speaks the location into the call while keeping Ming supported and the open case within reach.\nCAMERA AND AXIS: 50mm medium, warm lamp grows above cool window rain; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: match_cut_on_shape.\nSOUND BRIDGE: enter=P_A18; leave=P_A19.\nEND STATE LOCKS: beat=P19; emergency_call=rescue_team_dispatched; power=apartment_emergency_warm.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "49": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Ming identity, pajamas, age and red toy airplane: the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small plain red toy airplane.\n<Picture 2> LOCKS apartment 1204 and dawn lobby payoff geography: the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography.\n\nATOMIC CINEMATIC SHOT P20 — PAYOFF / plane_identity — 2.500s.\nLOCATION: apartment_1204.\nSTART STATE LOCKS: beat=P19; toy_plane=under_door_1204; boy_condition=awake_and_stable.\nPRIMARY ACTION: Ming points weakly toward the red toy airplane beside him; its wet wheels match the spectral plane, and one tiny corridor puddle remains beneath it.\nCAMERA AND AXIS: 90mm prop-and-face insert, rack focus plane to Ming; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: match_cut_on_shape. EXIT TRANSITION: hard_cut_on_motion.\nSOUND BRIDGE: enter=P_A19; leave=P_A20.\nEND STATE LOCKS: beat=P20; toy_plane=beside_awake_ming_with_wet_wheels.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS apartment 1204 and dawn lobby payoff geography: the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography.\n\nATOMIC CINEMATIC SHOT P21 — PAYOFF / normal_floor_return — 2.500s.\nLOCATION: apartment_1204.\nSTART STATE LOCKS: beat=P20; spectral_guide=dissolved; emergency_call=rescue_team_dispatched.\nPRIMARY ACTION: Through the open apartment door the impossible corridor shortens into an ordinary landing; the elevator stands open at the correct floor as distant rescue footsteps approach.\nCAMERA AND AXIS: 35mm over Lin's shoulder, corridor perspective visibly normalizes; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: hard_cut_on_motion. EXIT TRANSITION: eyeline_cut.\nSOUND BRIDGE: enter=P_A20; leave=P_A21.\nEND STATE LOCKS: beat=P21; elevator=open_on_normal_floor; power=normal_landing_emergency_light.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "51": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS rain tower street entrance and lobby geography: the same street-level entrance of an aging residential tower in hard rain, narrow glass entrance doors, concrete lobby visible through the glass, elevator centered at the far interior wall, cool emergency strips and no readable signage.\n\nATOMIC CINEMATIC SHOT P22 — PAYOFF / rescue_handoff — 2.500s.\nLOCATION: rain_tower_exterior.\nSTART STATE LOCKS: beat=P21; medicine_case=open; boy_condition=awake_and_stable.\nPRIMARY ACTION: Red rescue light washes the rainy tower entrance as responders move upward out of frame; Lin closes the medicine case and walks toward the lobby doors alone.\nCAMERA AND AXIS: 40mm lobby-wide vertical, responders only as cropped silhouettes; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: foreground_wipe.\nSOUND BRIDGE: enter=P_A21; leave=P_A22.\nEND STATE LOCKS: beat=P22; medicine_case=closed_after_use; lin_location=dawn_lobby.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "52": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS rain tower street entrance and lobby geography: the same street-level entrance of an aging residential tower in hard rain, narrow glass entrance doors, concrete lobby visible through the glass, elevator centered at the far interior wall, cool emergency strips and no readable signage.\n\nATOMIC CINEMATIC SHOT P23 — PAYOFF / quiet_exit — 2.500s.\nLOCATION: dawn_lobby.\nSTART STATE LOCKS: beat=P22; lin_location=dawn_lobby; medicine_case=closed_after_use.\nPRIMARY ACTION: At first blue dawn Lin pauses beside the now-normal elevator, hears one toy wheel turn inside her closed red case, and looks down without opening it.\nCAMERA AND AXIS: 65mm portrait with elevator rising behind, slow five-percent pull; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: foreground_wipe. EXIT TRANSITION: sound_bridge_cut.\nSOUND BRIDGE: enter=P_A22; leave=P_A23.\nEND STATE LOCKS: beat=P23; toy_plane=sound_inside_closed_case.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "53": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Lin Yao identity, body, wardrobe and red case: the same Lin Yao with short black bob, matte olive waterproof delivery jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one plain rectangular red insulated medicine case; she is a civilian courier, never a doctor or medical worker.\n<Picture 2> LOCKS rain tower street entrance and lobby geography: the same street-level entrance of an aging residential tower in hard rain, narrow glass entrance doors, concrete lobby visible through the glass, elevator centered at the far interior wall, cool emergency strips and no readable signage.\n\nATOMIC CINEMATIC SHOT P24 — PAYOFF / supernatural_tag — 2.500s.\nLOCATION: dawn_lobby.\nSTART STATE LOCKS: beat=P23; toy_plane=sound_inside_closed_case; lin_right_hand=red_medicine_case.\nPRIMARY ACTION: Outside under clearing rain, Lin finds a tiny red airplane charm newly attached to the case zipper; it flashes once as the tower's top light goes dark, then cut to black.\nCAMERA AND AXIS: 85mm charm insert rising to Lin and tower, one pulse only; preserve established screen direction and spatial geography.\nPORTRAIT RAW-ORIENTATION CONTRACT: the landscape raw tensor will be rotated 90 degrees clockwise after generation. Stage the intended upright portrait composition 90 degrees counter-clockwise in the raw tensor: heads point toward raw-frame left and feet toward raw-frame right. Preserve all faces, hands, bodies, props, contacts, architecture, and story action for the no-crop rotation. Do not add background people, bystanders, duplicate subjects, signs, labels, lettering, or symbols.\nENTRY TRANSITION: sound_bridge_cut. EXIT TRANSITION: blackout_reveal.\nSOUND BRIDGE: enter=P_A23; leave=P_A24.\nEND STATE LOCKS: beat=P24; toy_plane=red_charm_on_case; lin_location=outside_at_dawn.\nPASS ONLY IF: single clear action; identity and prop state match; vertical composition remains readable.\nFAIL IF: extra people; teleporting case or plane; unsafe anatomy or object contact; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "60": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "30",
+        0
+      ]
+    }
+  },
+  "70": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "r2v_groups": [
+        "60",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "photorealistic restrained live-action supernatural rescue thriller composed as a portrait image stored counter-clockwise in the raw landscape tensor for a lossless clockwise delivery rotation, consistent East Asian cast and wardrobe, realistic child anatomy and safe medical handling, wet concrete tower at night, cool cyan emergency light with controlled red medicine-case accent, natural 35mm texture, no crowd, no bystanders, no duplicate people, no visible text, no subtitles, no logos, no watermark",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026092901,
+      "frame_rate": 24.0,
+      "width": 640,
+      "height": 352,
+      "ref_max_size": 640,
+      "total_frames": 60,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 12,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": false,
+      "export_source_images": false
+    }
+  },
+  "80": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "70",
+        0
+      ],
+      "audio": [
+        "70",
+        1
+      ],
+      "fps": [
+        "70",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "81": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "80",
+        0
+      ],
+      "filename_prefix": "video/probes/P19_P01_RAWREFS",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

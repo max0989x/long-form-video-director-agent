@@ -27,13 +27,14 @@ def main() -> int:
         manifest = load(project / "shot_manifest.json")
         registry = load(project / "asset_registry.json")["assets"]
         assert story["orientation"] == "portrait"
+        assert story["portrait_render_policy"]["mode"] == "native_landscape_rotate_clockwise"
         assert len(manifest["shots"]) == 24
         assert sum(s["frames"] for s in manifest["shots"]) == 1440
         assert len({s["shot_id"] for s in manifest["shots"]}) == 24
-        assert all(len(s.get("refs", [])) <= 2 for s in manifest["shots"])
+        assert all(len(s.get("refs", [])) <= 3 for s in manifest["shots"])
         assert all(r in registry for s in manifest["shots"] for r in s.get("refs", []))
         profiles = {}
-        for profile, expected in (("draft", (352, 640, 12)), ("final", (480, 864, 25))):
+        for profile, expected in (("draft", (640, 352, 12)), ("final", (864, 480, 25))):
             api = load(production / f"workflow_{profile}.json")
             director = api["70"]["inputs"]
             actual = (director["width"], director["height"], director["steps"])
@@ -44,7 +45,11 @@ def main() -> int:
             ui_director = next(n for n in ui["nodes"] if n["type"] == "MiniMaxH3Director")
             timeline = json.loads(ui_director["widgets_values"][11])
             assert (timeline["width"], timeline["height"], timeline["totalFrames"]) == (expected[0], expected[1], 1440)
-            profiles[profile] = {"resolution": f"{expected[0]}x{expected[1]}", "steps": expected[2], "ui_nodes": len(ui["nodes"])}
+            profiles[profile] = {
+                "render_resolution": f"{expected[0]}x{expected[1]}",
+                "delivery_resolution": story["portrait_render_policy"][f"{profile}_delivery"],
+                "steps": expected[2], "ui_nodes": len(ui["nodes"]),
+            }
         ledger = load(production / "state_ledger.json")["shots"]
         assert len(ledger) == 24 and ledger[-1]["shot_id"].endswith("24")
         report[slug] = {"shots": 24, "frames": 1440, "seconds": 60, "anchors": len(registry), "profiles": profiles, "final_state": ledger[-1]["state_after"]}

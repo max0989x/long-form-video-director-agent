@@ -1,0 +1,24 @@
+{
+  "seed": 20402001,
+  "output_prefix": "video/v5/H3D_UPWARD_RAIN_PORTRAIT_V1_DRAFT_REPAIR_001",
+  "replace_reference_locks": ["W08", "W11", "W16", "W24"],
+  "extra_loaders": {
+    "BALCONY": "p20_balcony_anchor_rawref.png",
+    "CLOCK": "p20_clock_roof_anchor_rawref.png",
+    "GARDEN": "p20_garden_anchor_rawref.png",
+    "NONO": "p20_nono_anchor_rawref.png",
+    "FOX": "p20_fox_anchor_rawref.png"
+  },
+  "ref_overrides": {
+    "W08": ["BALCONY", "FOX"],
+    "W11": ["BALCONY", "NONO"],
+    "W16": ["CLOCK", "NONO", "FOX"],
+    "W24": ["GARDEN", "NONO", "FOX"]
+  },
+  "shots": {
+    "W08": "REPAIR DIRECTIVE — LOCATION FIRST. <Picture 1> is the mandatory full-frame balcony-and-laundry-bridge environment. <Picture 2> is the only fox. The environment must fill the entire frame from first to last frame; never use a white, beige, blank, studio, portrait, product-shot, or cutout background. Show exactly one small origami fox jumping beside the bridge, then its indigo tail becomes visibly caught by exactly one wooden clothespin. End on the fox hanging safely over the visible alley drop. No girl, no person, no extra animal.",
+    "W11": "REPAIR DIRECTIVE — LOCATION FIRST. <Picture 1> is the mandatory full-frame rope-and-laundry bridge over the deep alley. <Picture 2> is the only Nono. The architectural environment must fill every frame; never use a white, beige, blank, studio, portrait, product-shot, or cutout background. Start with Nono standing on the bridge. One rear rope knot visibly snaps, the bridge tilts, and Nono drops to one knee while gripping the front rope. Her seed pouch stays closed. No fox, no extra child.",
+    "W16": "REPAIR DIRECTIVE — LOCATION FIRST. <Picture 1> is the mandatory full-frame steep blue clock roof and gutter. <Picture 2> is the only Nono. <Picture 3> is the only fox and may remain small in the background. The roof environment must fill every frame; never use a white, beige, blank, studio, portrait, product-shot, or cutout background. Nono slides down exactly two roof tiles and stops at the gutter with one red boot braced against the brass drain bracket while catching one glowing green seed in both hands. No duplicate character or seed.",
+    "W24": "REPAIR DIRECTIVE — LOCATION FIRST. <Picture 1> is the mandatory full-frame rooftop garden with city skyline. <Picture 2> is the only Nono. <Picture 3> is the only fox. The garden must fill every frame; never use a white, beige, blank, studio, portrait, product-shot, or cutout background. Show the clear final tableau: Nono seated beneath one newly luminous folded-paper tree, the small origami fox resting on her shoulder, no rain. Slowly pull back to reveal the vertical city; one upward droplet becomes a small star, then clean fade to black. No extra person or animal."
+  }
+}

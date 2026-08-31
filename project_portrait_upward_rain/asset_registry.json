@@ -5,50 +5,49 @@
       "type": "character",
       "file": "p20_nono_anchor.png",
       "role": "immutable Nono design, wardrobe and proportions",
-      "canonical_prompt": "the same ten-year-old Nono with black twin braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch",
-      "lookdev_prompt": "One Nono full-body three-quarter paper-craft portrait, saffron cape and red boots, both hands visible, neutral handmade-paper backdrop, locked 70mm vertical camera"
+      "canonical_prompt": "the same ten-year-old Nono with two clearly visible long black braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch",
+      "lookdev_prompt": "Exactly one ten-year-old East Asian girl Nono alone, full-body three-quarter layered paper-craft portrait, TWO clearly visible long black braids reaching below her shoulders, never a bob haircut, saffron hooded rain cape, indigo shorts, red rubber boots, one round canvas seed pouch, both hands visible, neutral handmade-paper backdrop, locked 70mm camera, no fox, no animal, no second child, no black bars",
+      "render_file": "p20_nono_anchor_rawref.png"
     },
     "FOX_PORTRAIT": {
       "type": "character",
       "file": "p20_fox_anchor.png",
       "role": "immutable origami fox shape, scale and palette",
-      "canonical_prompt": "the same small white origami fox, knee-high to Nono, vermilion ear tips, one indigo brushstroke tail and two ink-dot eyes",
-      "lookdev_prompt": "One small white origami fox centered on handmade paper, vermilion ears and indigo tail, folds once and holds shape, locked vertical product portrait"
-    },
-    "NONO_FOX_DUO": {
-      "type": "character",
-      "file": "p20_nono_fox_duo_anchor.png",
-      "role": "immutable Nono and fox scale and interaction",
-      "canonical_prompt": "the same Nono crouched beside the same knee-high origami fox, saffron cape, red boots, white folded fox with vermilion ears",
-      "lookdev_prompt": "Nono crouches beside the origami fox on wet paper pavement, correct scale, both face upward, locked vertical two-shot"
+      "canonical_prompt": "the same small white four-legged origami fox, knee-high to Nono, broad fox head, two tall triangular ears with vermilion inner panels, short white muzzle with black nose, one large indigo folded tail, folded-paper joints and two ink-dot eyes",
+      "lookdev_prompt": "Exactly one small white four-legged origami FOX alone, centered full-body standing on clean handmade paper: broad fox head, TWO tall triangular ears on top of its head with vermilion painted only inside the ears, short white square muzzle with one black nose, four distinct folded legs touching the ground, one large indigo folded bushy tail, two ink-dot eyes. It is unmistakably a fox figurine, never a bird, mouse, rabbit or dragon; no beak, no wings, no red shape at the mouth. Locked product portrait, no girl, no human, no other animal, no black bars",
+      "render_file": "p20_fox_anchor_rawref.png"
     },
     "FLOODED_ALLEY": {
       "type": "scene",
       "file": "p20_alley_anchor.png",
       "role": "flooded alley vertical geography",
       "canonical_prompt": "the same narrow watercolor alley with blue paper puddles, red drainpipe climbing frame-right, stacked windows above and no readable signs",
-      "lookdev_prompt": "Empty narrow flooded paper-craft alley in 9:16, red drainpipe climbs to high balconies, indigo rain falls, slow 28mm upward tilt"
+      "lookdev_prompt": "Empty narrow flooded paper-craft alley in 9:16, red drainpipe climbs to high balconies, indigo rain falls, slow 28mm upward tilt",
+      "render_file": "p20_alley_anchor_rawref.png"
     },
     "BALCONY_BRIDGE": {
       "type": "scene",
       "file": "p20_balcony_anchor.png",
       "role": "stacked balconies and laundry bridge geography",
-      "canonical_prompt": "the same stacked balconies joined by one sagging laundry line bridge, red drainpipe frame-right, paper awnings and deep vertical drop below",
-      "lookdev_prompt": "Empty stacked paper balconies and wet laundry bridge, vertical drop visible, cloth strips move gently, fixed architecture"
+      "canonical_prompt": "the same two opposing stacks of balconies joined by one sagging rope-and-laundry bridge across a deep narrow alley, one red drainpipe frame-right, paper awnings and a clearly visible vertical drop below",
+      "lookdev_prompt": "Architectural wide environment plate: two opposing watercolor paper-craft balcony towers rise on left and right, one unmistakable sagging rope bridge with flat laundry cloth panels spans horizontally between them over a deep narrow alley, a single red drainpipe climbs frame-right, wet awnings and the vertical drop are visible. No person and no hanging garment shaped like a human",
+      "render_file": "p20_balcony_anchor_rawref.png"
     },
     "CLOCK_ROOF": {
       "type": "scene",
       "file": "p20_clock_roof_anchor.png",
       "role": "clock roof and wind vane geography",
       "canonical_prompt": "the same steep blue-paper clock roof with round brass bell, long wind vane and gutter leading upward toward the garden tower",
-      "lookdev_prompt": "Empty steep watercolor clock roof in vertical composition, brass bell and wind vane high in frame, slow controlled tilt, no characters"
+      "lookdev_prompt": "Empty steep watercolor clock roof in vertical composition, brass bell and wind vane high in frame, slow controlled tilt, no characters",
+      "render_file": "p20_clock_roof_anchor_rawref.png"
     },
     "ROOFTOP_GARDEN": {
       "type": "scene",
       "file": "p20_garden_anchor.png",
       "role": "dormant rooftop garden and skyline payoff",
       "canonical_prompt": "the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below",
-      "lookdev_prompt": "Empty dormant paper-craft rooftop garden under indigo storm, dry folded plants and central soil bowl, locked 28mm vertical wide"
+      "lookdev_prompt": "Empty dormant paper-craft rooftop garden under indigo storm, dry folded plants and central soil bowl, locked 28mm vertical wide",
+      "render_file": "p20_garden_anchor_rawref.png"
     }
   }
 }

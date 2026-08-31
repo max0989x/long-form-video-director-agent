@@ -1,0 +1,99 @@
+{
+  "project_id": "H3D-1MIN-001",
+  "title_zh": "别出声",
+  "format": {
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "draft_resolution": [864, 480],
+    "final_resolution": [1088, 608],
+    "target_duration_seconds": 60,
+    "language": "zh-CN"
+  },
+  "genre": "雨夜悬疑短片",
+  "logline": "一名年轻女子深夜回到废弃照相馆取东西，陌生电话却一步步指挥她躲过正在破门而入的人。",
+  "visual_style": {
+    "base": "realistic live-action cinematic thriller",
+    "palette": "cool cyan rain light outside, warm tungsten practical light inside, restrained red accent from umbrella",
+    "texture": "subtle 35mm film grain, natural skin texture, wet reflective surfaces",
+    "lighting_rule": "all light sources must be motivated by window neon, street lamps or the tungsten desk lamp",
+    "camera_rule": "restrained deliberate camera, motivated movement, no arbitrary orbiting, no speed ramps"
+  },
+  "characters": {
+    "LIN_XIA": {
+      "name": "林夏",
+      "age": 27,
+      "identity_anchor": "East Asian woman, oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes",
+      "body": "slim average-height build",
+      "wardrobe_v1": "charcoal-gray knee-length wool coat over an off-white ribbed knit sweater, black straight trousers, worn black ankle boots, no hat, no jewelry",
+      "behavior": "contained fear; small controlled movements; listens before acting; never performs exaggerated horror gestures",
+      "voice": "low, controlled young adult female Mandarin voice",
+      "forbidden_changes": [
+        "no hair-length change",
+        "no wardrobe color change",
+        "no added hat or jewelry",
+        "no age change",
+        "no glamour makeup"
+      ]
+    },
+    "INTRUDER": {
+      "name": "闯入者",
+      "identity_anchor": "tall adult male silhouette in a matte black raincoat",
+      "visibility_rule": "never reveal a clear face; show only silhouette, boots, gloved hand or blurred shoulder",
+      "behavior": "slow, deliberate, physically plausible movement"
+    }
+  },
+  "locations": {
+    "STUDIO_EXTERIOR": {
+      "description": "narrow old-city street at night in heavy rain, closed 1990s photography studio, faded sign without readable text, cyan shop-window reflection, one warm lamp visible inside",
+      "continuity": "entrance door opens inward; red umbrella stand is immediately to the left inside"
+    },
+    "STUDIO_INTERIOR": {
+      "description": "small abandoned 1990s photography studio, dark wood counter center-left, green corded telephone on counter, tungsten desk lamp, dusty framed portraits without readable text, frosted-glass front door, black curtain to darkroom side exit at rear-right",
+      "spatial_map": {
+        "front_door": "camera-facing front-left",
+        "counter": "center-left, chest height",
+        "phone": "on counter near its right edge",
+        "umbrella_stand": "inside front door on the left",
+        "darkroom_exit": "rear-right behind black curtain"
+      },
+      "forbidden_changes": [
+        "do not move the counter",
+        "do not change the phone color",
+        "do not turn the room into a modern shop",
+        "do not add windows or doors"
+      ]
+    }
+  },
+  "props": {
+    "RED_UMBRELLA": {
+      "description": "plain deep-red fabric umbrella with curved dark wooden handle",
+      "state_ledger": [
+        "S01 carried open by Lin Xia",
+        "S02 closed and placed in umbrella stand left of front door",
+        "S05 moved by Lin Xia to lean against the inner edge of the front door",
+        "S07 knocked down by the intruder when the door opens",
+        "S10 left inside the studio"
+      ]
+    },
+    "GREEN_PHONE": {
+      "description": "muted green 1990s corded desk telephone, coiled cable, no glowing screen",
+      "state_ledger": [
+        "S03 rings on counter",
+        "S04 receiver held by Lin Xia",
+        "S05 receiver remains connected while she follows instructions",
+        "S08 receiver hangs from counter by its cable",
+        "S09 intruder notices dangling receiver",
+        "S10 phone rings again inside"
+      ]
+    }
+  },
+  "story_beats": [
+    "Setup: Lin Xia enters the closed studio in rain.",
+    "Inciting incident: the old green phone rings.",
+    "Warning: an unknown male voice tells her not to speak and to turn off the lamp.",
+    "Threat: a silhouette arrives at the frosted front door.",
+    "Escape plan: Lin Xia hides, then slips through the darkroom exit while the intruder is distracted.",
+    "Payoff: outside, she runs into the rain; the phone rings again in the empty studio."
+  ],
+  "global_negative": "no text overlays, no subtitles baked into image, no logos, no watermarks, no extra people, no duplicate limbs, no floating props, no impossible door geometry, no arbitrary costume changes, no comedy acting, no fantasy visual effects"
+}

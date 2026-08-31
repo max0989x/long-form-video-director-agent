@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "assets": {
+    "LIN_PORTRAIT": {
+      "type": "character",
+      "file": "p19_lin_anchor.png",
+      "role": "immutable Lin Yao identity, body, wardrobe and red case",
+      "canonical_prompt": "the same Lin Yao with short black bob, olive waterproof jacket, charcoal courier uniform, black cargo trousers, reflective ankle boots and one rectangular red insulated medicine case",
+      "lookdev_prompt": "One Lin Yao full-body three-quarter portrait in a neutral concrete lobby, red medicine case in right hand, both hands visible, locked 70mm vertical camera, one restrained breath and blink, no walking"
+    },
+    "MING_PORTRAIT": {
+      "type": "character",
+      "file": "p19_ming_anchor.png",
+      "role": "immutable Ming identity, pajamas, age and red toy airplane",
+      "canonical_prompt": "the same eight-year-old boy Ming with straight black bowl-cut hair, pale blue cloud-pattern cotton pajamas and one small red toy airplane",
+      "lookdev_prompt": "One eight-year-old Ming standing safely in a neutral apartment doorway, blue cloud pajamas, holding one red toy airplane, locked 85mm vertical portrait, one blink, no redesign"
+    },
+    "LIN_MING_DUO": {
+      "type": "character",
+      "file": "p19_lin_ming_duo_anchor.png",
+      "role": "immutable Lin and Ming scale and interaction anchor",
+      "canonical_prompt": "the same Lin kneeling beside the same Ming, correct adult-child scale, Lin keeps the red medicine case beside her and Ming wears pale blue pajamas",
+      "lookdev_prompt": "Lin kneels at Ming's left side on an apartment floor, correct adult-child scale, red case beside Lin, Ming conscious and seated, locked vertical two-shot, medically safe distance"
+    },
+    "TOWER_LOBBY": {
+      "type": "scene",
+      "file": "p19_tower_lobby_anchor.png",
+      "role": "rain tower exterior and lobby geography",
+      "canonical_prompt": "the same aging residential tower entrance in hard rain, narrow glass doors, concrete lobby, elevator centered at the far wall, cool emergency strip lights and no readable signage",
+      "lookdev_prompt": "Empty aging tower exterior flowing into a narrow concrete lobby, elevator centered deep in the vertical frame, hard rain outside, slow 28mm push, fixed geography"
+    },
+    "ELEVATOR_CAB": {
+      "type": "scene",
+      "file": "p19_elevator_anchor.png",
+      "role": "elevator cabin geography, mirror and emergency light",
+      "canonical_prompt": "the same narrow stainless elevator cabin, tall rear mirror, two ceiling emergency strips, scuffed gray floor and one handrail, no readable floor numbers",
+      "lookdev_prompt": "Empty narrow stainless elevator in vertical composition, tall rear mirror and emergency lights, one subtle light flicker, locked 24mm camera, no text"
+    },
+    "SPECTRAL_CORRIDOR": {
+      "type": "scene",
+      "file": "p19_corridor_anchor.png",
+      "role": "impossible corridor geography and supernatural lighting",
+      "canonical_prompt": "the same impossibly long residential corridor, damp green walls, repeating ceiling lamps, apartment door at the vanishing point, shallow water on floor and cyan emergency glow",
+      "lookdev_prompt": "Empty impossibly long damp corridor in 9:16, apartment door at high vanishing point, repeating lamps extinguish upward one by one, locked 32mm camera"
+    },
+    "APARTMENT_DAWN": {
+      "type": "scene",
+      "file": "p19_apartment_anchor.png",
+      "role": "apartment 1204 and dawn lobby payoff geography",
+      "canonical_prompt": "the same modest apartment with entry door frame-left, low sofa, floor lamp off, inhaler table near the collapsed child; dawn lobby echoes the tower entrance geography",
+      "lookdev_prompt": "Empty modest apartment during outage, entry door frame-left and sofa center, inhaler table near floor, cool window rain light, locked vertical wide, no readable labels"
+    }
+  }
+}

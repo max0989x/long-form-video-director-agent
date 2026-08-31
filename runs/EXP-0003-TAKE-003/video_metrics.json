@@ -1,0 +1,26 @@
+{
+  "video": "/root/autodl-tmp/ComfyUI/output/video/EXP-0003_take003_S01_exterior_prompt_00001_.mp4",
+  "width": 864,
+  "height": 480,
+  "fps": 24.0,
+  "frame_count": 124,
+  "duration_seconds": 5.166666666666667,
+  "sample_indexes": [
+    0,
+    15,
+    30,
+    46,
+    61,
+    76,
+    92,
+    107,
+    123
+  ],
+  "brightness_mean": 36.977930759173525,
+  "brightness_min": 34.903139467592595,
+  "brightness_max": 37.93147424768519,
+  "sharpness_mean": 102.8387550003569,
+  "sharpness_min": 86.52989486824573,
+  "sample_delta_mean": 19.075868055555553,
+  "sample_delta_max": 24.367638888888887
+}

@@ -1,0 +1,58 @@
+{
+  "project_id": "H3D_NEGATIVE_13_V5",
+  "title": "第十三张底片",
+  "format": "60-second cinematic micro-thriller",
+  "logline": "A woman answering a ringing phone inside an abandoned photo studio is guided by her own recorded voice to steal a negative and escape an approaching intruder—only to discover the negative already contains the moment he answers the same phone.",
+  "theme": "A warning can become the event it tries to prevent.",
+  "duration_seconds": 60.0,
+  "fps": 24,
+  "narrative_contract": {
+    "hook_deadline_seconds": 8,
+    "inciting_incident_deadline_seconds": 18,
+    "reversal_window_seconds": [28, 36],
+    "climax_window_seconds": [43, 54],
+    "twist_window_seconds": [56, 60],
+    "minimum_shots": 24,
+    "maximum_shots": 28,
+    "required_locations": ["studio_exterior", "studio_interior", "studio_dark", "rear_darkroom", "side_alley"],
+    "required_transition_families": ["hard_cut", "match_cut", "foreground_wipe", "blackout", "sound_bridge", "eyeline_cut"],
+    "forbidden": ["readable generated text", "identity swap", "umbrella teleport", "phone teleport", "lamp relighting after blackout", "intruder face reveal", "modern corridor replacing alley"]
+  },
+  "characters": {
+    "LIN_XIA": {
+      "goal": "recover the hidden negative and leave alive",
+      "identity_asset": "LIN_XIA_LOOKDEV",
+      "dark_asset": "LIN_XIA_DARK_LOOKDEV",
+      "crouch_asset": "LIN_XIA_DARK_CROUCH_LOOKDEV"
+    },
+    "INTRUDER": {
+      "goal": "intercept Lin Xia before she removes the negative",
+      "identity_asset": "INTRUDER_SILHOUETTE_ANCHOR",
+      "face_policy": "never visible"
+    }
+  },
+  "initial_state": {
+    "lin_location": "street_right_of_studio",
+    "lin_pose": "walking",
+    "lin_right_hand": "umbrella_handle",
+    "lin_left_hand": "empty",
+    "lin_knowledge": "expects_to_collect_an_old_roll",
+    "umbrella": "open_in_lin_right_hand",
+    "phone_receiver": "on_base",
+    "phone_line": "silent",
+    "desk_lamp": "on",
+    "negative_strip": "hidden_under_counter",
+    "intruder_location": "offscreen_street",
+    "entrance_door": "closed",
+    "rear_curtain": "closed",
+    "side_door": "closed"
+  },
+  "audio_motifs": {
+    "RAIN": "steady exterior rain that becomes muffled indoors",
+    "PHONE_RING": "one antique electronic ring motif shared across cuts",
+    "LINE_HISS": "continuous low telephone line hiss used as an L-cut",
+    "VOICE_WARNING": "the same calm female Mandarin voice, close-mic and slightly filtered",
+    "NEGATIVE_RATTLE": "tiny plastic film-strip rattle",
+    "INTRUDER_BOOTS": "slow wet heavy boots, never hurried"
+  }
+}

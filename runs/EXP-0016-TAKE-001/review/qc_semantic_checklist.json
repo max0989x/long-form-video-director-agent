@@ -1,0 +1,306 @@
+[
+  {
+    "shot_id": "S01",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "one woman only",
+      "deep-red umbrella",
+      "no readable storefront text",
+      "right hand contacts the handle",
+      "she remains outside"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S02B",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "umbrella ends fully folded",
+      "both hands remain anatomically correct",
+      "umbrella stays deep red",
+      "tip touches floor",
+      "she still holds it"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S02C",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "umbrella ends left of entrance",
+      "hands release only after stable contact",
+      "umbrella remains folded and deep red",
+      "no prop teleport"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S03",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "phone remains muted green",
+      "exactly one restrained head turn",
+      "no hand contact yet",
+      "umbrella remains by door"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S04",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "identity and wardrobe match anchor",
+      "receiver has natural hand contact",
+      "phone base stays fixed",
+      "woman has no lip movement"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S05A",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "lamp changes only at finger contact",
+      "exactly one switch press",
+      "receiver cable stays attached",
+      "no other light source changes"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S05B",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "continuous physically plausible crouch",
+      "counter does not move",
+      "cable remains plausible",
+      "dark detail remains readable"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S06",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "intruder stays outside",
+      "face never visible",
+      "door remains closed",
+      "one hand grips correct side of handle"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S07",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "door edge causes umbrella fall",
+      "one fall only",
+      "boots do not intersect floor",
+      "no face visible"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S09",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "face fully obscured",
+      "one anatomically plausible turn",
+      "receiver stays hanging",
+      "intruder remains near entrance"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S10A",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "same identity and clothes",
+      "no umbrella",
+      "one look back only",
+      "physically continuous run",
+      "door position matches anchor"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S10B",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "room remains empty",
+      "exactly one phone ring",
+      "receiver remains attached",
+      "umbrella stays on floor",
+      "lamp stays off"
+    ],
+    "notes": []
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "project_id": "H3D_MOON_LETTER_CARTOON_V1",
+  "title": "写给月亮的信",
+  "fps": 24,
+  "duration_seconds": 60,
+  "format": "dialogue-free cinematic animated short",
+  "logline": "浮空镇日落前，红熊猫邮差皮普与发条蓝鸟追逐一封被风卷走的月亮信，最终在钟楼把它送上夜空并点亮整座小镇。",
+  "style_prompt": "premium original cinematic 3D animated short, handcrafted miniature floating-town world, rounded appealing character design, consistent red-panda courier and tiny clockwork bluebird, expressive readable silhouettes, physically plausible cartoon motion, warm sunset shifting to indigo moonlight, textured painted wood and paper, controlled cinematic lenses, elegant family-film color script, no visible text, no subtitles, no logos, no watermark",
+  "narrative_contract": {
+    "hook_by_seconds": 7,
+    "inciting_by_seconds": 15,
+    "reversal_window_seconds": [27, 36],
+    "climax_window_seconds": [43, 54],
+    "payoff_window_seconds": [55, 60],
+    "shot_count_range": [24, 28],
+    "required_locations": ["floating_post_square", "wind_market", "rope_bridge", "clock_rooftops", "clock_tower_top"],
+    "required_transition_families": ["hard_cut", "match_cut", "foreground_wipe", "blackout", "sound_bridge", "eyeline_cut"]
+  },
+  "characters": {
+    "PIP": "small young red-panda mail courier; rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, amber eyes, mustard scarf, navy cross-body satchel with brass crescent clasp, teal courier cap",
+    "TICK": "tiny round clockwork bluebird; enamel-blue body, cream face plate, brass beak and wing hinges, one short winding key, cyan glass eyes"
+  },
+  "initial_state": {
+    "pip_location": "post_office_steps",
+    "pip_pose": "standing_ready",
+    "pip_right_paw": "crescent_envelope",
+    "pip_left_paw": "empty",
+    "pip_knowledge": "deliver_before_sunset",
+    "satchel": "worn_crossbody_closed",
+    "scarf": "mustard_neck_scarf",
+    "envelope": "sealed_in_pip_right_paw",
+    "letter_form": "sealed_envelope",
+    "tick_location": "perched_on_postbox",
+    "tick_state": "asleep",
+    "wind_ribbon": "absent",
+    "rope_bridge": "intact",
+    "tower_stairs": "folded_inside_wall",
+    "tower_mailbox": "dark_and_empty",
+    "clock_hand": "approaching_sunset_mark",
+    "sun": "above_horizon",
+    "moon": "not_visible",
+    "town_lanterns": "dim"
+  },
+  "audio_motifs": {
+    "PIP": "soft leather satchel taps and quick padded footsteps",
+    "TICK": "two-note brass chirp and tiny gear whirr",
+    "LETTER": "delicate paper flutter with glassy harmonic",
+    "TOWN": "wind chimes, distant wooden mechanisms and evening breeze"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "linxia_anchor_v1.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_master_v1.png"
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "intruder_anchor_v1.png"
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n\nTarget shot:\nID: S01. Story beat: 建立雨夜地点，林夏接近照相馆。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: locked 35mm medium-wide exterior with a very slow push-in; eye-level; subject moves from screen-right toward screen-left\nAction: Lin Xia walks under an open deep-red umbrella through heavy rain, stops at the studio door and reaches for the handle.\nContinuity at first frame: Rain already falling; studio warm lamp is visible inside.\nContinuity required at last frame: Her right hand is on the door handle; umbrella remains open above her.\nSynchronized sound: heavy rain, distant traffic, wet footsteps, subtle low suspense tone\nHard quality gates: one Lin Xia only; umbrella is deep red; door position matches interior map; natural walking and hand contact. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 5.167,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ]
+    }
+  },
+  "21": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S02. Story beat: 建立室内空间和关键道具。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: static 28mm interior wide from behind the counter, clear spatial geography, no pan until the final second\nAction: The front door opens inward. Lin Xia enters, closes the red umbrella, places it in the stand left of the door, then looks toward the counter.\nContinuity at first frame: Right hand enters on door handle; red umbrella open.\nContinuity required at last frame: Door closed; red umbrella closed in stand; Lin Xia stands two steps inside facing the counter.\nSynchronized sound: door bell chime, rain muffled after door closes, water dripping from umbrella, quiet room tone\nHard quality gates: umbrella placed left of door; counter and darkroom exit both visible; wardrobe unchanged; door closes physically. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 5.875,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "22": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S03. Story beat: 电话打破安静。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 50mm medium shot in profile, slow controlled dolly from Lin Xia to the green phone, preserve screen direction\nAction: The green corded phone suddenly rings. Lin Xia stops, turns only her eyes first, then slowly turns her head toward it.\nContinuity at first frame: Lin Xia faces counter; umbrella remains in stand by door.\nContinuity required at last frame: Lin Xia stands beside counter, left hand hovering five centimeters above receiver without touching it.\nSynchronized sound: sharp analog telephone ring twice, faint rain, no music during second ring\nHard quality gates: phone stays muted green; hand does not merge with receiver; umbrella remains at door; reaction remains restrained. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 5.167,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "23": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S04. Story beat: 陌生声音下达第一个指令。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 85mm close-up, shallow depth of field, subtle push toward right eye, phone edge visible at lower frame\nAction: Lin Xia lifts the receiver with her left hand and listens without speaking. Her breathing slows. A calm male whisper says the dialogue.\nContinuity at first frame: Left hand just above receiver.\nContinuity required at last frame: Receiver at left ear; her gaze moves toward the umbrella and front door.\nSynchronized sound: clean close telephone voice, slight line hiss, quiet controlled breathing\nDialogue: <d>[Chinese] 别出声。把伞放到门边，然后关灯。</d>\nHard quality gates: same mole below right eye; receiver held naturally; no lip movement from Lin Xia; dialogue audible and not rushed. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 5.875,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "24": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S05. Story beat: 林夏执行指令并躲藏。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 35mm lateral tracking shot, single continuous take, movement motivated by Lin Xia crossing from counter to door and back\nAction: Keeping the receiver connected, Lin Xia quietly moves the red umbrella from the stand to lean against the inner edge of the front door, switches off the tungsten desk lamp, then crouches behind the counter.\nContinuity at first frame: Receiver at left ear; umbrella in stand; lamp on.\nContinuity required at last frame: Lamp off; room lit only by cyan rain light; umbrella leans against door; Lin Xia crouches behind counter; receiver remains connected.\nSynchronized sound: soft shoe steps, umbrella tip on wood, lamp switch click, telephone line hiss, rain\nHard quality gates: action order is umbrella then lamp then crouch; receiver cable remains plausible; no teleporting; lighting changes only after switch click. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 6.583,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\n\nTarget shot:\nID: S06. Story beat: 威胁抵达门外。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 70mm low static shot from Lin Xia's hidden point of view behind counter; foreground edge softly occludes frame\nAction: Through the frosted glass door, a tall dark silhouette approaches and stops. A gloved hand tests the door handle once. Lin Xia remains only partially visible in the foreground, perfectly still.\nContinuity at first frame: Lamp off; umbrella leaning against inner door edge; Lin Xia hidden.\nContinuity required at last frame: Door handle has turned; silhouette stands outside; umbrella still upright against door.\nSynchronized sound: rain against glass, one metal handle movement, quiet breath held, no score\nHard quality gates: intruder face never visible; one handle movement; silhouette remains outside; no camera shake. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 5.875,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "26": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\n\nTarget shot:\nID: S07. Story beat: 红伞制造声响并分散闯入者。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 40mm floor-level shot aimed at the door and umbrella, restrained rack focus from umbrella to intruder boots\nAction: The front door opens inward and knocks the red umbrella onto the wooden floor. The intruder pauses, then bends slightly toward it. Only black raincoat, boots and one gloved hand are visible.\nContinuity at first frame: Door begins opening; umbrella leans against its inner edge.\nContinuity required at last frame: Umbrella lies on floor across doorway; intruder attention is down; path to rear-right exit is clear.\nSynchronized sound: door creak, umbrella clatter, wet boot step, fabric movement\nHard quality gates: door physically causes umbrella fall; no clear intruder face; umbrella shape remains correct; boots do not intersect floor. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 5.875,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "27": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S08. Story beat: 林夏利用空隙逃向暗房侧门。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 50mm medium tracking shot from behind Lin Xia, slow and quiet, ending on rear-right curtain and side exit\nAction: While the intruder is distracted at the front door, Lin Xia rises behind the counter, sets the receiver down so it hangs by the coiled cable, crosses low behind the counter and slips through the black darkroom curtain at rear-right.\nContinuity at first frame: Lin Xia crouched behind counter; intruder looking down at fallen umbrella.\nContinuity required at last frame: Lin Xia has passed through rear-right curtain; receiver hangs from counter; intruder remains near front door.\nSynchronized sound: soft cloth movement, receiver gently tapping counter edge, cautious footsteps, rain\nHard quality gates: rear-right exit location unchanged; Lin Xia stays low and quiet; receiver cable is attached; intruder does not teleport. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 6.583,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "28": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\n\nTarget shot:\nID: S09. Story beat: 闯入者发现电话，危险仍未解除。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 65mm over-the-shoulder from behind intruder, hanging receiver in sharp focus, darkroom curtain in background\nAction: The intruder straightens, notices the receiver hanging from the counter, and slowly turns his head toward the black curtain. His face remains completely obscured.\nContinuity at first frame: Receiver hangs; curtain has just settled; umbrella on floor at door.\nContinuity required at last frame: Intruder faces rear-right curtain, about to follow; receiver still hanging.\nSynchronized sound: telephone line hiss, one wet boot pivot, distant door closing outside\nHard quality gates: no intruder face; phone and cable consistent; umbrella remains visible near front if framed; head turn anatomically plausible. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 5.875,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "29": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S10. Story beat: 林夏逃入雨巷，电话再次响起，形成余味。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 35mm exterior alley, handheld only with subtle human weight, tracking backward as Lin Xia runs toward camera; end on hard cut to static empty-studio insert\nAction: Lin Xia bursts from the side exit into the rain and runs down the alley without the red umbrella. She looks back once but keeps moving. At the final second, cut to the empty dark studio where the green phone rings again beside the fallen umbrella.\nContinuity at first frame: Lin Xia emerges from rear-right side exit; no umbrella; intruder remains inside.\nContinuity required at last frame: Lin Xia escapes into rain; studio remains dark; umbrella on floor; phone ringing.\nSynchronized sound: running footsteps and rain, one breath, then hard interior cut to a single analog phone ring\nHard quality gates: Lin Xia has no umbrella; same wardrobe and identity; one motivated look back; final studio insert preserves prop states. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 6.583,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "20",
+        0
+      ],
+      "groups.group_1": [
+        "21",
+        0
+      ],
+      "groups.group_2": [
+        "22",
+        0
+      ],
+      "groups.group_3": [
+        "23",
+        0
+      ],
+      "groups.group_4": [
+        "24",
+        0
+      ],
+      "groups.group_5": [
+        "25",
+        0
+      ],
+      "groups.group_6": [
+        "26",
+        0
+      ],
+      "groups.group_7": [
+        "27",
+        0
+      ],
+      "groups.group_8": [
+        "28",
+        0
+      ],
+      "groups.group_9": [
+        "29",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "r2v_groups": [
+        "40",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083100,
+      "frame_rate": 24.0,
+      "width": 864,
+      "height": 480,
+      "ref_max_size": 864,
+      "total_frames": 1427,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 25,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": true,
+      "export_source_images": false
+    }
+  },
+  "60": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "50",
+        0
+      ],
+      "audio": [
+        "50",
+        1
+      ],
+      "fps": [
+        "50",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "61": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "60",
+        0
+      ],
+      "filename_prefix": "video/H3D_1MIN_001",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

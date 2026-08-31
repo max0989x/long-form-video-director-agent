@@ -1,0 +1,25 @@
+{
+  "video": "runs\\EXP-0013-TAKE-001\\EXP-0013_S08B_rear_exit_r2v_00001_.mp4",
+  "fps": 24.0,
+  "decoded_frames": 107,
+  "expected_frames": 107,
+  "frame_count_match": true,
+  "shots": [
+    {
+      "shot_id": "S08B",
+      "start_frame": 0,
+      "end_frame": 106,
+      "brightness_mean": 43.636703567958385,
+      "brightness_range": [
+        6.695951485339506,
+        56.13335262345679
+      ],
+      "sharpness_p20": 51.65665839708558,
+      "motion_delta_median": 13.711145833333333,
+      "motion_delta_p95": 19.884375,
+      "technical_warnings": [
+        "near-crushed blacks"
+      ]
+    }
+  ]
+}

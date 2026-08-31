@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "takes": {
+    "S02C": {
+      "fingerprint": "664f239e291daa5bac9b661c9707912f651ffd6ad31af5dc403ecc7a50dc7db3",
+      "clip": "C:\\Users\\29024\\Documents\\ChatGPT\\实时\\H3-Director-1min\\runs\\EXP-0015-TAKE-001\\EXP-0015B_S02C_25_00001_.mp4",
+      "clip_sha256": "0ff1bc29bdf98451bb9dd5c1a0a5ea386c0564e470af57c6e0672862ecb951ed",
+      "accepted_at": "2026-08-30T10:47:06.864473+00:00",
+      "notes": "EXP-0015 registry smoke test"
+    }
+  }
+}

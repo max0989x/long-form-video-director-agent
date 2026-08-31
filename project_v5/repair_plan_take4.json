@@ -1,0 +1,10 @@
+{
+  "take": "EXP-0017-TAKE-004",
+  "seed": 2026083151,
+  "shots": {
+    "V5_02": "TAKE-004 PRIORITY: EXTREME GROUND-LEVEL REFLECTION INSERT, NOT A PERSON SHOT. Camera lens is 5 cm over one rain puddle and fills the lower two-thirds of frame with water. Only black ankle boots below mid-calf may appear directly. In the puddle, show one crisp upside-down reflection of a deep-red open umbrella moving right-to-left, then stopping. Never show torso, face or a normal eye-level view. No extra legs and no umbrella outside the reflection."
+  },
+  "ref_overrides": {
+    "V5_02": ["__REMOVE__"]
+  }
+}

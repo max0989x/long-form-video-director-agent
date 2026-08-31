@@ -1,0 +1,26 @@
+{
+  "video": "/root/autodl-tmp/H3-Director-1min/runs/EXP-0003/S01_exterior.mp4",
+  "width": 864,
+  "height": 480,
+  "fps": 24.0,
+  "frame_count": 124,
+  "duration_seconds": 5.166666666666667,
+  "sample_indexes": [
+    0,
+    15,
+    30,
+    46,
+    61,
+    76,
+    92,
+    107,
+    123
+  ],
+  "brightness_mean": 55.21289196459191,
+  "brightness_min": 44.01675347222222,
+  "brightness_max": 69.06105324074075,
+  "sharpness_mean": 154.14351104237727,
+  "sharpness_min": 79.80488254448858,
+  "sample_delta_mean": 27.525060763888888,
+  "sample_delta_max": 32.10333333333333
+}

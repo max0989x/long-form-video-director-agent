@@ -1,0 +1,18 @@
+{
+  "take": "EXP-0017-TAKE-003",
+  "seed": 2026083139,
+  "extra_loaders": {
+    "OPEN_UMBRELLA_STREET": "lin_open_umbrella_anchor_v5.png",
+    "THRESHOLD_INTRUDER_UMBRELLA": "threshold_intruder_umbrella_anchor_v5.png"
+  },
+  "shots": {
+    "V5_02": "TAKE-003 PRIORITY: Make an unmistakable cinematic puddle-reflection insert. Camera is 10 cm above wet pavement, aimed down at a puddle; the real person is cropped above the knees. One pair of black boots and the upside-down reflection of the OPEN deep-red umbrella cross right-to-left, then stop. Do not make a normal eye-level walking shot.",
+    "V5_07": "TAKE-003 PRIORITY: Do not animate umbrella folding. Show a calm locked close insert of one already-FOLDED deep-red umbrella leaning securely against the inside entrance wall at frame-left. Lin's charcoal coat hem leaves frame-right in the first half-second; then the folded umbrella remains still. No open canopy, no fan shape, no duplicated prop.",
+    "V5_19": "TAKE-003 PRIORITY: Locked floor-level threshold insert. Show the opening glass-door bottom edge physically striking the already-FOLDED deep-red umbrella on the floor; the umbrella slides exactly 20 cm across wet tile and stops. Only the black male intruder's boots enter behind it. Lin is absent; no full body or face."
+  },
+  "ref_overrides": {
+    "V5_02": ["OPEN_UMBRELLA_STREET"],
+    "V5_07": ["THRESHOLD_INTRUDER_UMBRELLA"],
+    "V5_19": ["THRESHOLD_INTRUDER_UMBRELLA"]
+  }
+}

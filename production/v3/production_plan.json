@@ -1,0 +1,379 @@
+{
+  "version": 3,
+  "project_id": "H3D-1MIN-001-V2",
+  "total_frames": 1418,
+  "duration_seconds": 59.083,
+  "fps": 24,
+  "execution_policy": {
+    "gpu": "one RTX 5090, serial shot execution",
+    "cache": "never overwrite a TAKE; select one accepted take per shot",
+    "semantic_gate": "a dependent shot may run only after its source shot has an accepted take",
+    "assembly": "concatenate only selected accepted takes in order; no generation-time hard cuts"
+  },
+  "shots": [
+    {
+      "order": 0,
+      "shot_id": "S01",
+      "mode": "r2v",
+      "frames": 124,
+      "duration_seconds": 5.167,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "one woman only",
+        "deep-red umbrella",
+        "no readable storefront text",
+        "right hand contacts the handle",
+        "she remains outside"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S01",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/00_S01_r2v.json",
+      "references": [
+        "LIN_XIA_LOOKDEV",
+        "STUDIO_EXTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 1,
+      "shot_id": "S02A",
+      "mode": "fl2v_keyframe_bridge",
+      "frames": 90,
+      "duration_seconds": 3.75,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "immediate forward motion away from camera",
+        "one continuous threshold crossing",
+        "umbrella does not clip",
+        "both feet end inside",
+        "sidewalk is empty at last frame"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S02A",
+      "executor": "MiniMax H3 FL2VA INT8",
+      "depends_on": [
+        "S01"
+      ],
+      "last_frame_asset": "assets/continuity/S02A_target_last_v1.png",
+      "workflow_builder": "tools/build_i2v_bridge_workflow.py",
+      "first_frame_from": "S01:last_accepted_frame"
+    },
+    {
+      "order": 2,
+      "shot_id": "S02B",
+      "mode": "r2v",
+      "frames": 56,
+      "duration_seconds": 2.333,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "umbrella ends fully folded",
+        "both hands remain anatomically correct",
+        "umbrella stays deep red",
+        "tip touches floor",
+        "she still holds it"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S02B",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/02_S02B_r2v.json",
+      "references": [
+        "LIN_XIA_LOOKDEV",
+        "STUDIO_INTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 3,
+      "shot_id": "S02C",
+      "mode": "r2v",
+      "frames": 56,
+      "duration_seconds": 2.333,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "umbrella ends left of entrance",
+        "hands release only after stable contact",
+        "umbrella remains folded and deep red",
+        "no prop teleport"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S02C",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/03_S02C_r2v.json",
+      "references": [
+        "LIN_XIA_LOOKDEV",
+        "STUDIO_INTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 4,
+      "shot_id": "S03",
+      "mode": "r2v",
+      "frames": 90,
+      "duration_seconds": 3.75,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "phone remains muted green",
+        "exactly one restrained head turn",
+        "no hand contact yet",
+        "umbrella remains by door"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S03",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/04_S03_r2v.json",
+      "references": [
+        "LIN_XIA_LOOKDEV",
+        "STUDIO_INTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 5,
+      "shot_id": "S04",
+      "mode": "r2v",
+      "frames": 107,
+      "duration_seconds": 4.458,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "identity and wardrobe match anchor",
+        "receiver has natural hand contact",
+        "phone base stays fixed",
+        "woman has no lip movement"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S04",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/05_S04_r2v.json",
+      "references": [
+        "LIN_XIA_LOOKDEV",
+        "STUDIO_INTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 6,
+      "shot_id": "S05A",
+      "mode": "r2v",
+      "frames": 107,
+      "duration_seconds": 4.458,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "lamp changes only at finger contact",
+        "exactly one switch press",
+        "receiver cable stays attached",
+        "no other light source changes"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S05A",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/06_S05A_r2v.json",
+      "references": [
+        "LIN_XIA_LOOKDEV",
+        "STUDIO_INTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 7,
+      "shot_id": "S05B",
+      "mode": "r2v",
+      "frames": 107,
+      "duration_seconds": 4.458,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "continuous physically plausible crouch",
+        "counter does not move",
+        "cable remains plausible",
+        "dark detail remains readable"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S05B",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/07_S05B_r2v.json",
+      "references": [
+        "STUDIO_DARK_INTERIOR_ANCHOR",
+        "LIN_XIA_DARK_LOOKDEV"
+      ]
+    },
+    {
+      "order": 8,
+      "shot_id": "S06",
+      "mode": "r2v",
+      "frames": 90,
+      "duration_seconds": 3.75,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "intruder stays outside",
+        "face never visible",
+        "door remains closed",
+        "one hand grips correct side of handle"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S06",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/08_S06_r2v.json",
+      "references": [
+        "INTRUDER_SILHOUETTE_ANCHOR",
+        "STUDIO_DARK_INTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 9,
+      "shot_id": "S07",
+      "mode": "r2v",
+      "frames": 90,
+      "duration_seconds": 3.75,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "door edge causes umbrella fall",
+        "one fall only",
+        "boots do not intersect floor",
+        "no face visible"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S07",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/09_S07_r2v.json",
+      "references": [
+        "INTRUDER_SILHOUETTE_ANCHOR",
+        "STUDIO_DARK_INTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 10,
+      "shot_id": "S08A",
+      "mode": "fl2v_keyframe_bridge",
+      "frames": 107,
+      "duration_seconds": 4.458,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "receiver remains attached",
+        "left hand releases only at end",
+        "woman remains low",
+        "phone base stays on counter"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S08A",
+      "executor": "MiniMax H3 FL2VA INT8",
+      "depends_on": [
+        "S07"
+      ],
+      "last_frame_asset": "assets/continuity/S08A_target_last_v2.png",
+      "workflow_builder": "tools/build_i2v_bridge_workflow.py",
+      "first_frame_asset": "assets/continuity/S08A_start_v2.png"
+    },
+    {
+      "order": 11,
+      "shot_id": "S08B",
+      "mode": "r2v",
+      "frames": 107,
+      "duration_seconds": 4.458,
+      "status": "blocked_pending_atomic_split",
+      "review_required": true,
+      "acceptance_gates": [
+        "escape direction stays left-to-right",
+        "darkroom exit remains rear-right",
+        "woman remains crouched",
+        "no look back"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S08B",
+      "executor": "BLOCKED — no GPU workflow emitted",
+      "next_action": "Replace this 107-frame contract with S08B1 (low crouch travel to curtain) and S08B2 (part curtain and pass through), preserving the same total frame budget before full-cut production."
+    },
+    {
+      "order": 12,
+      "shot_id": "S09",
+      "mode": "r2v",
+      "frames": 90,
+      "duration_seconds": 3.75,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "face fully obscured",
+        "one anatomically plausible turn",
+        "receiver stays hanging",
+        "intruder remains near entrance"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S09",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/12_S09_r2v.json",
+      "references": [
+        "INTRUDER_SILHOUETTE_ANCHOR",
+        "STUDIO_DARK_INTERIOR_ANCHOR"
+      ]
+    },
+    {
+      "order": 13,
+      "shot_id": "S10A",
+      "mode": "r2v",
+      "frames": 107,
+      "duration_seconds": 4.458,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "same identity and clothes",
+        "no umbrella",
+        "one look back only",
+        "physically continuous run",
+        "door position matches anchor"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S10A",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/13_S10A_r2v.json",
+      "references": [
+        "LIN_XIA_LOOKDEV",
+        "STUDIO_SIDE_ALLEY_ANCHOR"
+      ]
+    },
+    {
+      "order": 14,
+      "shot_id": "S10B",
+      "mode": "r2v",
+      "frames": 90,
+      "duration_seconds": 3.75,
+      "status": "not_generated",
+      "review_required": true,
+      "acceptance_gates": [
+        "room remains empty",
+        "exactly one phone ring",
+        "receiver remains attached",
+        "umbrella stays on floor",
+        "lamp stays off"
+      ],
+      "selected_take": null,
+      "clip_cache": "clip_cache/S10B",
+      "executor": "MiniMax H3 Ref2VA INT8",
+      "workflow": "workflows/14_S10B_r2v.json",
+      "references": [
+        "STUDIO_DARK_INTERIOR_ANCHOR"
+      ]
+    }
+  ],
+  "assembly_order": [
+    "S01",
+    "S02A",
+    "S02B",
+    "S02C",
+    "S03",
+    "S04",
+    "S05A",
+    "S05B",
+    "S06",
+    "S07",
+    "S08A",
+    "S08B",
+    "S09",
+    "S10A",
+    "S10B"
+  ]
+}

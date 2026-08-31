@@ -1,0 +1,585 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "cartoon_post_square_anchor.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "cartoon_pip_anchor.png"
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "cartoon_market_bridge_anchor.png"
+    }
+  },
+  "13": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "cartoon_tick_anchor.png"
+    }
+  },
+  "14": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "cartoon_rooftops_tower_anchor.png"
+    }
+  },
+  "15": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "cartoon_tower_top_anchor.png"
+    }
+  },
+  "30": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS floating post-square geography and art-direction anchor: the same handcrafted floating-town post square at sunset, rounded painted-wood houses on small cloud islands, tiny red post office with circular door at frame-left, brass postbox and wind chimes near the steps, rope bridge leading toward the market, warm coral sky and no readable signs.\n\nATOMIC CINEMATIC SHOT C01 — HOOK / world_establishing — 3.000s.\nLOCATION: floating_post_square.\nSTART STATE LOCKS: pip_location=post_office_steps; envelope=sealed_in_pip_right_paw; sun=above_horizon.\nPRIMARY ACTION: Begin above peach clouds and drift toward the tiny floating post square; during the last second Pip steps out from the round post-office door holding one cream envelope with a brass crescent seal.\nCAMERA AND AXIS: 24mm aerial-to-eye-level crane, slow controlled descent, post office frame-left and rope bridge background-right; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cold_open_from_cloud_blackout. EXIT TRANSITION: hard_cut_on_crescent_glint.\nSOUND BRIDGE: enter=none; leave=TOWN_WIND_CHIMES.\nEND STATE LOCKS: pip_location=crossing_post_square.\nPASS ONLY IF: floating-town geography readable; single envelope in right paw; Pip enters only at end.\nFAIL IF: readable signs; multiple couriers; night sky too early; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ]
+    }
+  },
+  "31": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS floating post-square geography and art-direction anchor: the same handcrafted floating-town post square at sunset, rounded painted-wood houses on small cloud islands, tiny red post office with circular door at frame-left, brass postbox and wind chimes near the steps, rope bridge leading toward the market, warm coral sky and no readable signs.\n\nATOMIC CINEMATIC SHOT C02 — HOOK / character_and_mission_insert — 2.000s.\nLOCATION: floating_post_square.\nSTART STATE LOCKS: pip_location=crossing_post_square; pip_right_paw=crescent_envelope; envelope=sealed_in_pip_right_paw.\nPRIMARY ACTION: Pip walks two small steps, lifts the crescent-sealed envelope near his face, checks the lowering sun, then gives one determined nod; the envelope never changes paws.\nCAMERA AND AXIS: 50mm waist-up side profile with a gentle five-percent push, sun and tower aligned in his eyeline; preserve established screen direction and spatial geography.\nENTRY TRANSITION: match_cut_from_crescent_glint. EXIT TRANSITION: eyeline_cut_to_sunset.\nSOUND BRIDGE: enter=TOWN_WIND_CHIMES; leave=TOWN_WIND_CHIMES.\nEND STATE LOCKS: pip_pose=checking_envelope_then_nodding.\nPASS ONLY IF: same Pip design; one envelope right paw; clear nod and eyeline.\nFAIL IF: human hands; extra envelope; satchel disappears; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "10",
+        0
+      ]
+    }
+  },
+  "32": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS floating post-square geography and art-direction anchor: the same handcrafted floating-town post square at sunset, rounded painted-wood houses on small cloud islands, tiny red post office with circular door at frame-left, brass postbox and wind chimes near the steps, rope bridge leading toward the market, warm coral sky and no readable signs.\n\nATOMIC CINEMATIC SHOT C03 — INCITING / wind_theft — 2.500s.\nLOCATION: floating_post_square.\nSTART STATE LOCKS: pip_pose=checking_envelope_then_nodding; tick_state=asleep; wind_ribbon=absent; envelope=sealed_in_pip_right_paw.\nPRIMARY ACTION: A visible curling ribbon of sunset wind enters from frame-right, snaps Pip's mustard scarf once and cleanly lifts the envelope from his right paw; Pip reaches after it while Tick wakes on the brass postbox.\nCAMERA AND AXIS: 35mm medium-wide locked axis, Pip center, postbox frame-left, wind crosses right-to-left; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut_from_sunset. EXIT TRANSITION: cut_on_envelope_takeoff.\nSOUND BRIDGE: enter=TOWN_WIND_CHIMES; leave=PAPER_GUST.\nEND STATE LOCKS: pip_pose=startled_reaching; pip_right_paw=empty; envelope=airborne_above_square; tick_state=awake; wind_ribbon=curling_through_square.\nPASS ONLY IF: one clean envelope release; scarf stays attached; Tick wakes but remains perched.\nFAIL IF: torn envelope; Pip flies away; duplicate bird; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "10",
+        0
+      ]
+    }
+  },
+  "33": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS market lane and rope-bridge geography anchor: the same whimsical wind market of striped canvas awnings, round fruit cart and paper pinwheels, narrowing into one wooden rope bridge between cloud islands, sunset light from frame-right, premium handcrafted 3D animation, no crowds and no readable signs.\n\nATOMIC CINEMATIC SHOT C04 — INCITING / paper_match_transition — 2.000s.\nLOCATION: wind_market.\nSTART STATE LOCKS: envelope=airborne_above_square; pip_right_paw=empty.\nPRIMARY ACTION: Match the spinning envelope corner to one paper pinwheel; the envelope darts beneath striped market awnings as Pip enters far background in pursuit.\nCAMERA AND AXIS: 65mm low telephoto through foreground pinwheels, envelope travels left-to-right toward the bridge; preserve established screen direction and spatial geography.\nENTRY TRANSITION: match_cut_envelope_corner_to_pinwheel. EXIT TRANSITION: foreground_awning_wipe.\nSOUND BRIDGE: enter=PAPER_GUST; leave=PAPER_GUST_MARKET.\nEND STATE LOCKS: envelope=swept_into_market; pip_location=entering_wind_market; pip_pose=running.\nPASS ONLY IF: envelope remains sealed; market and bridge direction readable; Pip small in background.\nFAIL IF: crowded market; envelope becomes bird; camera reverses direction; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "12",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS immutable Tick design, scale, materials and palette anchor: the same tiny round clockwork bluebird Tick, only one quarter of Pip's height, enamel-blue body, cream face plate, brass beak and wing hinges, one short winding key, cyan glass eyes, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C05 — CHASE / partner_joins — 2.500s.\nLOCATION: wind_market.\nSTART STATE LOCKS: pip_location=entering_wind_market; pip_pose=running; tick_state=awake; tick_location=perched_on_postbox.\nPRIMARY ACTION: Pip runs left-to-right through the awning wipe; Tick zips into frame from behind, matches Pip's speed at shoulder height and gives one bright two-note chirp without touching him.\nCAMERA AND AXIS: 40mm lateral tracking medium, clean two-character silhouette and constant screen direction; preserve established screen direction and spatial geography.\nENTRY TRANSITION: awning_foreground_wipe. EXIT TRANSITION: hard_cut_on_tick_chirp.\nSOUND BRIDGE: enter=PAPER_GUST_MARKET; leave=PAPER_GUST_AND_CHIRP.\nEND STATE LOCKS: pip_location=market_lane; tick_location=flying_above_pip_right_shoulder; tick_state=helping_chase.\nPASS ONLY IF: Pip and Tick designs locked; Tick quarter of Pip height; both move left-to-right.\nFAIL IF: two birds; Tick becomes organic bird; Pip loses cap; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ]
+    }
+  },
+  "35": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS market lane and rope-bridge geography anchor: the same whimsical wind market of striped canvas awnings, round fruit cart and paper pinwheels, narrowing into one wooden rope bridge between cloud islands, sunset light from frame-right, premium handcrafted 3D animation, no crowds and no readable signs.\n\nATOMIC CINEMATIC SHOT C06 — CHASE / obstacle_insert — 2.000s.\nLOCATION: wind_market.\nSTART STATE LOCKS: envelope=swept_into_market; pip_location=market_lane; pip_pose=running.\nPRIMARY ACTION: The envelope skims over a round fruit cart; Pip plants both feet and brakes one body-length before the cart while three oranges wobble but do not fall.\nCAMERA AND AXIS: 55mm ground-level three-quarter, fruit cart foreground and Pip approaching from frame-left; preserve established screen direction and spatial geography.\nENTRY TRANSITION: hard_cut_on_chirp. EXIT TRANSITION: cut_on_cart_rattle.\nSOUND BRIDGE: enter=PAPER_GUST_AND_CHIRP; leave=CART_RATTLE.\nEND STATE LOCKS: envelope=above_market_fruit_cart; pip_pose=braking_before_cart.\nPASS ONLY IF: Pip stops before contact; exactly one cart; oranges only wobble.\nFAIL IF: violent collision; fruit explosion; envelope in paw; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "36": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS market lane and rope-bridge geography anchor: the same whimsical wind market of striped canvas awnings, round fruit cart and paper pinwheels, narrowing into one wooden rope bridge between cloud islands, sunset light from frame-right, premium handcrafted 3D animation, no crowds and no readable signs.\n\nATOMIC CINEMATIC SHOT C07 — CHASE / cart_slide_action — 3.000s.\nLOCATION: wind_market.\nSTART STATE LOCKS: pip_pose=braking_before_cart; envelope=above_market_fruit_cart; satchel=worn_crossbody_closed.\nPRIMARY ACTION: Pip drops into one controlled feet-first slide beneath the fruit cart, keeps satchel and cap attached, emerges on the far side and rises into a run as the envelope heads toward the rope bridge.\nCAMERA AND AXIS: 28mm low lateral track, one continuous left-to-right action, cart briefly wipes the lens; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cut_on_cart_rattle. EXIT TRANSITION: cart_foreground_wipe_to_bridge.\nSOUND BRIDGE: enter=CART_RATTLE; leave=FOOTSTEPS_FLUTTER.\nEND STATE LOCKS: pip_pose=running_after_slide; pip_location=market_exit; envelope=flying_toward_rope_bridge.\nPASS ONLY IF: one complete slide; wardrobe and satchel retained; emerges same direction.\nFAIL IF: body intersects cart; tail detaches; direction reversal; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "37": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS market lane and rope-bridge geography anchor: the same whimsical wind market of striped canvas awnings, round fruit cart and paper pinwheels, narrowing into one wooden rope bridge between cloud islands, sunset light from frame-right, premium handcrafted 3D animation, no crowds and no readable signs.\n\nATOMIC CINEMATIC SHOT C08 — CHASE / bridge_geography — 2.000s.\nLOCATION: rope_bridge.\nSTART STATE LOCKS: pip_location=market_exit; envelope=flying_toward_rope_bridge; rope_bridge=intact.\nPRIMARY ACTION: The cart wipe clears on the rope bridge; the envelope tumbles halfway across while Pip reaches the near entrance and tests the first plank with one foot.\nCAMERA AND AXIS: 24mm wide profile showing both cloud islands and full bridge span, no camera orbit; preserve established screen direction and spatial geography.\nENTRY TRANSITION: bridge_match_from_cart_wipe. EXIT TRANSITION: eyeline_cut_to_bridge_plank.\nSOUND BRIDGE: enter=FOOTSTEPS_FLUTTER; leave=BRIDGE_CREAK.\nEND STATE LOCKS: pip_location=near_rope_bridge_entrance; envelope=midway_over_rope_bridge.\nPASS ONLY IF: complete bridge geography visible; Pip near side only; envelope halfway.\nFAIL IF: Pip already across; bridge missing ropes; extra islands appear; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "38": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS market lane and rope-bridge geography anchor: the same whimsical wind market of striped canvas awnings, round fruit cart and paper pinwheels, narrowing into one wooden rope bridge between cloud islands, sunset light from frame-right, premium handcrafted 3D animation, no crowds and no readable signs.\n\nATOMIC CINEMATIC SHOT C09 — CHASE / bridge_cause_effect — 2.500s.\nLOCATION: rope_bridge.\nSTART STATE LOCKS: pip_location=near_rope_bridge_entrance; rope_bridge=intact; envelope=midway_over_rope_bridge.\nPRIMARY ACTION: Pip runs three steps onto the bridge; only the plank directly behind his tail cracks and drops into cloud, so he freezes for half a beat then continues forward without falling.\nCAMERA AND AXIS: 50mm side medium fixed to bridge axis, broken plank visible behind Pip, far island frame-right; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut_to_plank. EXIT TRANSITION: hard_cut_on_single_plank_snap.\nSOUND BRIDGE: enter=BRIDGE_CREAK; leave=PLANK_SNAP.\nEND STATE LOCKS: pip_location=mid_rope_bridge; rope_bridge=one_plank_broken_behind_pip; envelope=beyond_rope_bridge.\nPASS ONLY IF: only one rear plank drops; Pip remains standing; envelope continues forward.\nFAIL IF: bridge collapses; Pip falls; plank breaks ahead; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS immutable Tick design, scale, materials and palette anchor: the same tiny round clockwork bluebird Tick, only one quarter of Pip's height, enamel-blue body, cream face plate, brass beak and wing hinges, one short winding key, cyan glass eyes, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C10 — CHASE / guide_reversal — 2.500s.\nLOCATION: rope_bridge.\nSTART STATE LOCKS: pip_location=mid_rope_bridge; rope_bridge=one_plank_broken_behind_pip; tick_location=flying_above_pip_right_shoulder; envelope=beyond_rope_bridge.\nPRIMARY ACTION: Tick streaks past Pip, hovers beyond the far railing and points his brass beak upward toward the clock rooftops; Pip follows the eyeline and commits to the final bridge steps.\nCAMERA AND AXIS: 65mm compressed front three-quarter, Tick foreground-high, Pip background-low, no new characters; preserve established screen direction and spatial geography.\nENTRY TRANSITION: hard_cut_on_plank_snap. EXIT TRANSITION: eyeline_match_to_clock_roof.\nSOUND BRIDGE: enter=PLANK_SNAP; leave=GEAR_CHIRP.\nEND STATE LOCKS: pip_location=across_rope_bridge; tick_location=ahead_pointing_to_clock_rooftops; pip_pose=running_upward_route.\nPASS ONLY IF: Tick clearly indicates upward; Pip crosses safely; broken bridge remains behind.\nFAIL IF: Tick carries Pip; Pip turns back; bird scale drift; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS clock-rooftop chase geography and scale anchor: the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C11 — REVERSAL / roof_ascent — 2.000s.\nLOCATION: clock_rooftops.\nSTART STATE LOCKS: pip_location=across_rope_bridge; pip_pose=running_upward_route; envelope=beyond_rope_bridge.\nPRIMARY ACTION: Match Pip's upward gaze to the roof slope; he climbs two staggered wooden roofs toward the giant clock while the envelope catches on the outer brass rim above him.\nCAMERA AND AXIS: 32mm upward diagonal tracking wide, preserve lower-left to upper-right movement; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_match_to_roof_slope. EXIT TRANSITION: foreground_roof_wipe.\nSOUND BRIDGE: enter=GEAR_CHIRP; leave=ROOF_FOOTSTEPS.\nEND STATE LOCKS: pip_location=lower_clock_rooftops; envelope=caught_on_outer_clock_rim; tick_location=circling_near_clock_face.\nPASS ONLY IF: two readable roof levels; envelope visibly caught; clock scale established.\nFAIL IF: modern city; Pip teleports to clock; envelope disappears; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "41": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS clock-rooftop chase geography and scale anchor: the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C12 — REVERSAL / clock_danger_reveal — 3.000s.\nLOCATION: clock_rooftops.\nSTART STATE LOCKS: envelope=caught_on_outer_clock_rim; clock_hand=approaching_sunset_mark; pip_location=lower_clock_rooftops.\nPRIMARY ACTION: The roof wipe reveals the giant clock face: the envelope is pinned lightly beneath the broad minute hand near the rim, and the hand advances one marked notch toward sunset.\nCAMERA AND AXIS: locked 40mm architectural wide, clock face fills frame, no characters except tiny Pip silhouette at lower rim; preserve established screen direction and spatial geography.\nENTRY TRANSITION: roof_foreground_wipe. EXIT TRANSITION: hard_cut_on_clock_notch.\nSOUND BRIDGE: enter=ROOF_FOOTSTEPS; leave=CLOCK_TICK.\nEND STATE LOCKS: envelope=lightly_pinned_beneath_clock_hand; pip_knowledge=envelope_will_be_crushed_at_sunset.\nPASS ONLY IF: envelope and hand relationship readable; one hand moves one notch; Pip remains tiny low silhouette.\nFAIL IF: clock text; envelope crushed early; multiple clock hands move; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "14",
+        0
+      ]
+    }
+  },
+  "42": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS clock-rooftop chase geography and scale anchor: the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C13 — REVERSAL / commitment_jump — 2.500s.\nLOCATION: clock_rooftops.\nSTART STATE LOCKS: pip_location=lower_clock_rooftops; pip_knowledge=envelope_will_be_crushed_at_sunset; envelope=lightly_pinned_beneath_clock_hand.\nPRIMARY ACTION: Pip takes one breath, jumps from the roof rim onto the broad moving clock hand, lands on all four paws, then rises carefully as the hand continues a slow upward sweep.\nCAMERA AND AXIS: 35mm side action profile, roof edge frame-left and clock hub frame-right, no slow motion; preserve established screen direction and spatial geography.\nENTRY TRANSITION: hard_cut_on_clock_notch. EXIT TRANSITION: cut_on_four_paw_landing.\nSOUND BRIDGE: enter=CLOCK_TICK; leave=CLOCK_TICK_FAST.\nEND STATE LOCKS: pip_location=standing_on_moving_clock_hand; pip_pose=balancing_on_clock_hand; clock_hand=near_sunset_mark.\nPASS ONLY IF: single jump and landing; tail and satchel attached; hand remains broad and solid.\nFAIL IF: Pip falls; floating without contact; extra limbs; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "43": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS clock-rooftop chase geography and scale anchor: the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C14 — REVERSAL / letter_recovery — 2.500s.\nLOCATION: clock_rooftops.\nSTART STATE LOCKS: pip_location=standing_on_moving_clock_hand; pip_pose=balancing_on_clock_hand; pip_right_paw=empty; envelope=lightly_pinned_beneath_clock_hand.\nPRIMARY ACTION: Balancing low, Pip reaches with his right paw and pulls the envelope free in one clean motion just before the clock hand touches it; he holds it against his chest and exhales.\nCAMERA AND AXIS: 70mm close medium along the clock hand, shallow stylized depth, crescent seal visible but no writing; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cut_on_landing. EXIT TRANSITION: match_cut_crescent_seal_to_rising_moon.\nSOUND BRIDGE: enter=CLOCK_TICK_FAST; leave=PAPER_CATCH.\nEND STATE LOCKS: pip_right_paw=crescent_envelope; envelope=recovered_in_pip_right_paw; pip_pose=balanced_holding_envelope.\nPASS ONLY IF: right paw recovers one envelope; seal visible; no hand intersection.\nFAIL IF: envelope tears; left paw holds it; Pip leaves clock hand; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "44": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS clock-rooftop chase geography and scale anchor: the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C15 — REVELATION / moon_address_reveal — 2.000s.\nLOCATION: clock_rooftops.\nSTART STATE LOCKS: envelope=recovered_in_pip_right_paw; sun=above_horizon; moon=not_visible.\nPRIMARY ACTION: Match the brass crescent seal to the first pale crescent moon rising beyond Pip; his eyes widen, then shift upward to the hidden tower-top delivery point.\nCAMERA AND AXIS: 85mm close on seal then gentle rack focus to moon and Pip's amber eyes, restrained motion; preserve established screen direction and spatial geography.\nENTRY TRANSITION: match_cut_seal_to_moon. EXIT TRANSITION: eyeline_cut_to_tower_crank.\nSOUND BRIDGE: enter=PAPER_CATCH; leave=QUIET_WIND_HARMONIC.\nEND STATE LOCKS: sun=at_horizon; moon=first_crescent_visible; pip_knowledge=crescent_seal_means_moon_delivery.\nPASS ONLY IF: visual match reads without text; same Pip face; single crescent moon.\nFAIL IF: full moon; written address; daylight resets; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "45": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Tick design, scale, materials and palette anchor: the same tiny round clockwork bluebird Tick, only one quarter of Pip's height, enamel-blue body, cream face plate, brass beak and wing hinges, one short winding key, cyan glass eyes, premium stylized 3D animation.\n<Picture 2> LOCKS clock-rooftop chase geography and scale anchor: the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C16 — CLIMAX / mechanism_discovery — 3.000s.\nLOCATION: clock_rooftops.\nSTART STATE LOCKS: pip_knowledge=crescent_seal_means_moon_delivery; tick_location=circling_near_clock_face; tower_stairs=folded_inside_wall.\nPRIMARY ACTION: Pip's eyeline lands on Tick beside a small brass crank on the external landing; Tick taps the crank twice, and one folded stair panel trembles inside the tower wall.\nCAMERA AND AXIS: 55mm eyeline insert, Tick foreground and folded stair seam background, Pip only as soft shoulder edge; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut_to_crank. EXIT TRANSITION: hard_cut_on_second_beak_tap.\nSOUND BRIDGE: enter=QUIET_WIND_HARMONIC; leave=QUIET_WIND_GEAR.\nEND STATE LOCKS: pip_location=tower_crank_landing; tick_location=perched_on_tower_crank; tick_state=indicating_crank.\nPASS ONLY IF: Tick design locked; one crank readable; stairs remain folded.\nFAIL IF: Tick turns human; stairs open early; Pip holds no envelope; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "46": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Tick design, scale, materials and palette anchor: the same tiny round clockwork bluebird Tick, only one quarter of Pip's height, enamel-blue body, cream face plate, brass beak and wing hinges, one short winding key, cyan glass eyes, premium stylized 3D animation.\n<Picture 2> LOCKS clock-rooftop chase geography and scale anchor: the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C17 — CLIMAX / stair_unfold — 2.500s.\nLOCATION: clock_rooftops.\nSTART STATE LOCKS: tick_location=perched_on_tower_crank; tick_state=indicating_crank; tower_stairs=folded_inside_wall.\nPRIMARY ACTION: Tick braces both tiny brass feet and turns the crank exactly one full rotation; three stair panels unfold upward from the tower wall and lock into a spiral path.\nCAMERA AND AXIS: 32mm low wide on crank and wall, stair motion travels bottom-left to upper-right; preserve established screen direction and spatial geography.\nENTRY TRANSITION: hard_cut_on_beak_tap. EXIT TRANSITION: foreground_stair_wipe.\nSOUND BRIDGE: enter=QUIET_WIND_GEAR; leave=STAIRS_UNFOLD.\nEND STATE LOCKS: tick_state=cranking; tower_stairs=unfolded_and_locked; pip_pose=ready_to_climb.\nPASS ONLY IF: one full crank rotation; three panels unfold; stairs lock solid.\nFAIL IF: infinite stairs; tower collapses; Tick duplicates; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "47": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS clock-rooftop chase geography and scale anchor: the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C18 — CLIMAX / spiral_climb — 2.000s.\nLOCATION: clock_rooftops.\nSTART STATE LOCKS: tower_stairs=unfolded_and_locked; pip_location=tower_crank_landing; pip_pose=ready_to_climb; pip_right_paw=crescent_envelope.\nPRIMARY ACTION: The stair wipe reveals Pip climbing the new spiral path three steps at a time, envelope secure in his right paw, while Tick follows one body-length behind.\nCAMERA AND AXIS: 40mm upward orbit limited to thirty degrees, tower wall fixed center, no axis reversal; preserve established screen direction and spatial geography.\nENTRY TRANSITION: stair_foreground_wipe. EXIT TRANSITION: cut_on_last_visible_step.\nSOUND BRIDGE: enter=STAIRS_UNFOLD; leave=STAIRS_AND_CLOCK.\nEND STATE LOCKS: pip_location=climbing_tower_spiral_stairs; tick_location=following_pip_up_stairs; pip_pose=climbing.\nPASS ONLY IF: Pip climbs upward; envelope stays right paw; Tick follows behind.\nFAIL IF: descending motion; envelope dropped; uncontrolled full orbit; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "14",
+        0
+      ]
+    }
+  },
+  "48": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS tower-top mailbox, moon direction and final composition anchor: the same tiny circular clock-tower platform above clouds with a crescent-shaped brass sky mailbox on a short pedestal, lever at its side, railing, distant floating town below and open sky toward the rising moon, premium handcrafted 3D animation.\n\nATOMIC CINEMATIC SHOT C19 — CLIMAX / summit_arrival — 3.000s.\nLOCATION: clock_tower_top.\nSTART STATE LOCKS: pip_location=climbing_tower_spiral_stairs; pip_right_paw=crescent_envelope; sun=at_horizon.\nPRIMARY ACTION: Pip's teal cap rises through the hatch first; he steps onto the tiny tower platform, sees the crescent sky mailbox ahead, and hurries to it as the sun slips below the cloud horizon.\nCAMERA AND AXIS: 28mm platform-wide reveal from mailbox side, hatch frame-left and moon direction frame-right; preserve established screen direction and spatial geography.\nENTRY TRANSITION: hard_cut_on_last_step. EXIT TRANSITION: eyeline_cut_to_mail_slot.\nSOUND BRIDGE: enter=STAIRS_AND_CLOCK; leave=CLOCK_FINAL_TICK.\nEND STATE LOCKS: pip_location=clock_tower_top; pip_pose=hurrying_to_sky_mailbox; tick_location=tower_top_rail; sun=below_horizon; clock_hand=at_sunset_mark.\nPASS ONLY IF: tower-top geography readable; mailbox ahead; sun crosses below horizon once.\nFAIL IF: Pip already at mailbox; daylight brightens; modern antenna; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "49": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS tower-top mailbox, moon direction and final composition anchor: the same tiny circular clock-tower platform above clouds with a crescent-shaped brass sky mailbox on a short pedestal, lever at its side, railing, distant floating town below and open sky toward the rising moon, premium handcrafted 3D animation.\n\nATOMIC CINEMATIC SHOT C20 — CLIMAX / mailbox_jam — 2.500s.\nLOCATION: clock_tower_top.\nSTART STATE LOCKS: pip_location=clock_tower_top; pip_pose=hurrying_to_sky_mailbox; pip_right_paw=crescent_envelope; tower_mailbox=dark_and_empty.\nPRIMARY ACTION: Pip pushes the envelope halfway into the crescent slot with his right paw; the old mechanism jams firmly, the slot stays dark, and Pip strains without tearing the paper.\nCAMERA AND AXIS: 70mm close insert of right paw, envelope and brass slot, Pip's worried eyes behind; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut_to_slot. EXIT TRANSITION: hard_cut_on_mechanism_clunk.\nSOUND BRIDGE: enter=CLOCK_FINAL_TICK; leave=MAILBOX_JAM.\nEND STATE LOCKS: envelope=half_inserted_and_jammed; pip_pose=pushing_jammed_envelope; pip_right_paw=gripping_jammed_envelope.\nPASS ONLY IF: envelope half inserted; right paw contact; mailbox remains dark.\nFAIL IF: paper tears; envelope enters fully; slot glows early; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS immutable Tick design, scale, materials and palette anchor: the same tiny round clockwork bluebird Tick, only one quarter of Pip's height, enamel-blue body, cream face plate, brass beak and wing hinges, one short winding key, cyan glass eyes, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C21 — CLIMAX / teamwork_release — 2.000s.\nLOCATION: clock_tower_top.\nSTART STATE LOCKS: envelope=half_inserted_and_jammed; pip_right_paw=gripping_jammed_envelope; tick_location=tower_top_rail; tower_mailbox=dark_and_empty.\nPRIMARY ACTION: Tick lands on the mailbox side lever and presses down with his whole tiny body while Pip gives one final push; the envelope slides fully inside and warm blue light blooms through the crescent seam.\nCAMERA AND AXIS: 50mm two-character medium, Pip frame-left and Tick frame-right, mailbox centered; preserve established screen direction and spatial geography.\nENTRY TRANSITION: hard_cut_on_clunk. EXIT TRANSITION: blue_light_foreground_wipe.\nSOUND BRIDGE: enter=MAILBOX_JAM; leave=TEAMWORK_CREAK.\nEND STATE LOCKS: envelope=inside_sky_mailbox; pip_right_paw=empty; pip_pose=released_and_hopeful; tick_location=on_mailbox_lever; tick_state=pressing_lever; tower_mailbox=open_and_glowing.\nPASS ONLY IF: clear simultaneous teamwork; envelope disappears into slot; blue light only after release.\nFAIL IF: Tick enters mailbox; Pip holds envelope afterward; extra characters; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ]
+    }
+  },
+  "51": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS tower-top mailbox, moon direction and final composition anchor: the same tiny circular clock-tower platform above clouds with a crescent-shaped brass sky mailbox on a short pedestal, lever at its side, railing, distant floating town below and open sky toward the rising moon, premium handcrafted 3D animation.\n\nATOMIC CINEMATIC SHOT C22 — PAYOFF / magical_delivery — 3.000s.\nLOCATION: clock_tower_top.\nSTART STATE LOCKS: envelope=inside_sky_mailbox; letter_form=sealed_envelope; tower_mailbox=open_and_glowing; moon=first_crescent_visible.\nPRIMARY ACTION: The blue-light wipe clears above the mailbox as the cream envelope unfolds into one luminous origami bird with the same crescent seal on its chest; it circles Pip and Tick once, then flies toward the crescent moon.\nCAMERA AND AXIS: 35mm rising arc from mailbox to open sky, one controlled circle then straight moonward flight; preserve established screen direction and spatial geography.\nENTRY TRANSITION: blue_light_foreground_wipe. EXIT TRANSITION: match_cut_origami_crescent_to_town_lantern.\nSOUND BRIDGE: enter=TEAMWORK_CREAK; leave=PAPER_BIRD_CHIME.\nEND STATE LOCKS: letter_form=luminous_origami_bird; envelope=transformed_and_flying_to_moon; tower_mailbox=empty_but_glowing.\nPASS ONLY IF: one origami bird only; crescent seal retained; clear moonward path.\nFAIL IF: organic bird; multiple letters; bird flies downward; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "15",
+        0
+      ]
+    }
+  },
+  "52": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS floating post-square geography and art-direction anchor: the same handcrafted floating-town post square at sunset, rounded painted-wood houses on small cloud islands, tiny red post office with circular door at frame-left, brass postbox and wind chimes near the steps, rope bridge leading toward the market, warm coral sky and no readable signs.\n<Picture 2> LOCKS tower-top mailbox, moon direction and final composition anchor: the same tiny circular clock-tower platform above clouds with a crescent-shaped brass sky mailbox on a short pedestal, lever at its side, railing, distant floating town below and open sky toward the rising moon, premium handcrafted 3D animation.\n\nATOMIC CINEMATIC SHOT C23 — PAYOFF / town_light_wave — 2.500s.\nLOCATION: floating_post_square.\nSTART STATE LOCKS: letter_form=luminous_origami_bird; envelope=transformed_and_flying_to_moon; town_lanterns=dim.\nPRIMARY ACTION: Match the origami crescent glow to the first town lantern; a warm blue-gold wave lights lanterns from the clock tower down across bridges and the post square while the paper bird becomes a tiny star beside the moon.\nCAMERA AND AXIS: 24mm high wide over the complete floating town, light wave travels tower-to-square with no cuts; preserve established screen direction and spatial geography.\nENTRY TRANSITION: match_cut_crescent_to_lantern. EXIT TRANSITION: L_cut_lantern_chime_to_tower.\nSOUND BRIDGE: enter=PAPER_BIRD_CHIME; leave=LANTERN_WAVE.\nEND STATE LOCKS: letter_form=tiny_star_beside_moon; envelope=delivered_to_moon; town_lanterns=bright_blue_gold_wave; moon=bright_crescent.\nPASS ONLY IF: light wave has one direction; town geography matches opening; tiny star appears by moon.\nFAIL IF: daylight returns; random fireworks; new buildings; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "53": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable Pip identity, proportions, wardrobe and palette anchor: the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions.\n<Picture 2> LOCKS immutable Tick design, scale, materials and palette anchor: the same tiny round clockwork bluebird Tick, only one quarter of Pip's height, enamel-blue body, cream face plate, brass beak and wing hinges, one short winding key, cyan glass eyes, premium stylized 3D animation.\n\nATOMIC CINEMATIC SHOT C24 — PAYOFF / emotional_finale — 3.500s.\nLOCATION: clock_tower_top.\nSTART STATE LOCKS: pip_location=clock_tower_top; pip_pose=released_and_hopeful; tick_location=on_mailbox_lever; envelope=delivered_to_moon; town_lanterns=bright_blue_gold_wave; moon=bright_crescent; wind_ribbon=curling_through_square.\nPRIMARY ACTION: Return to the tower top: Pip sits at the railing catching his breath, Tick settles on his right shoulder, and they watch the tiny new star pulse once beside the crescent moon; Pip's mustard scarf relaxes as the wind becomes still, then cut to black.\nCAMERA AND AXIS: 50mm rear three-quarter two-shot, slow eight-percent pull-back revealing lit floating town below; preserve established screen direction and spatial geography.\nENTRY TRANSITION: L_cut_from_lantern_wave. EXIT TRANSITION: fade_to_black_after_single_star_pulse.\nSOUND BRIDGE: enter=LANTERN_WAVE; leave=MOON_CHIME.\nEND STATE LOCKS: pip_pose=seated_at_tower_railing; tick_location=perched_on_pip_right_shoulder; tick_state=resting; wind_ribbon=absent; moon=bright_crescent_with_new_star.\nPASS ONLY IF: quiet readable friendship pose; same Pip and Tick designs; single star pulse then black.\nFAIL IF: hug deformation; extra moon; camera reveals modern world; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ]
+    }
+  },
+  "60": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "30",
+        0
+      ],
+      "groups.group_1": [
+        "31",
+        0
+      ],
+      "groups.group_2": [
+        "32",
+        0
+      ],
+      "groups.group_3": [
+        "33",
+        0
+      ],
+      "groups.group_4": [
+        "34",
+        0
+      ],
+      "groups.group_5": [
+        "35",
+        0
+      ],
+      "groups.group_6": [
+        "36",
+        0
+      ],
+      "groups.group_7": [
+        "37",
+        0
+      ],
+      "groups.group_8": [
+        "38",
+        0
+      ],
+      "groups.group_9": [
+        "39",
+        0
+      ],
+      "groups.group_10": [
+        "40",
+        0
+      ],
+      "groups.group_11": [
+        "41",
+        0
+      ],
+      "groups.group_12": [
+        "42",
+        0
+      ],
+      "groups.group_13": [
+        "43",
+        0
+      ],
+      "groups.group_14": [
+        "44",
+        0
+      ],
+      "groups.group_15": [
+        "45",
+        0
+      ],
+      "groups.group_16": [
+        "46",
+        0
+      ],
+      "groups.group_17": [
+        "47",
+        0
+      ],
+      "groups.group_18": [
+        "48",
+        0
+      ],
+      "groups.group_19": [
+        "49",
+        0
+      ],
+      "groups.group_20": [
+        "50",
+        0
+      ],
+      "groups.group_21": [
+        "51",
+        0
+      ],
+      "groups.group_22": [
+        "52",
+        0
+      ],
+      "groups.group_23": [
+        "53",
+        0
+      ]
+    }
+  },
+  "70": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "r2v_groups": [
+        "60",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "premium original cinematic 3D animated short, handcrafted miniature floating-town world, rounded appealing character design, consistent red-panda courier and tiny clockwork bluebird, expressive readable silhouettes, physically plausible cartoon motion, warm sunset shifting to indigo moonlight, textured painted wood and paper, controlled cinematic lenses, elegant family-film color script, no visible text, no subtitles, no logos, no watermark",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083116,
+      "frame_rate": 24.0,
+      "width": 864,
+      "height": 480,
+      "ref_max_size": 864,
+      "total_frames": 1440,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 25,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": false,
+      "export_source_images": false
+    }
+  },
+  "80": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "70",
+        0
+      ],
+      "audio": [
+        "70",
+        1
+      ],
+      "fps": [
+        "70",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "81": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "80",
+        0
+      ],
+      "filename_prefix": "video/v5/H3D_MOON_LETTER_CARTOON_V1_FINAL_60S",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

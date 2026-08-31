@@ -1,0 +1,3041 @@
+{
+  "id": "91a8ff3e-182c-49b7-a292-448bcd32cc85",
+  "revision": 0,
+  "last_node_id": 311,
+  "last_link_id": 135,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -500,
+        -800
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "MiniMax H3 Ref2VA INT8",
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -80,
+        -800
+      ],
+      "size": [
+        360,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "CLIP (minimax / Qwen3-VL)",
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        340,
+        -800
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Video VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_video_vae_fp16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        720,
+        -800
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Audio VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_audio_vae_fp32.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "MiniMaxH3Director",
+      "pos": [
+        560,
+        420
+      ],
+      "size": [
+        1028.3548409598216,
+        1464
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "video_vae",
+          "name": "video_vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 4
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "localized_name": "i2v_groups",
+          "name": "i2v_groups",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": null
+        },
+        {
+          "localized_name": "r2v_groups",
+          "name": "r2v_groups",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 135
+        },
+        {
+          "localized_name": "task_type",
+          "name": "task_type",
+          "type": "COMBO",
+          "widget": {
+            "name": "task_type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "global_prompt",
+          "name": "global_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "global_prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bd_grp_sample",
+          "name": "bd_grp_sample",
+          "type": "BDGROUP",
+          "widget": {
+            "name": "bd_grp_sample"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "frame_rate",
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ref_max_size",
+          "name": "ref_max_size",
+          "type": "INT",
+          "widget": {
+            "name": "ref_max_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "total_frames",
+          "name": "total_frames",
+          "type": "INT",
+          "widget": {
+            "name": "total_frames"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "timeline_data",
+          "name": "timeline_data",
+          "type": "STRING",
+          "widget": {
+            "name": "timeline_data"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bd_grp_advanced",
+          "name": "bd_grp_advanced",
+          "shape": 7,
+          "type": "BDGROUP",
+          "widget": {
+            "name": "bd_grp_advanced"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shift_video",
+          "name": "shift_video",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift_video"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shift_audio",
+          "name": "shift_audio",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift_audio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bd_grp_perf",
+          "name": "bd_grp_perf",
+          "shape": 7,
+          "type": "BDGROUP",
+          "widget": {
+            "name": "bd_grp_perf"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clear_vram_between_segments",
+          "name": "clear_vram_between_segments",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clear_vram_between_segments"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "export_source_images",
+          "name": "export_source_images",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "export_source_images"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "shape": 6,
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 6,
+          "type": "AUDIO",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            7,
+            10
+          ]
+        },
+        {
+          "localized_name": "frame_count",
+          "name": "frame_count",
+          "type": "INT",
+          "links": [
+            11
+          ]
+        },
+        {
+          "localized_name": "source_images",
+          "name": "source_images",
+          "shape": 6,
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3Director"
+      },
+      "widgets_values": [
+        "r2v — 参考主体生视频(Reference to Video)",
+        "photorealistic restrained live-action suspense, natural skin and anatomy, physically plausible object contact and weight, lighting must follow the bound location reference and continuity state exactly, subtle 35mm grain, controlled contrast, no glamour retouching; no visible text, subtitles, logos or watermarks",
+        "采样设置",
+        1.0,
+        2026083100,
+        "fixed",
+        24.0,
+        640,
+        352,
+        640,
+        1114,
+        "{\"version\":5,\"editMode\":\"segment\",\"timelineMode\":\"prompt_batch\",\"totalFrames\":1114,\"frameRate\":24.0,\"width\":640,\"height\":352,\"refMaxSize\":640,\"global\":{\"taskType\":\"r2v — 参考主体生视频(Reference to Video)\",\"prompt\":\"photorealistic restrained live-action suspense, natural skin and anatomy, physically plausible object contact and weight, lighting must follow the bound location reference and continuity state exactly, subtle 35mm grain, controlled contrast, no glamour retouching; no visible text, subtitles, logos or watermarks\",\"refs\":[]},\"segments\":[{\"id\":\"S01\",\"start\":0,\"length\":124,\"frameCount\":124,\"durationSec\":5.167,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\\n<Picture 2> LOCKS immutable exterior entrance geography and art-direction anchor: the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign.\\n\\nONE CONTINUOUS SHOT — S01, 5.167s:\\nACTION BEATS:\\n- 0.0-2.8s: Walk right-to-left at a natural cautious pace, umbrella steady above her.\\n- 2.8-4.2s: Decelerate and stop outside the entrance without crossing the threshold.\\n- 4.2-5.167s: Extend the right hand and make firm contact with the exterior handle.\\nCAMERA: Locked eye-level 35mm medium-wide exterior from the sidewalk, very slow six-percent push-in; the woman travels screen-right to screen-left and the door remains frame-left. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Heavy rain already falls; the studio lamp glows inside; umbrella is open.\\nCONTINUITY END: Right hand rests on the exterior handle; umbrella remains open; both feet remain outside.\\nSOUND: heavy rain, distant traffic and wet footsteps; no dialogue\\nPASS ONLY IF: one woman only; deep-red umbrella; no readable storefront text; right hand contacts the handle; she remains outside\\nFAIL IF: entering the room; indoor camera viewpoint; umbrella color change; floating hand; generated storefront lettering; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S02B\",\"start\":124,\"length\":56,\"frameCount\":56,\"durationSec\":2.333,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\\n\\nONE CONTINUOUS SHOT — S02B, 2.333s:\\nACTION BEATS:\\n- 0.0-1.6s: Collapse the canopy continuously with ordinary two-hand mechanics.\\n- 1.6-2.333s: Secure the folded canopy and hold the umbrella upright; do not place it yet.\\nCAMERA: Static 40mm medium-wide from the counter side, framing the woman, the frame-left door and the floor immediately beside it. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: She stands one step inside holding the still-open umbrella; door partly open.\\nCONTINUITY END: Umbrella is fully folded and upright in both hands; its tip touches the floor left of the entrance.\\nSOUND: wet fabric folding, water drops and the door settling closed off-camera\\nPASS ONLY IF: umbrella ends fully folded; both hands remain anatomically correct; umbrella stays deep red; tip touches floor; she still holds it\\nFAIL IF: umbrella vanishing; umbrella changing shape between frames; early placement; placing it at the counter; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S02C\",\"start\":180,\"length\":56,\"frameCount\":56,\"durationSec\":2.333,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\\n\\nONE CONTINUOUS SHOT — S02C, 2.333s:\\nACTION BEATS:\\n- 0.0-1.5s: Guide the folded umbrella tip and handle toward the wall-floor corner left of the entrance with both hands in contact.\\n- 1.5-2.333s: Let the umbrella lean securely, release both hands, then hold still with the umbrella stationary.\\nCAMERA: Locked eye-level 50mm medium shot from the counter side, framing both hands, the folded umbrella, the frame-left wall and floor beside the entrance. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Umbrella fully folded and upright in both hands; tip already touches floor left of entrance.\\nCONTINUITY END: Folded red umbrella rests stationary against wall left of entrance; both hands empty; woman turns gaze toward counter.\\nSOUND: umbrella tip on wood, soft wet fabric and quiet rain\\nPASS ONLY IF: umbrella ends left of entrance; hands release only after stable contact; umbrella remains folded and deep red; no prop teleport\\nFAIL IF: umbrella falling; early hand release; umbrella at counter; umbrella reopening; extra prop; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S03\",\"start\":236,\"length\":90,\"frameCount\":90,\"durationSec\":3.75,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\\n\\nONE CONTINUOUS SHOT — S03, 3.750s:\\nACTION BEATS:\\n- 0.0-1.2s: First ring; body freezes and only the eyes shift.\\n- 1.2-2.4s: Second ring; she performs one small head turn toward the phone.\\n- 2.4-3.75s: Hold still, watching the receiver; hands remain away from it.\\nCAMERA: Eye-level 50mm medium profile, slow controlled 20-centimeter dolly from the woman's face toward the green phone; preserve the door-to-counter axis. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Woman faces the counter; folded red umbrella stays left of entrance.\\nCONTINUITY END: Woman stands beside the counter; left hand is still below counter height and has not touched the phone.\\nSOUND: two sharp analog telephone rings, faint rain, no score during the second ring\\nPASS ONLY IF: phone remains muted green; exactly one restrained head turn; no hand contact yet; umbrella remains by door\\nFAIL IF: phone color change; exaggerated fright; phone floating; early receiver pickup; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S04\",\"start\":326,\"length\":107,\"frameCount\":107,\"durationSec\":4.458,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\\n\\nONE CONTINUOUS SHOT — S04, 4.458s:\\nACTION BEATS:\\n- 0.0-1.2s: Left hand grips and lifts the receiver in one physically connected motion.\\n- 1.2-4.458s: Receiver rests naturally at left ear; she listens without speaking, then glances once toward the lamp.\\nCAMERA: Locked 85mm close-up at eye level with shallow depth of field; receiver and left hand remain visible; barely perceptible push toward the eyes. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Left hand approaches the receiver; phone base stays on counter.\\nCONTINUITY END: Receiver held at left ear; coiled cable remains attached; gaze rests toward the lamp.\\nSOUND: close telephone whisper, slight line hiss and controlled breathing\\nDIALOGUE / VOCALIZATION:\\n<d>[Chinese, calm low male telephone whisper] 别出声。关灯。躲到柜台后面。</d>\\nPASS ONLY IF: identity and wardrobe match anchor; receiver has natural hand contact; phone base stays fixed; woman has no lip movement\\nFAIL IF: speaking woman; right-hand pickup; cable disconnect; receiver fused with face; beauty retouching; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S05A\",\"start\":433,\"length\":107,\"frameCount\":107,\"durationSec\":4.458,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\\n\\nONE CONTINUOUS SHOT — S05A, 4.458s:\\nACTION BEATS:\\n- 0.0-2.5s: Right hand travels deliberately from her body to the physical lamp switch.\\n- 2.5-3.1s: Right index finger presses the switch exactly once; lamp turns off at contact.\\n- 3.1-4.458s: Hold the darkened pose; only cyan rainy light remains.\\nCAMERA: Static 50mm medium shot from the counter end, lamp switch, left hand with receiver and the woman's upper body all visible. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Desk lamp on; receiver at left ear; phone base fixed.\\nCONTINUITY END: Desk lamp off; receiver still at left ear; right hand remains near switch.\\nSOUND: telephone line hiss, one lamp-switch click, rain becomes more apparent\\nPASS ONLY IF: lamp changes only at finger contact; exactly one switch press; receiver cable stays attached; no other light source changes\\nFAIL IF: premature blackout; floating hand; lamp moving; receiver changing color; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S05B\",\"start\":540,\"length\":107,\"frameCount\":107,\"durationSec\":4.458,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\\n<Picture 2> LOCKS immutable identity and wardrobe anchor conditioned for lamp-off cyan night lighting: the same 27-year-old East Asian woman with the same oval face, natural shoulder-length black hair, charcoal-gray wool coat, off-white ribbed sweater, black trousers and black ankle boots, photographed under dim cyan side light on a near-black background.\\n\\nONE CONTINUOUS SHOT — S05B, 4.458s:\\nACTION BEATS:\\n- 0.0-3.0s: Bend knees and lower continuously behind the fixed counter, maintaining balance and cable slack.\\n- 3.0-4.458s: Settle fully hidden except for a small edge of shoulder; stop moving.\\nCAMERA: Low static 40mm medium-wide from the entrance side, counter edge foreground-right and the woman's full crouch path visible; no orbit. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Lamp already off; she stands beside counter; receiver connected.\\nCONTINUITY END: She is crouched behind counter, mostly occluded; receiver connected; lamp remains off.\\nSOUND: soft fabric, one shoe adjustment, line hiss and rain\\nPASS ONLY IF: continuous physically plausible crouch; counter does not move; cable remains plausible; dark detail remains readable\\nFAIL IF: teleport behind counter; crushed black image; standing duplicate; camera orbit; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S06\",\"start\":647,\"length\":90,\"frameCount\":90,\"durationSec\":3.75,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\\n\\nONE CONTINUOUS SHOT — S06, 3.750s:\\nACTION BEATS:\\n- 0.0-2.4s: Silhouette grows gradually through the glass and stops outside.\\n- 2.4-3.75s: One gloved hand enters view and firmly grips the exterior handle without opening it.\\nCAMERA: Low locked 70mm shot from behind the counter; counter softly occludes the bottom edge; frosted entrance dominates frame-left. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Lamp off; woman hidden behind counter; folded umbrella stands inside left of entrance.\\nCONTINUITY END: Intruder remains outside with hand on handle; door still closed.\\nSOUND: rain on glass, one wet step, slight metal handle pressure, held breath\\nPASS ONLY IF: intruder stays outside; face never visible; door remains closed; one hand grips correct side of handle\\nFAIL IF: intruder inside room; clear face; door opening; camera shake; extra silhouette; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S07\",\"start\":737,\"length\":90,\"frameCount\":90,\"durationSec\":3.75,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\\n\\nONE CONTINUOUS SHOT — S07, 3.750s:\\nACTION BEATS:\\n- 0.0-1.8s: Door rotates inward and maintains contact with the umbrella until it tips.\\n- 1.8-2.7s: Umbrella falls once and settles across the doorway.\\n- 2.7-3.75s: Black boots enter one step and stop beside it.\\nCAMERA: Locked floor-level 40mm shot aimed at the frame-left door and folded red umbrella; restrained rack focus from umbrella to black boots. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Intruder hand on exterior handle; umbrella upright inside left of door.\\nCONTINUITY END: Umbrella lies across doorway; door partly open; intruder boots stationary at threshold.\\nSOUND: door creak, one umbrella clatter, one wet boot step\\nPASS ONLY IF: door edge causes umbrella fall; one fall only; boots do not intersect floor; no face visible\\nFAIL IF: umbrella falling before contact; umbrella teleport; full intruder face; multiple boot pairs; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S09\",\"start\":827,\"length\":90,\"frameCount\":90,\"durationSec\":3.75,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\\n\\nONE CONTINUOUS SHOT — S09, 3.750s:\\nACTION BEATS:\\n- 0.0-1.4s: Hold on the hanging receiver as the intruder stops.\\n- 1.4-3.75s: One slow connected head-and-shoulder turn toward rear-right curtain; body stays near entrance.\\nCAMERA: Locked 65mm over-the-shoulder from behind the intruder, hanging receiver in sharp foreground focus and rear-right curtain visible beyond. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Receiver hanging; curtain settling; umbrella on floor at entrance.\\nCONTINUITY END: Intruder faces rear-right curtain; receiver and umbrella states unchanged.\\nSOUND: line hiss, one wet boot pivot and curtain settling\\nPASS ONLY IF: face fully obscured; one anatomically plausible turn; receiver stays hanging; intruder remains near entrance\\nFAIL IF: clear face; full-body teleport; phone disappearing; wrong curtain location; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S10A\",\"start\":917,\"length\":107,\"frameCount\":107,\"durationSec\":4.458,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\\n<Picture 2> LOCKS immutable side-exit alley geography and rainy-night art-direction anchor: the narrow wet service alley beside the same old portrait studio, with aged masonry, a plain dark side-exit door at frame-right, cyan street light and a clear walkable escape path leading away from the door toward camera.\\n\\nONE CONTINUOUS SHOT — S10A, 4.458s:\\nACTION BEATS:\\n- 0.0-1.1s: Side door opens from inside and she crosses the threshold without an umbrella.\\n- 1.1-3.2s: Run toward camera with natural footfalls and stable wardrobe.\\n- 3.2-4.458s: One brief look over left shoulder while feet continue forward; never stop.\\nCAMERA: Eye-level 35mm tracking backward in the side alley, subtle human operator weight only; side door starts frame-right and escape path runs toward camera. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: She emerges from the studio rear-right exit; both hands empty; intruder remains inside.\\nCONTINUITY END: She continues running toward camera; side door recedes behind; no umbrella.\\nSOUND: door release, running footfalls, heavy rain and one controlled breath\\nPASS ONLY IF: same identity and clothes; no umbrella; one look back only; physically continuous run; door position matches anchor\\nFAIL IF: red umbrella; running backward; stopping for look back; front storefront viewpoint; extra pursuer; visible text, subtitles, logos or watermarks.\"},{\"id\":\"S10B\",\"start\":1024,\"length\":90,\"frameCount\":90,\"durationSec\":3.75,\"prompt\":\"REFERENCE LOCKS:\\n<Picture 1> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\\n\\nONE CONTINUOUS SHOT — S10B, 3.750s:\\nACTION BEATS:\\n- 0.0-2.4s: Hold a silent empty composition; nothing moves except rain on glass.\\n- 2.4-3.75s: One analog ring; hanging receiver twitches once by less than five centimeters and settles.\\nCAMERA: Locked eye-level 70mm interior insert in the dark studio; hanging receiver foreground-right, fallen red umbrella near frame-left entrance, black curtain rear-right. Preserve screen direction and the 180-degree axis.\\nCONTINUITY START: Woman escaped; intruder has moved out of frame; umbrella remains on floor; receiver hangs; lamp off.\\nCONTINUITY END: Same empty room and prop states after one ring; no person enters.\\nSOUND: quiet rain, then exactly one analog telephone ring and a tiny receiver tap\\nPASS ONLY IF: room remains empty; exactly one phone ring; receiver remains attached; umbrella stays on floor; lamp stays off\\nFAIL IF: people appearing; phone base moving; lamp turning on; multiple rings; prop teleport; visible text, subtitles, logos or watermarks.\"}],\"gen\":{\"defaultFrameCount\":90},\"runSelectEnabled\":false,\"liveTaePreview\":false}",
+        "高级采样",
+        12,
+        "res_multistep",
+        "simple",
+        12.0,
+        3.0,
+        "性能",
+        false,
+        false,
+        ""
+      ],
+      "title": "导演执行器｜《别出声》v4｜语义预演档｜Ref2V"
+    },
+    {
+      "id": 6,
+      "type": "CreateVideo",
+      "pos": [
+        1660,
+        420
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 6
+        },
+        {
+          "localized_name": "帧率",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 7
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        8
+      ]
+    },
+    {
+      "id": 7,
+      "type": "SaveVideo",
+      "pos": [
+        2010,
+        420
+      ],
+      "size": [
+        320,
+        106
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "视频",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 9
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "格式",
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编码器",
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/H3D_v4_DRAFT_PRECHECK",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "PreviewAny",
+      "pos": [
+        1660,
+        630
+      ],
+      "size": [
+        640,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "源",
+          "name": "source",
+          "type": "*",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Director 运行报告",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 9,
+      "type": "PreviewAny",
+      "pos": [
+        1660,
+        880
+      ],
+      "size": [
+        210,
+        122
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "源",
+          "name": "source",
+          "type": "*",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "fps",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 10,
+      "type": "PreviewAny",
+      "pos": [
+        1900,
+        880
+      ],
+      "size": [
+        210,
+        122
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "源",
+          "name": "source",
+          "type": "*",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "frame_count",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 18,
+      "type": "LoadImage",
+      "pos": [
+        -1750,
+        -350
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "linxia_anchor_v1.png",
+        "image"
+      ],
+      "title": "角色母图｜林夏"
+    },
+    {
+      "id": 32,
+      "type": "MiniMaxH3DirectorGroupsCombine",
+      "pos": [
+        100,
+        560
+      ],
+      "size": [
+        290.7515625,
+        126
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "group_0",
+          "localized_name": "groups.group_0",
+          "name": "groups.group_0",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 100
+        },
+        {
+          "label": "group_1",
+          "localized_name": "groups.group_1",
+          "name": "groups.group_1",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 103
+        },
+        {
+          "label": "group_2",
+          "localized_name": "groups.group_2",
+          "name": "groups.group_2",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 106
+        },
+        {
+          "label": "group_3",
+          "localized_name": "groups.group_3",
+          "name": "groups.group_3",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 109
+        },
+        {
+          "label": "group_4",
+          "localized_name": "groups.group_4",
+          "name": "groups.group_4",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 112
+        },
+        {
+          "label": "group_5",
+          "localized_name": "groups.group_5",
+          "name": "groups.group_5",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 115
+        },
+        {
+          "label": "group_6",
+          "localized_name": "groups.group_6",
+          "name": "groups.group_6",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 118
+        },
+        {
+          "label": "group_7",
+          "localized_name": "groups.group_7",
+          "name": "groups.group_7",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 121
+        },
+        {
+          "label": "group_8",
+          "localized_name": "groups.group_8",
+          "name": "groups.group_8",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 124
+        },
+        {
+          "label": "group_9",
+          "localized_name": "groups.group_9",
+          "name": "groups.group_9",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 127
+        },
+        {
+          "label": "group_10",
+          "localized_name": "groups.group_10",
+          "name": "groups.group_10",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 130
+        },
+        {
+          "label": "group_11",
+          "localized_name": "groups.group_11",
+          "name": "groups.group_11",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 133
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "groups",
+          "name": "groups",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            135
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupsCombine"
+      },
+      "widgets_values": [],
+      "title": "Ref2V 执行顺序｜S01 → S02B → S02C → S03 → S04 → S05A → S05B → S06 → S07 → S09 → S10A → S10B"
+    },
+    {
+      "id": 46,
+      "type": "MarkdownNote",
+      "pos": [
+        -2450,
+        1260
+      ],
+      "size": [
+        360,
+        320
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "v4 双通道导演台｜速度与质量策略",
+      "properties": {},
+      "widgets_values": [
+        "## 《别出声》v4 / 语义预演档\n\n- 当前参数：640×352 / 12 steps / 模型常驻 / 逐步 TAE 预览关闭\n- 最终档保持 25 steps；语义预演档只用于提前淘汰人物、场景、轴线和动作错误，禁止进入最终总装\n- 本画布执行 12 个通过编译门的 Ref2V 镜头，共 1114 帧\n- S02A、S08A 属于关键物理状态转场，由独立 FL2V 首尾帧画布执行\n- 质量阻断镜头：S08B；不会进入整片批处理\n- 总装按 production/speed/speed_plan.json 复用指纹完全一致的已验收 TAKE\n- 角色锚图区分 identity / lighting / pose 状态；Prompt 合同包含 Reference / State / Beats / Camera / Continuity / Pass-Fail\n- EXP-0015 实测：常驻模式在 5090 32GB 上将四镜头 382.4s 降至 264.3s，画面结构相关 0.999993"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 200,
+      "type": "LoadImage",
+      "pos": [
+        -2450,
+        -700
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            101,
+            104,
+            107,
+            110,
+            113,
+            116,
+            131
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "linxia_anchor_v1.png",
+        "image"
+      ],
+      "title": "锚图｜LIN_XIA_LOOKDEV｜character"
+    },
+    {
+      "id": 201,
+      "type": "LoadImage",
+      "pos": [
+        -1930,
+        -700
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            102
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "photo_studio_exterior_master_v1.png",
+        "image"
+      ],
+      "title": "锚图｜STUDIO_EXTERIOR_ANCHOR｜exterior_front"
+    },
+    {
+      "id": 202,
+      "type": "LoadImage",
+      "pos": [
+        -2450,
+        -290
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            105,
+            108,
+            111,
+            114,
+            117
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "photo_studio_master_v1.png",
+        "image"
+      ],
+      "title": "锚图｜STUDIO_INTERIOR_ANCHOR｜interior_master"
+    },
+    {
+      "id": 203,
+      "type": "LoadImage",
+      "pos": [
+        -1930,
+        -290
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            119,
+            123,
+            126,
+            129,
+            134
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "photo_studio_dark_master_v1.png",
+        "image"
+      ],
+      "title": "锚图｜STUDIO_DARK_INTERIOR_ANCHOR｜interior_master_lamp_off"
+    },
+    {
+      "id": 204,
+      "type": "LoadImage",
+      "pos": [
+        -2450,
+        120
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            120
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "linxia_dark_anchor_v1.png",
+        "image"
+      ],
+      "title": "锚图｜LIN_XIA_DARK_LOOKDEV｜character"
+    },
+    {
+      "id": 205,
+      "type": "LoadImage",
+      "pos": [
+        -1930,
+        120
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            122,
+            125,
+            128
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "intruder_anchor_v1.png",
+        "image"
+      ],
+      "title": "锚图｜INTRUDER_SILHOUETTE_ANCHOR｜character"
+    },
+    {
+      "id": 206,
+      "type": "LoadImage",
+      "pos": [
+        -2450,
+        530
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            132
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "photo_studio_side_alley_master_v1.png",
+        "image"
+      ],
+      "title": "锚图｜STUDIO_SIDE_ALLEY_ANCHOR｜exterior_side_exit_alley"
+    },
+    {
+      "id": 300,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1400,
+        -620
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 101
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 102
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            100
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable exterior entrance geography and art-direction anchor: the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign.\n\nONE CONTINUOUS SHOT — S01, 5.167s:\nACTION BEATS:\n- 0.0-2.8s: Walk right-to-left at a natural cautious pace, umbrella steady above her.\n- 2.8-4.2s: Decelerate and stop outside the entrance without crossing the threshold.\n- 4.2-5.167s: Extend the right hand and make firm contact with the exterior handle.\nCAMERA: Locked eye-level 35mm medium-wide exterior from the sidewalk, very slow six-percent push-in; the woman travels screen-right to screen-left and the door remains frame-left. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Heavy rain already falls; the studio lamp glows inside; umbrella is open.\nCONTINUITY END: Right hand rests on the exterior handle; umbrella remains open; both feet remain outside.\nSOUND: heavy rain, distant traffic and wet footsteps; no dialogue\nPASS ONLY IF: one woman only; deep-red umbrella; no readable storefront text; right hand contacts the handle; she remains outside\nFAIL IF: entering the room; indoor camera viewpoint; umbrella color change; floating hand; generated storefront lettering; visible text, subtitles, logos or watermarks.",
+        5.167
+      ],
+      "title": "S01｜5.17s｜Establish the rainy studio entrance and the woman's cautious arrival."
+    },
+    {
+      "id": 301,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -810,
+        -620
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 104
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 105
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            103
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S02B, 2.333s:\nACTION BEATS:\n- 0.0-1.6s: Collapse the canopy continuously with ordinary two-hand mechanics.\n- 1.6-2.333s: Secure the folded canopy and hold the umbrella upright; do not place it yet.\nCAMERA: Static 40mm medium-wide from the counter side, framing the woman, the frame-left door and the floor immediately beside it. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: She stands one step inside holding the still-open umbrella; door partly open.\nCONTINUITY END: Umbrella is fully folded and upright in both hands; its tip touches the floor left of the entrance.\nSOUND: wet fabric folding, water drops and the door settling closed off-camera\nPASS ONLY IF: umbrella ends fully folded; both hands remain anatomically correct; umbrella stays deep red; tip touches floor; she still holds it\nFAIL IF: umbrella vanishing; umbrella changing shape between frames; early placement; placing it at the counter; visible text, subtitles, logos or watermarks.",
+        2.333
+      ],
+      "title": "S02B｜2.33s｜Collapse the red umbrella into a stable folded state."
+    },
+    {
+      "id": 302,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1400,
+        -310
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 107
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 108
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            106
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S02C, 2.333s:\nACTION BEATS:\n- 0.0-1.5s: Guide the folded umbrella tip and handle toward the wall-floor corner left of the entrance with both hands in contact.\n- 1.5-2.333s: Let the umbrella lean securely, release both hands, then hold still with the umbrella stationary.\nCAMERA: Locked eye-level 50mm medium shot from the counter side, framing both hands, the folded umbrella, the frame-left wall and floor beside the entrance. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Umbrella fully folded and upright in both hands; tip already touches floor left of entrance.\nCONTINUITY END: Folded red umbrella rests stationary against wall left of entrance; both hands empty; woman turns gaze toward counter.\nSOUND: umbrella tip on wood, soft wet fabric and quiet rain\nPASS ONLY IF: umbrella ends left of entrance; hands release only after stable contact; umbrella remains folded and deep red; no prop teleport\nFAIL IF: umbrella falling; early hand release; umbrella at counter; umbrella reopening; extra prop; visible text, subtitles, logos or watermarks.",
+        2.333
+      ],
+      "title": "S02C｜2.33s｜Place the folded umbrella at its continuity mark beside the entrance."
+    },
+    {
+      "id": 303,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -810,
+        -310
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 110
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 111
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            109
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S03, 3.750s:\nACTION BEATS:\n- 0.0-1.2s: First ring; body freezes and only the eyes shift.\n- 1.2-2.4s: Second ring; she performs one small head turn toward the phone.\n- 2.4-3.75s: Hold still, watching the receiver; hands remain away from it.\nCAMERA: Eye-level 50mm medium profile, slow controlled 20-centimeter dolly from the woman's face toward the green phone; preserve the door-to-counter axis. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Woman faces the counter; folded red umbrella stays left of entrance.\nCONTINUITY END: Woman stands beside the counter; left hand is still below counter height and has not touched the phone.\nSOUND: two sharp analog telephone rings, faint rain, no score during the second ring\nPASS ONLY IF: phone remains muted green; exactly one restrained head turn; no hand contact yet; umbrella remains by door\nFAIL IF: phone color change; exaggerated fright; phone floating; early receiver pickup; visible text, subtitles, logos or watermarks.",
+        3.75
+      ],
+      "title": "S03｜3.75s｜The green telephone breaks the silence and attracts attention."
+    },
+    {
+      "id": 304,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1400,
+        0
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 113
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 114
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            112
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S04, 4.458s:\nACTION BEATS:\n- 0.0-1.2s: Left hand grips and lifts the receiver in one physically connected motion.\n- 1.2-4.458s: Receiver rests naturally at left ear; she listens without speaking, then glances once toward the lamp.\nCAMERA: Locked 85mm close-up at eye level with shallow depth of field; receiver and left hand remain visible; barely perceptible push toward the eyes. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Left hand approaches the receiver; phone base stays on counter.\nCONTINUITY END: Receiver held at left ear; coiled cable remains attached; gaze rests toward the lamp.\nSOUND: close telephone whisper, slight line hiss and controlled breathing\nDIALOGUE / VOCALIZATION:\n<d>[Chinese, calm low male telephone whisper] 别出声。关灯。躲到柜台后面。</d>\nPASS ONLY IF: identity and wardrobe match anchor; receiver has natural hand contact; phone base stays fixed; woman has no lip movement\nFAIL IF: speaking woman; right-hand pickup; cable disconnect; receiver fused with face; beauty retouching; visible text, subtitles, logos or watermarks.",
+        4.458
+      ],
+      "title": "S04｜4.46s｜A telephone warning delivers the escape instruction."
+    },
+    {
+      "id": 305,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -810,
+        0
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 116
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 117
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            115
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S05A, 4.458s:\nACTION BEATS:\n- 0.0-2.5s: Right hand travels deliberately from her body to the physical lamp switch.\n- 2.5-3.1s: Right index finger presses the switch exactly once; lamp turns off at contact.\n- 3.1-4.458s: Hold the darkened pose; only cyan rainy light remains.\nCAMERA: Static 50mm medium shot from the counter end, lamp switch, left hand with receiver and the woman's upper body all visible. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Desk lamp on; receiver at left ear; phone base fixed.\nCONTINUITY END: Desk lamp off; receiver still at left ear; right hand remains near switch.\nSOUND: telephone line hiss, one lamp-switch click, rain becomes more apparent\nPASS ONLY IF: lamp changes only at finger contact; exactly one switch press; receiver cable stays attached; no other light source changes\nFAIL IF: premature blackout; floating hand; lamp moving; receiver changing color; visible text, subtitles, logos or watermarks.",
+        4.458
+      ],
+      "title": "S05A｜4.46s｜She obeys the instruction and extinguishes the practical light."
+    },
+    {
+      "id": 306,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1400,
+        310
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 119
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 120
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            118
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n<Picture 2> LOCKS immutable identity and wardrobe anchor conditioned for lamp-off cyan night lighting: the same 27-year-old East Asian woman with the same oval face, natural shoulder-length black hair, charcoal-gray wool coat, off-white ribbed sweater, black trousers and black ankle boots, photographed under dim cyan side light on a near-black background.\n\nONE CONTINUOUS SHOT — S05B, 4.458s:\nACTION BEATS:\n- 0.0-3.0s: Bend knees and lower continuously behind the fixed counter, maintaining balance and cable slack.\n- 3.0-4.458s: Settle fully hidden except for a small edge of shoulder; stop moving.\nCAMERA: Low static 40mm medium-wide from the entrance side, counter edge foreground-right and the woman's full crouch path visible; no orbit. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Lamp already off; she stands beside counter; receiver connected.\nCONTINUITY END: She is crouched behind counter, mostly occluded; receiver connected; lamp remains off.\nSOUND: soft fabric, one shoe adjustment, line hiss and rain\nPASS ONLY IF: continuous physically plausible crouch; counter does not move; cable remains plausible; dark detail remains readable\nFAIL IF: teleport behind counter; crushed black image; standing duplicate; camera orbit; visible text, subtitles, logos or watermarks.",
+        4.458
+      ],
+      "title": "S05B｜4.46s｜She hides behind the counter in the now-dark room."
+    },
+    {
+      "id": 307,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -810,
+        310
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 122
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 123
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            121
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nONE CONTINUOUS SHOT — S06, 3.750s:\nACTION BEATS:\n- 0.0-2.4s: Silhouette grows gradually through the glass and stops outside.\n- 2.4-3.75s: One gloved hand enters view and firmly grips the exterior handle without opening it.\nCAMERA: Low locked 70mm shot from behind the counter; counter softly occludes the bottom edge; frosted entrance dominates frame-left. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Lamp off; woman hidden behind counter; folded umbrella stands inside left of entrance.\nCONTINUITY END: Intruder remains outside with hand on handle; door still closed.\nSOUND: rain on glass, one wet step, slight metal handle pressure, held breath\nPASS ONLY IF: intruder stays outside; face never visible; door remains closed; one hand grips correct side of handle\nFAIL IF: intruder inside room; clear face; door opening; camera shake; extra silhouette; visible text, subtitles, logos or watermarks.",
+        3.75
+      ],
+      "title": "S06｜3.75s｜The threat arrives outside the frosted entrance."
+    },
+    {
+      "id": 308,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1400,
+        620
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 125
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 126
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            124
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nONE CONTINUOUS SHOT — S07, 3.750s:\nACTION BEATS:\n- 0.0-1.8s: Door rotates inward and maintains contact with the umbrella until it tips.\n- 1.8-2.7s: Umbrella falls once and settles across the doorway.\n- 2.7-3.75s: Black boots enter one step and stop beside it.\nCAMERA: Locked floor-level 40mm shot aimed at the frame-left door and folded red umbrella; restrained rack focus from umbrella to black boots. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Intruder hand on exterior handle; umbrella upright inside left of door.\nCONTINUITY END: Umbrella lies across doorway; door partly open; intruder boots stationary at threshold.\nSOUND: door creak, one umbrella clatter, one wet boot step\nPASS ONLY IF: door edge causes umbrella fall; one fall only; boots do not intersect floor; no face visible\nFAIL IF: umbrella falling before contact; umbrella teleport; full intruder face; multiple boot pairs; visible text, subtitles, logos or watermarks.",
+        3.75
+      ],
+      "title": "S07｜3.75s｜The opening door knocks down the umbrella and creates a distraction."
+    },
+    {
+      "id": 309,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -810,
+        620
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 128
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 129
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            127
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nONE CONTINUOUS SHOT — S09, 3.750s:\nACTION BEATS:\n- 0.0-1.4s: Hold on the hanging receiver as the intruder stops.\n- 1.4-3.75s: One slow connected head-and-shoulder turn toward rear-right curtain; body stays near entrance.\nCAMERA: Locked 65mm over-the-shoulder from behind the intruder, hanging receiver in sharp foreground focus and rear-right curtain visible beyond. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Receiver hanging; curtain settling; umbrella on floor at entrance.\nCONTINUITY END: Intruder faces rear-right curtain; receiver and umbrella states unchanged.\nSOUND: line hiss, one wet boot pivot and curtain settling\nPASS ONLY IF: face fully obscured; one anatomically plausible turn; receiver stays hanging; intruder remains near entrance\nFAIL IF: clear face; full-body teleport; phone disappearing; wrong curtain location; visible text, subtitles, logos or watermarks.",
+        3.75
+      ],
+      "title": "S09｜3.75s｜The intruder recognizes the escape route."
+    },
+    {
+      "id": 310,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1400,
+        930
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 131
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 132
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            130
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable side-exit alley geography and rainy-night art-direction anchor: the narrow wet service alley beside the same old portrait studio, with aged masonry, a plain dark side-exit door at frame-right, cyan street light and a clear walkable escape path leading away from the door toward camera.\n\nONE CONTINUOUS SHOT — S10A, 4.458s:\nACTION BEATS:\n- 0.0-1.1s: Side door opens from inside and she crosses the threshold without an umbrella.\n- 1.1-3.2s: Run toward camera with natural footfalls and stable wardrobe.\n- 3.2-4.458s: One brief look over left shoulder while feet continue forward; never stop.\nCAMERA: Eye-level 35mm tracking backward in the side alley, subtle human operator weight only; side door starts frame-right and escape path runs toward camera. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: She emerges from the studio rear-right exit; both hands empty; intruder remains inside.\nCONTINUITY END: She continues running toward camera; side door recedes behind; no umbrella.\nSOUND: door release, running footfalls, heavy rain and one controlled breath\nPASS ONLY IF: same identity and clothes; no umbrella; one look back only; physically continuous run; door position matches anchor\nFAIL IF: red umbrella; running backward; stopping for look back; front storefront viewpoint; extra pursuer; visible text, subtitles, logos or watermarks.",
+        4.458
+      ],
+      "title": "S10A｜4.46s｜The woman escapes through the side door into the rain."
+    },
+    {
+      "id": 311,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -810,
+        930
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 134
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            133
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nONE CONTINUOUS SHOT — S10B, 3.750s:\nACTION BEATS:\n- 0.0-2.4s: Hold a silent empty composition; nothing moves except rain on glass.\n- 2.4-3.75s: One analog ring; hanging receiver twitches once by less than five centimeters and settles.\nCAMERA: Locked eye-level 70mm interior insert in the dark studio; hanging receiver foreground-right, fallen red umbrella near frame-left entrance, black curtain rear-right. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Woman escaped; intruder has moved out of frame; umbrella remains on floor; receiver hangs; lamp off.\nCONTINUITY END: Same empty room and prop states after one ring; no person enters.\nSOUND: quiet rain, then exactly one analog telephone ring and a tiny receiver tap\nPASS ONLY IF: room remains empty; exactly one phone ring; receiver remains attached; umbrella stays on floor; lamp stays off\nFAIL IF: people appearing; phone base moving; lamp turning on; multiple rings; prop teleport; visible text, subtitles, logos or watermarks.",
+        3.75
+      ],
+      "title": "S10B｜3.75s｜An empty-studio insert leaves the threat unresolved."
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      5,
+      3,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      1,
+      "VAE"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      2,
+      "VAE"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      1,
+      6,
+      1,
+      "AUDIO"
+    ],
+    [
+      7,
+      5,
+      2,
+      6,
+      2,
+      "FLOAT"
+    ],
+    [
+      8,
+      5,
+      5,
+      8,
+      0,
+      "*"
+    ],
+    [
+      9,
+      6,
+      0,
+      7,
+      0,
+      "VIDEO"
+    ],
+    [
+      10,
+      5,
+      2,
+      9,
+      0,
+      "*"
+    ],
+    [
+      11,
+      5,
+      3,
+      10,
+      0,
+      "*"
+    ],
+    [
+      100,
+      300,
+      0,
+      32,
+      0,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      101,
+      200,
+      0,
+      300,
+      0,
+      "IMAGE"
+    ],
+    [
+      102,
+      201,
+      0,
+      300,
+      1,
+      "IMAGE"
+    ],
+    [
+      103,
+      301,
+      0,
+      32,
+      1,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      104,
+      200,
+      0,
+      301,
+      0,
+      "IMAGE"
+    ],
+    [
+      105,
+      202,
+      0,
+      301,
+      1,
+      "IMAGE"
+    ],
+    [
+      106,
+      302,
+      0,
+      32,
+      2,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      107,
+      200,
+      0,
+      302,
+      0,
+      "IMAGE"
+    ],
+    [
+      108,
+      202,
+      0,
+      302,
+      1,
+      "IMAGE"
+    ],
+    [
+      109,
+      303,
+      0,
+      32,
+      3,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      110,
+      200,
+      0,
+      303,
+      0,
+      "IMAGE"
+    ],
+    [
+      111,
+      202,
+      0,
+      303,
+      1,
+      "IMAGE"
+    ],
+    [
+      112,
+      304,
+      0,
+      32,
+      4,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      113,
+      200,
+      0,
+      304,
+      0,
+      "IMAGE"
+    ],
+    [
+      114,
+      202,
+      0,
+      304,
+      1,
+      "IMAGE"
+    ],
+    [
+      115,
+      305,
+      0,
+      32,
+      5,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      116,
+      200,
+      0,
+      305,
+      0,
+      "IMAGE"
+    ],
+    [
+      117,
+      202,
+      0,
+      305,
+      1,
+      "IMAGE"
+    ],
+    [
+      118,
+      306,
+      0,
+      32,
+      6,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      119,
+      203,
+      0,
+      306,
+      0,
+      "IMAGE"
+    ],
+    [
+      120,
+      204,
+      0,
+      306,
+      1,
+      "IMAGE"
+    ],
+    [
+      121,
+      307,
+      0,
+      32,
+      7,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      122,
+      205,
+      0,
+      307,
+      0,
+      "IMAGE"
+    ],
+    [
+      123,
+      203,
+      0,
+      307,
+      1,
+      "IMAGE"
+    ],
+    [
+      124,
+      308,
+      0,
+      32,
+      8,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      125,
+      205,
+      0,
+      308,
+      0,
+      "IMAGE"
+    ],
+    [
+      126,
+      203,
+      0,
+      308,
+      1,
+      "IMAGE"
+    ],
+    [
+      127,
+      309,
+      0,
+      32,
+      9,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      128,
+      205,
+      0,
+      309,
+      0,
+      "IMAGE"
+    ],
+    [
+      129,
+      203,
+      0,
+      309,
+      1,
+      "IMAGE"
+    ],
+    [
+      130,
+      310,
+      0,
+      32,
+      10,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      131,
+      200,
+      0,
+      310,
+      0,
+      "IMAGE"
+    ],
+    [
+      132,
+      206,
+      0,
+      310,
+      1,
+      "IMAGE"
+    ],
+    [
+      133,
+      311,
+      0,
+      32,
+      11,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      134,
+      203,
+      0,
+      311,
+      0,
+      "IMAGE"
+    ],
+    [
+      135,
+      32,
+      0,
+      5,
+      5,
+      "MMX_DIR_GROUP"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.23.0",
+    "note": "MiniMax H3 Director · external Image to Video groups",
+    "ds": {
+      "scale": 0.2698803026006778,
+      "offset": [
+        5193.348952790739,
+        961.220883113859
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,79 @@
+{
+  "video": "/root/autodl-tmp/ComfyUI/output/video/EXP-0006_highrisk_prompt_v2_00001_.mp4",
+  "fps": 24.0,
+  "decoded_frames": 501,
+  "expected_frames": 501,
+  "frame_count_match": true,
+  "shots": [
+    {
+      "shot_id": "S02A",
+      "start_frame": 0,
+      "end_frame": 89,
+      "brightness_mean": 46.23319180253623,
+      "brightness_range": [
+        44.72547501929012,
+        48.30587866512346
+      ],
+      "sharpness_p20": 147.74396549704875,
+      "motion_delta_median": 3.716180555555556,
+      "motion_delta_p95": 5.090486111111111,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S02B",
+      "start_frame": 90,
+      "end_frame": 179,
+      "brightness_mean": 40.74168260198604,
+      "brightness_range": [
+        38.931069155092594,
+        41.800376157407406
+      ],
+      "sharpness_p20": 146.902223415423,
+      "motion_delta_median": 2.196388888888889,
+      "motion_delta_p95": 5.660017361111111,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S05A",
+      "start_frame": 180,
+      "end_frame": 286,
+      "brightness_mean": 34.620346972165066,
+      "brightness_range": [
+        14.37309268904321,
+        52.782103587962965
+      ],
+      "sharpness_p20": 76.35409524944056,
+      "motion_delta_median": 0.5244097222222222,
+      "motion_delta_p95": 5.383020833333333,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S05B",
+      "start_frame": 287,
+      "end_frame": 393,
+      "brightness_mean": 54.34858119355853,
+      "brightness_range": [
+        52.66331500771605,
+        55.67956934799383
+      ],
+      "sharpness_p20": 237.26851489840976,
+      "motion_delta_median": 1.4102430555555556,
+      "motion_delta_p95": 2.219913194444444,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S10A",
+      "start_frame": 394,
+      "end_frame": 500,
+      "brightness_mean": 41.11573029192387,
+      "brightness_range": [
+        15.733837287808642,
+        63.62842399691358
+      ],
+      "sharpness_p20": 75.50043626632772,
+      "motion_delta_median": 12.677083333333334,
+      "motion_delta_p95": 26.30317708333333,
+      "technical_warnings": []
+    }
+  ]
+}

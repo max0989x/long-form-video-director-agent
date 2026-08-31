@@ -1,0 +1,65 @@
+{
+  "video": "runs\\EXP-0009-TAKE-001\\EXP-0009_highrisk_v3_00001_.mp4",
+  "fps": 24.0,
+  "decoded_frames": 360,
+  "expected_frames": 360,
+  "frame_count_match": true,
+  "shots": [
+    {
+      "shot_id": "S02C",
+      "start_frame": 0,
+      "end_frame": 55,
+      "brightness_mean": 40.08411992256394,
+      "brightness_range": [
+        39.829292052469135,
+        40.549785397376546
+      ],
+      "sharpness_p20": 156.76629195462078,
+      "motion_delta_median": 1.2277777777777779,
+      "motion_delta_p95": 1.859319444444444,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S08A",
+      "start_frame": 56,
+      "end_frame": 162,
+      "brightness_mean": 43.70169181527206,
+      "brightness_range": [
+        37.81081693672839,
+        51.12890142746914
+      ],
+      "sharpness_p20": 70.47411028307121,
+      "motion_delta_median": 11.033229166666667,
+      "motion_delta_p95": 15.608090277777777,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S08B",
+      "start_frame": 163,
+      "end_frame": 269,
+      "brightness_mean": 43.83507444558756,
+      "brightness_range": [
+        12.572041377314815,
+        63.7318359375
+      ],
+      "sharpness_p20": 22.28150636035912,
+      "motion_delta_median": 18.0821875,
+      "motion_delta_p95": 29.46798611111111,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S09",
+      "start_frame": 270,
+      "end_frame": 359,
+      "brightness_mean": 17.57711080079174,
+      "brightness_range": [
+        15.461113522376543,
+        20.3304012345679
+      ],
+      "sharpness_p20": 48.371275978179085,
+      "motion_delta_median": 2.555347222222222,
+      "motion_delta_p95": 3.7029166666666664,
+      "technical_warnings": []
+    }
+  ]
+}

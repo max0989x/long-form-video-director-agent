@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "project_id": "H3D_UPWARD_RAIN_PORTRAIT_V1",
+  "title": "雨向上走的那天",
+  "fps": 24,
+  "duration_seconds": 60,
+  "orientation": "portrait",
+  "delivery_resolution": "480x864 native; 720x1280 conform",
+  "format": "vertical watercolor paper-craft fantasy animation",
+  "logline": "城市暴雨突然逆流向天，女孩诺诺与苏醒的折纸狐狸沿阳台向上追赶一颗发光种子，在雨停前让荒废屋顶重新开花。",
+  "style_prompt": "premium original vertical watercolor and layered paper-craft animated short, visible fibrous paper texture, hand-painted indigo rain and warm vermilion accents, consistent girl Nono and small white origami fox, expressive silhouettes, physically legible stylized motion, strong 9:16 upward geography, elegant East Asian picture-book color script, no photorealism, no visible text, no subtitles, no logos, no watermark",
+  "narrative_contract": {
+    "hook_by_seconds": 7,
+    "inciting_by_seconds": 15,
+    "reversal_window_seconds": [
+      27,
+      36
+    ],
+    "climax_window_seconds": [
+      41,
+      53
+    ],
+    "payoff_window_seconds": [
+      54,
+      60
+    ],
+    "shot_count_range": [
+      24,
+      28
+    ],
+    "required_locations": [
+      "flooded_alley",
+      "drainpipe_balconies",
+      "laundry_bridge",
+      "clock_roof",
+      "rooftop_garden"
+    ],
+    "required_transition_families": [
+      "hard_cut",
+      "match_cut",
+      "foreground_wipe",
+      "blackout",
+      "sound_bridge",
+      "eyeline_cut"
+    ]
+  },
+  "characters": {
+    "NONO": "ten-year-old East Asian girl rendered in layered watercolor paper, black twin braids, saffron hooded rain cape, indigo shorts, red rubber boots, round canvas seed pouch",
+    "FOX": "small white origami fox with vermilion ear tips, one indigo brushstroke tail, folded-paper joints and two ink-dot eyes"
+  },
+  "initial_state": {
+    "beat": "START",
+    "nono_location": "flooded_alley",
+    "nono_right_hand": "empty",
+    "seed": "glowing_in_gutter",
+    "seed_pouch": "closed_and_empty",
+    "fox": "flat_folded_scrap",
+    "rain": "falling_downward",
+    "drainpipe": "overflowing",
+    "laundry_bridge": "intact_but_wet",
+    "clock_bell": "silent",
+    "garden": "dry_and_dormant",
+    "sky": "storm_indigo"
+  },
+  "audio_motifs": {
+    "RAIN": "watercolor rain taps",
+    "FOX": "paper fold flicks",
+    "SEED": "three glassy notes",
+    "GARDEN": "soft leaf chorus"
+  }
+}

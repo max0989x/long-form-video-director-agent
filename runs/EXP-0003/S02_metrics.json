@@ -1,0 +1,26 @@
+{
+  "video": "/root/autodl-tmp/H3-Director-1min/runs/EXP-0003/S02_interior.mp4",
+  "width": 864,
+  "height": 480,
+  "fps": 24.0,
+  "frame_count": 141,
+  "duration_seconds": 5.875,
+  "sample_indexes": [
+    0,
+    17,
+    35,
+    52,
+    70,
+    87,
+    105,
+    122,
+    140
+  ],
+  "brightness_mean": 37.659845732596025,
+  "brightness_min": 32.66641830632716,
+  "brightness_max": 40.91666425540124,
+  "sharpness_mean": 120.00037144217309,
+  "sharpness_min": 99.67050890272664,
+  "sample_delta_mean": 6.269539930555556,
+  "sample_delta_max": 9.098958333333334
+}

@@ -1,0 +1,653 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_exterior_master_v1.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "linxia_anchor_v1.png"
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_master_v1.png"
+    }
+  },
+  "13": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "intruder_anchor_v1.png"
+    }
+  },
+  "14": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "linxia_dark_crouch_anchor_v1.png"
+    }
+  },
+  "15": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_dark_master_v1.png"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_dark_rear_exit_v1.png"
+    }
+  },
+  "17": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "linxia_dark_anchor_v1.png"
+    }
+  },
+  "18": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_side_alley_master_v1.png"
+    }
+  },
+  "30": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable exterior entrance geography and art-direction anchor: the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign.\n\nATOMIC CINEMATIC SHOT V5_01 — HOOK / establishing — 2.500s.\nLOCATION: studio_exterior.\nSTART STATE LOCKS: entrance_door=closed; desk_lamp=on.\nPRIMARY ACTION: Hold the empty rain-soaked studio frontage for one beat; Lin Xia enters from far frame-right during the final second, her deep-red umbrella first appearing as a small moving color accent.\nCAMERA AND AXIS: locked eye-level 28mm wide exterior, subtle rain depth, entrance centered-left; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cold_open_from_black_with_rain. EXIT TRANSITION: hard_cut_on_red_umbrella_motion.\nSOUND BRIDGE: enter=none; leave=RAIN.\nEND STATE LOCKS: lin_location=approaching_studio_from_right.\nPASS ONLY IF: studio exterior readable; only one woman enters; red umbrella first appears at end.\nFAIL IF: readable sign; woman already at door; indoor viewpoint; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ]
+    }
+  },
+  "31": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable exterior entrance geography and art-direction anchor: the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign.\n\nATOMIC CINEMATIC SHOT V5_02 — HOOK / insert_reflection — 1.500s.\nLOCATION: studio_exterior.\nSTART STATE LOCKS: lin_location=approaching_studio_from_right; umbrella=open_in_lin_right_hand.\nPRIMARY ACTION: Black ankle boots and the deep-red umbrella reflection cross one rain puddle right-to-left; her real feet stop exactly as the reflected umbrella touches the reflected doorway.\nCAMERA AND AXIS: locked 65mm ground-level puddle insert, shallow focus; preserve established screen direction and spatial geography.\nENTRY TRANSITION: motion_match_from_red_umbrella. EXIT TRANSITION: match_cut_reflected_door_to_real_door.\nSOUND BRIDGE: enter=RAIN; leave=RAIN.\nEND STATE LOCKS: lin_location=outside_entrance.\nPASS ONLY IF: boots remain attached to one body; umbrella deep red; one clean stop.\nFAIL IF: extra legs; umbrella color change; reflection mismatch; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 1.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "10",
+        0
+      ]
+    }
+  },
+  "32": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable exterior entrance geography and art-direction anchor: the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign.\n\nATOMIC CINEMATIC SHOT V5_03 — HOOK / character_approach — 2.500s.\nLOCATION: studio_exterior.\nSTART STATE LOCKS: lin_location=outside_entrance; entrance_door=closed.\nPRIMARY ACTION: Lin Xia studies the lit empty studio through wet glass, then takes one cautious half-step toward the handle without lowering the umbrella.\nCAMERA AND AXIS: eye-level 50mm medium profile, six-percent push-in, door frame-left; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_from_reflection. EXIT TRANSITION: eyeline_cut_to_handle.\nSOUND BRIDGE: enter=RAIN; leave=RAIN.\nEND STATE LOCKS: lin_pose=still_outside_studying_interior.\nPASS ONLY IF: same face and clothes; remains outside; interior lamp visible.\nFAIL IF: enters early; umbrella disappears; new person; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "10",
+        0
+      ]
+    }
+  },
+  "33": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable exterior entrance geography and art-direction anchor: the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign.\n\nATOMIC CINEMATIC SHOT V5_04 — HOOK / hand_insert — 1.500s.\nLOCATION: studio_exterior.\nSTART STATE LOCKS: lin_left_hand=empty; lin_right_hand=umbrella_handle; entrance_door=closed.\nPRIMARY ACTION: Her empty left hand reaches into frame and closes around the wet exterior handle; the right hand keeps the umbrella steady off-frame.\nCAMERA AND AXIS: locked 85mm close insert of left hand, handle and rain beads; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: cut_on_handle_turn.\nSOUND BRIDGE: enter=RAIN; leave=DOOR_LATCH.\nEND STATE LOCKS: lin_left_hand=entrance_handle.\nPASS ONLY IF: left hand only; firm physical contact; door still closed at start.\nFAIL IF: floating fingers; wrong hand; door teleport; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 1.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "10",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_05 — HOOK / foreground_wipe_entry — 2.000s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: lin_left_hand=entrance_handle; umbrella=open_in_lin_right_hand.\nPRIMARY ACTION: The glass door swings across the entire lens as a natural foreground wipe; when it clears, Lin Xia has crossed only one step inside and the open umbrella is still over her right shoulder.\nCAMERA AND AXIS: locked 35mm just inside entrance, door glass fills frame mid-shot; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cut_on_handle_turn. EXIT TRANSITION: foreground_glass_wipe.\nSOUND BRIDGE: enter=DOOR_LATCH; leave=RAIN_MUFFLED.\nEND STATE LOCKS: lin_location=inside_entrance; entrance_door=closing_behind_lin; lin_left_hand=door_edge.\nPASS ONLY IF: one continuous crossing; open umbrella remains attached; interior geography matches.\nFAIL IF: teleport deep inside; door vanishes; modern interior; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "35": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_06 — SETUP / orientation_wide — 2.500s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: lin_location=inside_entrance; entrance_door=closing_behind_lin; phone_receiver=on_base.\nPRIMARY ACTION: She lets the door close, lowers the open umbrella, and scans from the empty portrait stool to the green phone on the right counter without walking farther into the room.\nCAMERA AND AXIS: locked eye-level 32mm interior master preserving entrance-left, stool-center and counter-right; preserve established screen direction and spatial geography.\nENTRY TRANSITION: glass_wipe_reveal. EXIT TRANSITION: hard_cut_on_eyeline_to_umbrella.\nSOUND BRIDGE: enter=RAIN_MUFFLED; leave=RAIN_MUFFLED.\nEND STATE LOCKS: entrance_door=closed; lin_left_hand=empty; lin_pose=standing_inside_entrance.\nPASS ONLY IF: floor plan readable; no other person; phone remains on counter.\nFAIL IF: wrong door side; counter moves; umbrella closes instantly; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "36": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_07 — SETUP / prop_state_change — 2.000s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: umbrella=open_in_lin_right_hand; lin_left_hand=empty; lin_location=inside_entrance.\nPRIMARY ACTION: With both hands she closes the umbrella completely, presses the runner until it locks, and leans the folded deep-red umbrella against the wall immediately left of the entrance.\nCAMERA AND AXIS: locked 55mm waist-to-floor medium insert showing hands, runner, tip and left wall; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: sound_bridge_phone_ring_starts_last_8_frames.\nSOUND BRIDGE: enter=RAIN_MUFFLED; leave=PHONE_RING.\nEND STATE LOCKS: umbrella=folded_leaning_left_of_entrance; lin_right_hand=empty; lin_left_hand=empty.\nPASS ONLY IF: umbrella fully folded; both hands release after stable contact; umbrella left of entrance.\nFAIL IF: umbrella remains open; counter placement; prop teleport; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "37": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_08 — INCITING / sound_bridge_object_reveal — 2.500s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: phone_receiver=on_base; phone_line=silent; umbrella=folded_leaning_left_of_entrance.\nPRIMARY ACTION: Continue the same phone ring across the cut: sharp focus begins on the green phone in foreground-right while Lin Xia freezes near the entrance in soft focus; focus racks once to her eyes.\nCAMERA AND AXIS: locked 70mm counter-level composition, phone foreground and woman background; preserve established screen direction and spatial geography.\nENTRY TRANSITION: J_cut_phone_ring. EXIT TRANSITION: eyeline_cut_to_reaction.\nSOUND BRIDGE: enter=PHONE_RING; leave=PHONE_RING.\nEND STATE LOCKS: phone_line=ringing; lin_pose=frozen_looking_at_phone.\nPASS ONLY IF: green phone foreground; one focus rack; umbrella state unchanged.\nFAIL IF: phone moves; woman already holding receiver; extra phone; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "38": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_09 — INCITING / reaction_closeup — 2.000s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: lin_pose=frozen_looking_at_phone; phone_line=ringing.\nPRIMARY ACTION: Lin Xia does not move her body; her eyes shift toward the phone, then her head follows in one restrained turn as the second ring ends.\nCAMERA AND AXIS: locked 85mm close profile, natural skin, shallow background with phone color bokeh; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_match. EXIT TRANSITION: cut_on_first_step.\nSOUND BRIDGE: enter=PHONE_RING; leave=RING_DECAY.\nEND STATE LOCKS: lin_pose=decided_to_answer.\nPASS ONLY IF: same face; one eye shift and one head turn; no hand raised.\nFAIL IF: speaking early; smiling; identity drift; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_10 — INCITING / motivated_move — 3.000s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: lin_pose=decided_to_answer; phone_receiver=on_base; lin_left_hand=empty.\nPRIMARY ACTION: She crosses the fixed room axis in three quick controlled steps, stops at the right counter, grips the receiver with her left hand and lifts it cleanly from the stationary base to her left ear.\nCAMERA AND AXIS: eye-level 40mm restrained lateral dolly from entrance toward counter, no axis crossing; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cut_on_step. EXIT TRANSITION: hard_cut_on_receiver_contact.\nSOUND BRIDGE: enter=RING_DECAY; leave=LINE_HISS.\nEND STATE LOCKS: lin_location=at_counter; lin_left_hand=phone_receiver_at_left_ear; phone_receiver=at_lin_left_ear; phone_line=connected_hiss.\nPASS ONLY IF: three connected steps; left hand lifts receiver; base stays fixed.\nFAIL IF: receiver floats; base moves; axis reversal; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_11 — INCITING / dialogue_closeup — 2.000s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: phone_receiver=at_lin_left_ear; phone_line=connected_hiss.\nPRIMARY ACTION: Hold on her listening eyes and the receiver at her left ear; she remains silent while a calm filtered female voice speaks through the line.\nCAMERA AND AXIS: locked 85mm close-up from counter side, receiver and both eyes visible; preserve established screen direction and spatial geography.\nENTRY TRANSITION: contact_match_receiver. EXIT TRANSITION: L_cut_voice_over_exterior_glove.\nSOUND BRIDGE: enter=LINE_HISS; leave=VOICE_WARNING.\nDIALOGUE / VOICE: Female phone voice in Mandarin, exact words: ‘别回头。柜台下面。拿走底片。’ Lin Xia says nothing.\nEND STATE LOCKS: lin_knowledge=instructed_not_to_turn_and_to_take_negative.\nPASS ONLY IF: Lin remains silent; receiver attached by cord; female voice only.\nFAIL IF: lip-synced reply; subtitles; receiver changes color; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "41": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\n<Picture 2> LOCKS immutable exterior entrance geography and art-direction anchor: the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign.\n\nATOMIC CINEMATIC SHOT V5_12 — THREAT / parallel_action_insert — 2.000s.\nLOCATION: studio_exterior.\nSTART STATE LOCKS: intruder_location=offscreen_street; entrance_door=closed.\nPRIMARY ACTION: While the female phone voice continues as an L-cut, one black-gloved hand enters from frame-right and glides along the wet glass toward the exterior handle; the intruder body remains an indistinct silhouette outside.\nCAMERA AND AXIS: locked 85mm exterior close insert, wet glass and glove, face impossible to see; preserve established screen direction and spatial geography.\nENTRY TRANSITION: L_cut_voice. EXIT TRANSITION: match_cut_glove_down_to_lin_hand_down.\nSOUND BRIDGE: enter=VOICE_WARNING; leave=RAIN_AND_LINE_HISS.\nEND STATE LOCKS: intruder_location=outside_entrance_approaching_handle.\nPASS ONLY IF: black glove only; intruder remains outside; face absent.\nFAIL IF: clear face; door opens; extra arm; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "10",
+        0
+      ]
+    }
+  },
+  "42": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_13 — THREAT / goal_object_retrieval — 2.500s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: lin_left_hand=phone_receiver_at_left_ear; lin_right_hand=empty; negative_strip=hidden_under_counter.\nPRIMARY ACTION: Match the downward hand motion: still holding the receiver to her left ear, Lin crouches once, reaches her empty right hand beneath the counter and draws out one translucent 35mm negative strip; no envelope and no writing.\nCAMERA AND AXIS: locked 55mm counter-side medium-low, both hands and negative visible; preserve established screen direction and spatial geography.\nENTRY TRANSITION: match_cut_hand_motion. EXIT TRANSITION: cut_on_negative_clearing_counter.\nSOUND BRIDGE: enter=RAIN_AND_LINE_HISS; leave=NEGATIVE_RATTLE.\nEND STATE LOCKS: lin_pose=half_crouch_at_counter; lin_right_hand=negative_strip; negative_strip=in_lin_right_hand.\nPASS ONLY IF: one negative strip only; receiver remains at ear; right hand retrieves strip.\nFAIL IF: readable paper; extra prop; receiver dropped; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "43": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_14 — REVERSAL / revelation_insert — 2.500s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: negative_strip=in_lin_right_hand; desk_lamp=on; phone_receiver=at_lin_left_ear.\nPRIMARY ACTION: She raises the translucent negative between her right fingertips in front of the warm desk lamp; within the tiny film frames only an abstract dark human silhouette at a phone is suggested, never readable text. Her eyes sharpen in alarm.\nCAMERA AND AXIS: 85mm macro-to-face rack focus, negative foreground then her eyes; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cut_on_prop_raise. EXIT TRANSITION: eyeline_cut_to_frosted_door.\nSOUND BRIDGE: enter=NEGATIVE_RATTLE; leave=FIRST_BOOT_STEP.\nEND STATE LOCKS: lin_knowledge=negative_appears_to_show_intruder_at_phone.\nPASS ONLY IF: negative stays attached to fingers; lamp behind film; alarm without dialogue.\nFAIL IF: readable text; large printed photo; smiling; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "44": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_15 — REVERSAL / eyeline_threat_reveal — 2.000s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: lin_knowledge=negative_appears_to_show_intruder_at_phone; intruder_location=outside_entrance_approaching_handle; entrance_door=closed.\nPRIMARY ACTION: From her shoulder, rack focus past the negative to a tall blurred silhouette stopping behind the frosted entrance at frame-left; she does not turn her body.\nCAMERA AND AXIS: locked 70mm over-shoulder, negative edge foreground-right, frosted door background-left; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: hard_cut_on_second_boot_stop.\nSOUND BRIDGE: enter=FIRST_BOOT_STEP; leave=INTRUDER_BOOTS.\nEND STATE LOCKS: intruder_location=outside_entrance_at_handle; lin_pose=alert_at_counter.\nPASS ONLY IF: silhouette behind glass; door closed; negative remains in hand.\nFAIL IF: intruder inside; face visible; woman turns fully; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "45": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nATOMIC CINEMATIC SHOT V5_16 — REVERSAL / blackout_transition — 2.500s.\nLOCATION: studio_interior.\nSTART STATE LOCKS: desk_lamp=on; lin_right_hand=negative_strip; lin_left_hand=phone_receiver_at_left_ear.\nPRIMARY ACTION: Keeping the receiver at her left ear and negative pinched in her right hand, Lin uses the side of her right wrist to press the lamp switch; the warm lamp extinguishes physically and the frame falls through near-black into readable cyan rain light.\nCAMERA AND AXIS: locked 65mm close-medium including face, right wrist, lamp switch and negative; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cut_on_boot_stop. EXIT TRANSITION: motivated_blackout.\nSOUND BRIDGE: enter=INTRUDER_BOOTS; leave=LINE_HISS.\nEND STATE LOCKS: desk_lamp=off; lin_pose=dropping_behind_counter.\nPASS ONLY IF: lamp visibly turns off; negative never released; cyan detail remains.\nFAIL IF: lamp remains on; hand swaps; full black unreadable; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "46": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity, wardrobe, lamp-off lighting and deep-crouch pose anchor: the same 27-year-old East Asian woman in the same charcoal-gray wool coat, off-white sweater, black trousers and black ankle boots, in a physically plausible deep stealth crouch with bent knees, low hips and empty visible hands, under dim cyan side light on a near-black background.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nATOMIC CINEMATIC SHOT V5_17 — ESCAPE / low_reaction — 2.000s.\nLOCATION: studio_dark.\nSTART STATE LOCKS: desk_lamp=off; lin_pose=dropping_behind_counter; negative_strip=in_lin_right_hand.\nPRIMARY ACTION: After the blackout, Lin completes one deep crouch behind the fixed counter, receiver still at left ear and negative held flat against her chest in the right hand; she looks toward the rear curtain.\nCAMERA AND AXIS: locked 50mm counter-height low profile in cyan darkness; preserve established screen direction and spatial geography.\nENTRY TRANSITION: blackout_reveal. EXIT TRANSITION: eyeline_cut_to_exterior_handle.\nSOUND BRIDGE: enter=LINE_HISS; leave=LINE_HISS.\nEND STATE LOCKS: lin_pose=deep_crouch_behind_counter; lin_location=behind_counter.\nPASS ONLY IF: deep crouch; same dark-lit identity; both props retained.\nFAIL IF: standing; lamp relit; negative disappears; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "14",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "47": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\n<Picture 2> LOCKS immutable exterior entrance geography and art-direction anchor: the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign.\n\nATOMIC CINEMATIC SHOT V5_18 — ESCAPE / threat_contact — 2.500s.\nLOCATION: studio_exterior.\nSTART STATE LOCKS: intruder_location=outside_entrance_at_handle; entrance_door=closed.\nPRIMARY ACTION: A black-gloved hand closes around the exterior handle and turns it slowly; the tall raincoat silhouette stays behind the glass and the door remains shut until the final four frames.\nCAMERA AND AXIS: locked 70mm exterior close-medium with hand, handle and full obscured silhouette; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: cut_on_door_beginning_to_move.\nSOUND BRIDGE: enter=LINE_HISS; leave=DOOR_LATCH_AND_RAIN.\nEND STATE LOCKS: entrance_door=latch_released; intruder_location=outside_threshold.\nPASS ONLY IF: face fully obscured; door closed most of shot; one gloved hand.\nFAIL IF: intruder already inside; clear face; door teleports open; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "10",
+        0
+      ]
+    }
+  },
+  "48": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nATOMIC CINEMATIC SHOT V5_19 — ESCAPE / causal_prop_action — 2.000s.\nLOCATION: studio_dark.\nSTART STATE LOCKS: entrance_door=latch_released; umbrella=folded_leaning_left_of_entrance; intruder_location=outside_threshold.\nPRIMARY ACTION: From floor level inside, the door opens inward and its lower edge makes visible contact with the folded red umbrella, knocking it down once across the threshold; only black boots enter and stop.\nCAMERA AND AXIS: locked floor-level 40mm on frame-left door, folded umbrella and boots; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cut_on_door_motion. EXIT TRANSITION: sound_cut_on_umbrella_hit.\nSOUND BRIDGE: enter=DOOR_LATCH_AND_RAIN; leave=UMBRELLA_HIT.\nEND STATE LOCKS: entrance_door=partly_open; umbrella=folded_on_floor_across_threshold; intruder_location=boots_at_threshold.\nPASS ONLY IF: door causes one fall; umbrella stays folded; boots stop at threshold.\nFAIL IF: umbrella opens; boots intersect floor; intruder face; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "49": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity, wardrobe, lamp-off lighting and deep-crouch pose anchor: the same 27-year-old East Asian woman in the same charcoal-gray wool coat, off-white sweater, black trousers and black ankle boots, in a physically plausible deep stealth crouch with bent knees, low hips and empty visible hands, under dim cyan side light on a near-black background.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nATOMIC CINEMATIC SHOT V5_20 — ESCAPE / decoy_state_change — 2.500s.\nLOCATION: studio_dark.\nSTART STATE LOCKS: phone_receiver=at_lin_left_ear; lin_pose=deep_crouch_behind_counter; lin_right_hand=negative_strip.\nPRIMARY ACTION: Behind the counter, Lin lowers the receiver from her left ear, lets it descend over the counter edge, releases only when the coiled cord bears its weight, and keeps the negative secure in her right hand.\nCAMERA AND AXIS: locked 65mm close-medium on left hand, receiver, counter edge and crouched cyan-lit face; preserve established screen direction and spatial geography.\nENTRY TRANSITION: reaction_cut_from_umbrella_hit. EXIT TRANSITION: J_cut_line_hiss_to_intruder.\nSOUND BRIDGE: enter=UMBRELLA_HIT; leave=LINE_HISS.\nEND STATE LOCKS: lin_left_hand=empty; phone_receiver=hanging_by_cord; phone_line=connected_hiss_loud; lin_knowledge=decoy_active.\nPASS ONLY IF: receiver remains attached; left hand releases at end; negative remains in right hand.\nFAIL IF: cord disconnect; phone base moves; woman stands; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "14",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nATOMIC CINEMATIC SHOT V5_21 — CLIMAX / crosscut_intruder_reaction — 2.500s.\nLOCATION: studio_dark.\nSTART STATE LOCKS: intruder_location=boots_at_threshold; phone_receiver=hanging_by_cord; umbrella=folded_on_floor_across_threshold.\nPRIMARY ACTION: The intruder takes two slow steps just inside, stops beside the fallen folded umbrella, and turns his fully obscured head toward the louder hanging receiver at frame-right instead of toward the rear curtain.\nCAMERA AND AXIS: locked 55mm low rear three-quarter, boots and umbrella foreground, receiver background-right; preserve established screen direction and spatial geography.\nENTRY TRANSITION: J_cut_line_hiss. EXIT TRANSITION: eyeline_cut_to_rear_curtain.\nSOUND BRIDGE: enter=LINE_HISS; leave=LINE_HISS_AND_TWO_BOOTS.\nEND STATE LOCKS: intruder_location=inside_near_entrance_facing_phone.\nPASS ONLY IF: two steps only; face hidden; umbrella and receiver remain.\nFAIL IF: intruder reaches rear; umbrella vanishes; clear face; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "51": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity, wardrobe, lamp-off lighting and deep-crouch pose anchor: the same 27-year-old East Asian woman in the same charcoal-gray wool coat, off-white sweater, black trousers and black ankle boots, in a physically plausible deep stealth crouch with bent knees, low hips and empty visible hands, under dim cyan side light on a near-black background.\n<Picture 2> LOCKS rear-exit geography and prop-state anchor: the same dark portrait studio in a locked 50mm view of the rear black curtain, with an unobstructed path, counter-left fixed green phone base, receiver hanging by its coiled cord, no visible lamp and only cyan rain light.\n\nATOMIC CINEMATIC SHOT V5_22 — CLIMAX / foreground_wipe_escape — 2.500s.\nLOCATION: rear_darkroom.\nSTART STATE LOCKS: lin_location=behind_counter; lin_pose=deep_crouch_behind_counter; lin_left_hand=empty; lin_right_hand=negative_strip; intruder_location=inside_near_entrance_facing_phone.\nPRIMARY ACTION: Lin travels left-to-right in a low crouch along the unobstructed rear path, keeps the negative in her right hand, parts the black curtain with her empty left hand and passes fully through as the cloth fills the lens.\nCAMERA AND AXIS: eye-level 50mm restrained lateral track, rear curtain becomes a full-frame black wipe; preserve established screen direction and spatial geography.\nENTRY TRANSITION: eyeline_cut. EXIT TRANSITION: black_curtain_foreground_wipe.\nSOUND BRIDGE: enter=LINE_HISS_AND_TWO_BOOTS; leave=CURTAIN_AND_LINE_HISS.\nEND STATE LOCKS: lin_location=inside_rear_darkroom; rear_curtain=settling; lin_pose=rising_into_run.\nPASS ONLY IF: left-to-right escape; negative retained; body fully crosses curtain.\nFAIL IF: wrong exit; look back; intruder appears at rear; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "14",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "16",
+        0
+      ]
+    }
+  },
+  "52": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor conditioned for lamp-off cyan night lighting: the same 27-year-old East Asian woman with the same oval face, natural shoulder-length black hair, charcoal-gray wool coat, off-white ribbed sweater, black trousers and black ankle boots, photographed under dim cyan side light on a near-black background.\n<Picture 2> LOCKS rear-exit geography and prop-state anchor: the same dark portrait studio in a locked 50mm view of the rear black curtain, with an unobstructed path, counter-left fixed green phone base, receiver hanging by its coiled cord, no visible lamp and only cyan rain light.\n\nATOMIC CINEMATIC SHOT V5_23 — CLIMAX / match_action_bridge — 2.000s.\nLOCATION: rear_darkroom.\nSTART STATE LOCKS: lin_location=inside_rear_darkroom; lin_pose=rising_into_run; side_door=closed.\nPRIMARY ACTION: The black wipe clears on the far side of the same curtain; Lin completes the same left-to-right motion, rises from crouch into a controlled run and reaches toward the plain side-exit door with her empty left hand, negative still in her right.\nCAMERA AND AXIS: handheld-but-controlled 35mm darkroom-side medium, no new hallway geography; preserve established screen direction and spatial geography.\nENTRY TRANSITION: curtain_wipe_match_action. EXIT TRANSITION: cut_on_side_door_open.\nSOUND BRIDGE: enter=CURTAIN_AND_LINE_HISS; leave=DOOR_PUSH_AND_RAIN.\nEND STATE LOCKS: lin_location=at_side_door_inside; lin_left_hand=side_door_handle; lin_pose=running.\nPASS ONLY IF: same left-to-right motion; negative in right hand; left hand reaches door.\nFAIL IF: modern corridor; negative switches hand; teleport outdoors; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.0,
+      "ref_images.ref_image_0": [
+        "17",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "16",
+        0
+      ]
+    }
+  },
+  "53": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable side-exit alley geography and rainy-night art-direction anchor: the narrow wet service alley beside the same old portrait studio, with aged masonry, a plain dark side-exit door at frame-right, cyan street light and a clear walkable escape path leading away from the door toward camera.\n\nATOMIC CINEMATIC SHOT V5_24 — CLIMAX / escape_tracking — 3.000s.\nLOCATION: side_alley.\nSTART STATE LOCKS: lin_location=at_side_door_inside; lin_left_hand=side_door_handle; umbrella=folded_on_floor_across_threshold; negative_strip=in_lin_right_hand.\nPRIMARY ACTION: The side door opens at frame-right and Lin bursts into the rain without the umbrella, runs toward camera along the aged masonry path, negative clenched in her right hand, and makes one brief look over her left shoulder without slowing.\nCAMERA AND AXIS: eye-level 35mm tracking backward in the exact side alley, subtle operator weight; preserve established screen direction and spatial geography.\nENTRY TRANSITION: cut_on_door_open_match_action. EXIT TRANSITION: L_cut_phone_hiss_over_alley.\nSOUND BRIDGE: enter=DOOR_PUSH_AND_RAIN; leave=RAIN_AND_LINE_HISS.\nEND STATE LOCKS: lin_location=running_in_side_alley; lin_left_hand=empty; side_door=open_behind_lin; lin_pose=running.\nPASS ONLY IF: same woman and wardrobe; aged alley remains; no umbrella; negative in right hand.\nFAIL IF: modern glass corridor; umbrella reappears; extra runner; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "18",
+        0
+      ]
+    }
+  },
+  "54": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS intruder silhouette and wardrobe anchor: the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nATOMIC CINEMATIC SHOT V5_25 — TWIST / parallel_payoff — 2.500s.\nLOCATION: studio_dark.\nSTART STATE LOCKS: intruder_location=inside_near_entrance_facing_phone; phone_receiver=hanging_by_cord; umbrella=folded_on_floor_across_threshold.\nPRIMARY ACTION: Cross-cut back inside: the intruder remains near the entrance, lifts the hanging receiver with one gloved hand and holds it to the side of his fully hidden head; the phone base and fallen folded umbrella do not move.\nCAMERA AND AXIS: locked 65mm rear silhouette, receiver foreground-right and fallen umbrella frame-left; preserve established screen direction and spatial geography.\nENTRY TRANSITION: L_cut_line_hiss_from_alley. EXIT TRANSITION: match_cut_coiled_cord_to_negative_perforations.\nSOUND BRIDGE: enter=RAIN_AND_LINE_HISS; leave=VOICE_WARNING.\nDIALOGUE / VOICE: The same filtered female Mandarin phone voice says exactly: ‘你来晚了。’ The intruder is silent.\nEND STATE LOCKS: phone_receiver=at_intruder_hidden_head; phone_line=playing_recorded_warning; intruder_location=inside_near_entrance_on_phone.\nPASS ONLY IF: intruder face hidden; one gloved hand lifts receiver; umbrella stays folded on floor.\nFAIL IF: intruder speaks; face reveal; phone teleports; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 2.5,
+      "ref_images.ref_image_0": [
+        "13",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "15",
+        0
+      ]
+    }
+  },
+  "55": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable side-exit alley geography and rainy-night art-direction anchor: the narrow wet service alley beside the same old portrait studio, with aged masonry, a plain dark side-exit door at frame-right, cyan street light and a clear walkable escape path leading away from the door toward camera.\n\nATOMIC CINEMATIC SHOT V5_26 — TWIST / final_revelation — 3.000s.\nLOCATION: side_alley.\nSTART STATE LOCKS: lin_location=running_in_side_alley; negative_strip=in_lin_right_hand; phone_receiver=at_intruder_hidden_head; phone_line=playing_recorded_warning.\nPRIMARY ACTION: Match the cord curve to the negative perforations: Lin slows under cyan rain light, raises the translucent strip in her right hand and sees one tiny frame containing only the dark silhouette of a man holding a phone. Her fear changes to recognition; she closes her fist around the strip and continues toward camera as the studio phone rings once in the distance.\nCAMERA AND AXIS: start 50mm close on negative and eyes, then restrained pull-back to medium moving portrait; preserve established screen direction and spatial geography.\nENTRY TRANSITION: match_cut_curve_and_perforations. EXIT TRANSITION: cut_to_black_on_single_distant_ring.\nSOUND BRIDGE: enter=VOICE_WARNING; leave=PHONE_RING.\nEND STATE LOCKS: lin_knowledge=warning_was_a_recorded_loop; lin_right_hand=closed_negative_strip; negative_strip=closed_in_lin_right_fist; phone_line=ringing_once_then_silent; lin_location=escaping_beyond_alley_camera.\nPASS ONLY IF: same identity; negative remains in right hand; no umbrella; one distant ring ends film.\nFAIL IF: readable text; intruder physically appears in alley; bright modern setting; visible text; subtitles; logos; watermarks; identity or wardrobe drift.",
+      "duration_sec": 3.0,
+      "ref_images.ref_image_0": [
+        "11",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "18",
+        0
+      ]
+    }
+  },
+  "60": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "30",
+        0
+      ],
+      "groups.group_1": [
+        "31",
+        0
+      ],
+      "groups.group_2": [
+        "32",
+        0
+      ],
+      "groups.group_3": [
+        "33",
+        0
+      ],
+      "groups.group_4": [
+        "34",
+        0
+      ],
+      "groups.group_5": [
+        "35",
+        0
+      ],
+      "groups.group_6": [
+        "36",
+        0
+      ],
+      "groups.group_7": [
+        "37",
+        0
+      ],
+      "groups.group_8": [
+        "38",
+        0
+      ],
+      "groups.group_9": [
+        "39",
+        0
+      ],
+      "groups.group_10": [
+        "40",
+        0
+      ],
+      "groups.group_11": [
+        "41",
+        0
+      ],
+      "groups.group_12": [
+        "42",
+        0
+      ],
+      "groups.group_13": [
+        "43",
+        0
+      ],
+      "groups.group_14": [
+        "44",
+        0
+      ],
+      "groups.group_15": [
+        "45",
+        0
+      ],
+      "groups.group_16": [
+        "46",
+        0
+      ],
+      "groups.group_17": [
+        "47",
+        0
+      ],
+      "groups.group_18": [
+        "48",
+        0
+      ],
+      "groups.group_19": [
+        "49",
+        0
+      ],
+      "groups.group_20": [
+        "50",
+        0
+      ],
+      "groups.group_21": [
+        "51",
+        0
+      ],
+      "groups.group_22": [
+        "52",
+        0
+      ],
+      "groups.group_23": [
+        "53",
+        0
+      ],
+      "groups.group_24": [
+        "54",
+        0
+      ],
+      "groups.group_25": [
+        "55",
+        0
+      ]
+    }
+  },
+  "70": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "r2v_groups": [
+        "60",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "photorealistic restrained live-action micro-thriller, consistent cast and wardrobe, physically plausible hands and prop contact, motivated cinematic lighting, coherent screen direction, natural 35mm texture, no glamour retouching, no visible text, no subtitles, no logos, no watermark",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083116,
+      "frame_rate": 24.0,
+      "width": 864,
+      "height": 480,
+      "ref_max_size": 864,
+      "total_frames": 1440,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 25,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": false,
+      "export_source_images": false
+    }
+  },
+  "80": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "70",
+        0
+      ],
+      "audio": [
+        "70",
+        1
+      ],
+      "fps": [
+        "70",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "81": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "80",
+        0
+      ],
+      "filename_prefix": "video/v5/H3D_NEGATIVE_13_FINAL_60S",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

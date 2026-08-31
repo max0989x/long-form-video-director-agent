@@ -1,0 +1,45 @@
+diff --git a/director/executor_core.py b/director/executor_core.py
+index 5b787ea..cf3d63d 100644
+--- a/director/executor_core.py
++++ b/director/executor_core.py
+@@ -362,7 +362,10 @@ def execute_director_plan_core(
+     else:
+         reports.append("Live preview: OFF — 跳过 TAE 与成片 JPEG（节点内不播放）。")
+     if clear_vram_between_segments:
+-        reports.append("VRAM: 段间清理显存已开启（最后一段不清理）。")
++        reports.append(
++            "VRAM: 多段任务在每段采样前执行一次强清理；"
++            "不再在段尾/下一段入口重复卸载模型。"
++        )
+     if audio_mode == AUDIO_MODE_MUTE:
+         reports.append("Audio: muted — skip audio VAE decode, silent AUDIO output.")
+     elif audio_mode == AUDIO_MODE_SOURCE:
+@@ -1180,9 +1183,6 @@ def execute_director_plan_core(
+             except Exception as exc:
+                 log.debug("Segment video preview skipped: %s", exc)
+ 
+-        if clear_vram_between_segments and progress_index < seg_total - 1:
+-            cleanup_segment_vram(enabled=True)
+-
+         reports.append(
+             f"Segment {ui_idx + 1}/{timeline_seg_total}: {task_hint} "
+             f"({target_len} frames, seed={seed}"
+@@ -1192,7 +1192,7 @@ def execute_director_plan_core(
+             f"Segment {ui_idx + 1} timing: "
+             f"cond={cond_s:.1f}s sample={sample_s:.1f}s decode={decode_s:.1f}s "
+             f"cache={'skipped' if not write_cache else f'{cache_s:.1f}s'} "
+-            f"cleanup={'skipped' if progress_index >= seg_total - 1 else 'between-seg'}"
++            f"cleanup={'pre-sample' if clear_vram_between_segments and seg_total > 1 else 'skipped'}"
+         )
+         log.info(
+             "MiniMax H3 Director segment %d/%d done (%d frames, task=%s)",
+@@ -1202,8 +1202,6 @@ def execute_director_plan_core(
+ 
+     for seg in all_segments:
+         if seg.index in run_indices:
+-            if clear_vram_between_segments and segment_outputs:
+-                cleanup_segment_vram(enabled=True)
+             chunk, audio_dict, pre_chunk = _run_one_segment(
+                 seg, progress_index=progress_pos[seg.index]
+             )
+

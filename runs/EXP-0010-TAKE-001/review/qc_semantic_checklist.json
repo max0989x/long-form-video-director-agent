@@ -1,0 +1,27 @@
+[
+  {
+    "shot_id": "S08A",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "receiver remains attached",
+      "left hand releases only at end",
+      "woman remains low",
+      "phone base stays on counter"
+    ],
+    "notes": []
+  }
+]

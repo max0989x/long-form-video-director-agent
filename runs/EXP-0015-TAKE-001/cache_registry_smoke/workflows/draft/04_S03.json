@@ -1,0 +1,140 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "linxia_anchor_v1.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_master_v1.png"
+    }
+  },
+  "30": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S03, 3.750s:\nACTION BEATS:\n- 0.0-1.2s: First ring; body freezes and only the eyes shift.\n- 1.2-2.4s: Second ring; she performs one small head turn toward the phone.\n- 2.4-3.75s: Hold still, watching the receiver; hands remain away from it.\nCAMERA: Eye-level 50mm medium profile, slow controlled 20-centimeter dolly from the woman's face toward the green phone; preserve the door-to-counter axis. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Woman faces the counter; folded red umbrella stays left of entrance.\nCONTINUITY END: Woman stands beside the counter; left hand is still below counter height and has not touched the phone.\nSOUND: two sharp analog telephone rings, faint rain, no score during the second ring\nPASS ONLY IF: phone remains muted green; exactly one restrained head turn; no hand contact yet; umbrella remains by door\nFAIL IF: phone color change; exaggerated fright; phone floating; early receiver pickup; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 3.75,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "60": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "30",
+        0
+      ]
+    }
+  },
+  "70": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "r2v_groups": [
+        "60",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "photorealistic restrained live-action suspense, natural skin and anatomy, physically plausible object contact and weight, lighting must follow the bound location reference and continuity state exactly, subtle 35mm grain, controlled contrast, no glamour retouching; no visible text, subtitles, logos or watermarks",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083100,
+      "frame_rate": 24.0,
+      "width": 640,
+      "height": 352,
+      "ref_max_size": 640,
+      "total_frames": 90,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 12,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": false,
+      "export_source_images": false
+    }
+  },
+  "80": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "70",
+        0
+      ],
+      "audio": [
+        "70",
+        1
+      ],
+      "fps": [
+        "70",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "81": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "80",
+        0
+      ],
+      "filename_prefix": "video/speed/draft/S03/TAKE",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

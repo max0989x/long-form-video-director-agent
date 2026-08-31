@@ -1,0 +1,37 @@
+{
+  "LIN_PORTRAIT": {
+    "workflow": "production\\portrait_floor13\\bootstrap\\p19_lin_anchor.json",
+    "anchor_file": "p19_lin_anchor.png",
+    "extract_frame": 36
+  },
+  "MING_PORTRAIT": {
+    "workflow": "production\\portrait_floor13\\bootstrap\\p19_ming_anchor.json",
+    "anchor_file": "p19_ming_anchor.png",
+    "extract_frame": 36
+  },
+  "LIN_MING_DUO": {
+    "workflow": "production\\portrait_floor13\\bootstrap\\p19_lin_ming_duo_anchor.json",
+    "anchor_file": "p19_lin_ming_duo_anchor.png",
+    "extract_frame": 36
+  },
+  "TOWER_LOBBY": {
+    "workflow": "production\\portrait_floor13\\bootstrap\\p19_tower_lobby_anchor.json",
+    "anchor_file": "p19_tower_lobby_anchor.png",
+    "extract_frame": 36
+  },
+  "ELEVATOR_CAB": {
+    "workflow": "production\\portrait_floor13\\bootstrap\\p19_elevator_anchor.json",
+    "anchor_file": "p19_elevator_anchor.png",
+    "extract_frame": 36
+  },
+  "SPECTRAL_CORRIDOR": {
+    "workflow": "production\\portrait_floor13\\bootstrap\\p19_corridor_anchor.json",
+    "anchor_file": "p19_corridor_anchor.png",
+    "extract_frame": 36
+  },
+  "APARTMENT_DAWN": {
+    "workflow": "production\\portrait_floor13\\bootstrap\\p19_apartment_anchor.json",
+    "anchor_file": "p19_apartment_anchor.png",
+    "extract_frame": 36
+  }
+}

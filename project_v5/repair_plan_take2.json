@@ -1,0 +1,20 @@
+{
+  "take": "EXP-0017-TAKE-002",
+  "seed": 2026083127,
+  "negative_anchor_file": "lin_negative_anchor_v5.png",
+  "shots": {
+    "V5_02": "REPAIR PRIORITY: The frame is a ground-level puddle insert, not a normal walking medium shot. Show only one pair of black boots plus the clearly readable reflection of one OPEN deep-red umbrella attached to that walker. The reflection never disappears.",
+    "V5_03": "REPAIR PRIORITY: The same OPEN deep-red umbrella must remain fully visible above and behind Lin throughout the shot. She stays outside the glass door. Do not omit, close or recolor the umbrella.",
+    "V5_07": "REPAIR PRIORITY: Perform one simple physical action only: Lin closes the open deep-red umbrella, then leans the now-folded umbrella against the entrance wall at frame-left. No waving, fan-like object, duplicated umbrella or wardrobe change.",
+    "V5_11": "REPAIR PRIORITY: VISUAL-ONLY listening shot. Lin holds the muted-green receiver to her left ear and stays silent. The recorded Mandarin voice will be added in post. Absolutely no subtitles, captions, speech bubbles, visible writing or lip movement.",
+    "V5_13": "REPAIR PRIORITY: The object is one SMALL FLEXIBLE 35mm negative strip, approximately 2 cm by 12 cm, with tiny perforations. It is not a picture frame, contact sheet, tablet, card or photograph. Lin removes only that small strip with her right fingertips.",
+    "V5_14": "REPAIR PRIORITY: Lin holds one SMALL FLEXIBLE 35mm negative strip between two right fingertips directly in front of the lamp. It bends slightly and is much smaller than her face. Never become a frame, board, photo or contact sheet.",
+    "V5_17": "REPAIR PRIORITY: Lin crouches behind the counter with the small flexible negative strip almost entirely closed inside her RIGHT fist. No frame, board, photo or large grid may appear.",
+    "V5_19": "REPAIR PRIORITY: Show only the black-coated male intruder's boots and the opening door edge. The door physically strikes the folded deep-red umbrella lying across the threshold and the umbrella skids once. Lin is not visible.",
+    "V5_20": "REPAIR PRIORITY: Lin remains in a deep crouch. Her RIGHT fist stays closed around the tiny negative strip while her empty LEFT hand releases the green receiver; it drops and hangs by its coiled cord. No large prop or contact sheet.",
+    "V5_21": "REPAIR PRIORITY: Show ONLY the tall adult MALE intruder in matte-black raincoat, black gloves and boots, face completely hidden. Lin must not appear. He takes two steps, stops beside the folded red umbrella and turns toward the dangling receiver.",
+    "V5_22": "REPAIR PRIORITY: Make the escape readable in one continuous action. Lin alone crouch-runs left-to-right behind the counter, tiny negative enclosed in her right fist, parts the rear black curtain with her empty left hand and crosses completely through it. No intruder in this shot.",
+    "V5_25": "REPAIR PRIORITY: Show ONLY the tall adult MALE intruder as a black rear silhouette; Lin must not appear. One black-gloved hand lifts the green receiver to his hidden head. Visual-only shot: he is silent and no subtitles or text appear; dialogue will be added in post."
+  },
+  "use_negative_anchor": ["V5_13", "V5_14", "V5_17", "V5_20"]
+}

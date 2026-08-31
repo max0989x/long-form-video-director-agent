@@ -1,0 +1,2482 @@
+{
+  "id": "91a8ff3e-182c-49b7-a292-448bcd32cc85",
+  "revision": 0,
+  "last_node_id": 109,
+  "last_link_id": 129,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -600,
+        -780
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "MiniMax H3 Ref2VA INT8",
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -180,
+        -780
+      ],
+      "size": [
+        360,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "CLIP (minimax / Qwen3-VL)",
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        240,
+        -780
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Video VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_video_vae_fp16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        620,
+        -780
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Audio VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_audio_vae_fp32.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "MiniMaxH3Director",
+      "pos": [
+        380,
+        260
+      ],
+      "size": [
+        1028.3548409598216,
+        1464
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "video_vae",
+          "name": "video_vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 4
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "localized_name": "i2v_groups",
+          "name": "i2v_groups",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": null
+        },
+        {
+          "localized_name": "r2v_groups",
+          "name": "r2v_groups",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 129
+        },
+        {
+          "localized_name": "task_type",
+          "name": "task_type",
+          "type": "COMBO",
+          "widget": {
+            "name": "task_type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "global_prompt",
+          "name": "global_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "global_prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bd_grp_sample",
+          "name": "bd_grp_sample",
+          "type": "BDGROUP",
+          "widget": {
+            "name": "bd_grp_sample"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "frame_rate",
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ref_max_size",
+          "name": "ref_max_size",
+          "type": "INT",
+          "widget": {
+            "name": "ref_max_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "total_frames",
+          "name": "total_frames",
+          "type": "INT",
+          "widget": {
+            "name": "total_frames"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "timeline_data",
+          "name": "timeline_data",
+          "type": "STRING",
+          "widget": {
+            "name": "timeline_data"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bd_grp_advanced",
+          "name": "bd_grp_advanced",
+          "shape": 7,
+          "type": "BDGROUP",
+          "widget": {
+            "name": "bd_grp_advanced"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shift_video",
+          "name": "shift_video",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift_video"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shift_audio",
+          "name": "shift_audio",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift_audio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bd_grp_perf",
+          "name": "bd_grp_perf",
+          "shape": 7,
+          "type": "BDGROUP",
+          "widget": {
+            "name": "bd_grp_perf"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clear_vram_between_segments",
+          "name": "clear_vram_between_segments",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clear_vram_between_segments"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "export_source_images",
+          "name": "export_source_images",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "export_source_images"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "shape": 6,
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 6,
+          "type": "AUDIO",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            7,
+            10
+          ]
+        },
+        {
+          "localized_name": "frame_count",
+          "name": "frame_count",
+          "type": "INT",
+          "links": [
+            11
+          ]
+        },
+        {
+          "localized_name": "source_images",
+          "name": "source_images",
+          "shape": 6,
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3Director"
+      },
+      "widgets_values": [
+        "r2v — 参考主体生视频(Reference to Video)",
+        "",
+        "采样设置",
+        1.0,
+        2026083100,
+        "fixed",
+        24.0,
+        864,
+        480,
+        864,
+        1427,
+        "{\"version\":5,\"editMode\":\"segment\",\"timelineMode\":\"prompt_batch\",\"totalFrames\":1427,\"frameRate\":24.0,\"width\":864,\"height\":480,\"refMaxSize\":864,\"global\":{\"taskType\":\"r2v — 参考主体生视频(Reference to Video)\",\"prompt\":\"\",\"refs\":[]},\"segments\":[{\"id\":\"S01\",\"start\":0,\"length\":124,\"frameCount\":124,\"durationSec\":5.167,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\\n\\nTarget shot:\\nID: S01. Story beat: 建立雨夜地点，林夏接近照相馆。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: locked 35mm medium-wide exterior with a very slow push-in; eye-level; subject moves from screen-right toward screen-left\\nAction: Lin Xia walks under an open deep-red umbrella through heavy rain, stops at the studio door and reaches for the handle.\\nContinuity at first frame: Rain already falling; studio warm lamp is visible inside.\\nContinuity required at last frame: Her right hand is on the door handle; umbrella remains open above her.\\nSynchronized sound: heavy rain, distant traffic, wet footsteps, subtle low suspense tone\\nHard quality gates: one Lin Xia only; umbrella is deep red; door position matches interior map; natural walking and hand contact. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S02\",\"start\":124,\"length\":141,\"frameCount\":141,\"durationSec\":5.875,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n\\nTarget shot:\\nID: S02. Story beat: 建立室内空间和关键道具。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: static 28mm interior wide from behind the counter, clear spatial geography, no pan until the final second\\nAction: The front door opens inward. Lin Xia enters, closes the red umbrella, places it in the stand left of the door, then looks toward the counter.\\nContinuity at first frame: Right hand enters on door handle; red umbrella open.\\nContinuity required at last frame: Door closed; red umbrella closed in stand; Lin Xia stands two steps inside facing the counter.\\nSynchronized sound: door bell chime, rain muffled after door closes, water dripping from umbrella, quiet room tone\\nHard quality gates: umbrella placed left of door; counter and darkroom exit both visible; wardrobe unchanged; door closes physically. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S03\",\"start\":265,\"length\":124,\"frameCount\":124,\"durationSec\":5.167,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n\\nTarget shot:\\nID: S03. Story beat: 电话打破安静。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: 50mm medium shot in profile, slow controlled dolly from Lin Xia to the green phone, preserve screen direction\\nAction: The green corded phone suddenly rings. Lin Xia stops, turns only her eyes first, then slowly turns her head toward it.\\nContinuity at first frame: Lin Xia faces counter; umbrella remains in stand by door.\\nContinuity required at last frame: Lin Xia stands beside counter, left hand hovering five centimeters above receiver without touching it.\\nSynchronized sound: sharp analog telephone ring twice, faint rain, no music during second ring\\nHard quality gates: phone stays muted green; hand does not merge with receiver; umbrella remains at door; reaction remains restrained. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S04\",\"start\":389,\"length\":141,\"frameCount\":141,\"durationSec\":5.875,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n\\nTarget shot:\\nID: S04. Story beat: 陌生声音下达第一个指令。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: 85mm close-up, shallow depth of field, subtle push toward right eye, phone edge visible at lower frame\\nAction: Lin Xia lifts the receiver with her left hand and listens without speaking. Her breathing slows. A calm male whisper says the dialogue.\\nContinuity at first frame: Left hand just above receiver.\\nContinuity required at last frame: Receiver at left ear; her gaze moves toward the umbrella and front door.\\nSynchronized sound: clean close telephone voice, slight line hiss, quiet controlled breathing\\nDialogue: <d>[Chinese] 别出声。把伞放到门边，然后关灯。</d>\\nHard quality gates: same mole below right eye; receiver held naturally; no lip movement from Lin Xia; dialogue audible and not rushed. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S05\",\"start\":530,\"length\":158,\"frameCount\":158,\"durationSec\":6.583,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n\\nTarget shot:\\nID: S05. Story beat: 林夏执行指令并躲藏。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: 35mm lateral tracking shot, single continuous take, movement motivated by Lin Xia crossing from counter to door and back\\nAction: Keeping the receiver connected, Lin Xia quietly moves the red umbrella from the stand to lean against the inner edge of the front door, switches off the tungsten desk lamp, then crouches behind the counter.\\nContinuity at first frame: Receiver at left ear; umbrella in stand; lamp on.\\nContinuity required at last frame: Lamp off; room lit only by cyan rain light; umbrella leans against door; Lin Xia crouches behind counter; receiver remains connected.\\nSynchronized sound: soft shoe steps, umbrella tip on wood, lamp switch click, telephone line hiss, rain\\nHard quality gates: action order is umbrella then lamp then crouch; receiver cable remains plausible; no teleporting; lighting changes only after switch click. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S06\",\"start\":688,\"length\":141,\"frameCount\":141,\"durationSec\":5.875,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\\n\\nTarget shot:\\nID: S06. Story beat: 威胁抵达门外。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: 70mm low static shot from Lin Xia's hidden point of view behind counter; foreground edge softly occludes frame\\nAction: Through the frosted glass door, a tall dark silhouette approaches and stops. A gloved hand tests the door handle once. Lin Xia remains only partially visible in the foreground, perfectly still.\\nContinuity at first frame: Lamp off; umbrella leaning against inner door edge; Lin Xia hidden.\\nContinuity required at last frame: Door handle has turned; silhouette stands outside; umbrella still upright against door.\\nSynchronized sound: rain against glass, one metal handle movement, quiet breath held, no score\\nHard quality gates: intruder face never visible; one handle movement; silhouette remains outside; no camera shake. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S07\",\"start\":829,\"length\":141,\"frameCount\":141,\"durationSec\":5.875,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\\n\\nTarget shot:\\nID: S07. Story beat: 红伞制造声响并分散闯入者。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: 40mm floor-level shot aimed at the door and umbrella, restrained rack focus from umbrella to intruder boots\\nAction: The front door opens inward and knocks the red umbrella onto the wooden floor. The intruder pauses, then bends slightly toward it. Only black raincoat, boots and one gloved hand are visible.\\nContinuity at first frame: Door begins opening; umbrella leans against its inner edge.\\nContinuity required at last frame: Umbrella lies on floor across doorway; intruder attention is down; path to rear-right exit is clear.\\nSynchronized sound: door creak, umbrella clatter, wet boot step, fabric movement\\nHard quality gates: door physically causes umbrella fall; no clear intruder face; umbrella shape remains correct; boots do not intersect floor. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S08\",\"start\":970,\"length\":158,\"frameCount\":158,\"durationSec\":6.583,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n\\nTarget shot:\\nID: S08. Story beat: 林夏利用空隙逃向暗房侧门。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: 50mm medium tracking shot from behind Lin Xia, slow and quiet, ending on rear-right curtain and side exit\\nAction: While the intruder is distracted at the front door, Lin Xia rises behind the counter, sets the receiver down so it hangs by the coiled cable, crosses low behind the counter and slips through the black darkroom curtain at rear-right.\\nContinuity at first frame: Lin Xia crouched behind counter; intruder looking down at fallen umbrella.\\nContinuity required at last frame: Lin Xia has passed through rear-right curtain; receiver hangs from counter; intruder remains near front door.\\nSynchronized sound: soft cloth movement, receiver gently tapping counter edge, cautious footsteps, rain\\nHard quality gates: rear-right exit location unchanged; Lin Xia stays low and quiet; receiver cable is attached; intruder does not teleport. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S09\",\"start\":1128,\"length\":141,\"frameCount\":141,\"durationSec\":5.875,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\\n\\nTarget shot:\\nID: S09. Story beat: 闯入者发现电话，危险仍未解除。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: 65mm over-the-shoulder from behind intruder, hanging receiver in sharp focus, darkroom curtain in background\\nAction: The intruder straightens, notices the receiver hanging from the counter, and slowly turns his head toward the black curtain. His face remains completely obscured.\\nContinuity at first frame: Receiver hangs; curtain has just settled; umbrella on floor at door.\\nContinuity required at last frame: Intruder faces rear-right curtain, about to follow; receiver still hanging.\\nSynchronized sound: telephone line hiss, one wet boot pivot, distant door closing outside\\nHard quality gates: no intruder face; phone and cable consistent; umbrella remains visible near front if framed; head turn anatomically plausible. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"},{\"id\":\"S10\",\"start\":1269,\"length\":158,\"frameCount\":158,\"durationSec\":6.583,\"prompt\":\"Reference definitions:\\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\\n\\nTarget shot:\\nID: S10. Story beat: 林夏逃入雨巷，电话再次响起，形成余味。\\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\\nCamera: 35mm exterior alley, handheld only with subtle human weight, tracking backward as Lin Xia runs toward camera; end on hard cut to static empty-studio insert\\nAction: Lin Xia bursts from the side exit into the rain and runs down the alley without the red umbrella. She looks back once but keeps moving. At the final second, cut to the empty dark studio where the green phone rings again beside the fallen umbrella.\\nContinuity at first frame: Lin Xia emerges from rear-right side exit; no umbrella; intruder remains inside.\\nContinuity required at last frame: Lin Xia escapes into rain; studio remains dark; umbrella on floor; phone ringing.\\nSynchronized sound: running footsteps and rain, one breath, then hard interior cut to a single analog phone ring\\nHard quality gates: Lin Xia has no umbrella; same wardrobe and identity; one motivated look back; final studio insert preserves prop states. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.\"}],\"gen\":{\"defaultFrameCount\":124},\"runSelectEnabled\":false,\"liveTaePreview\":true}",
+        "高级采样",
+        25,
+        "res_multistep",
+        "simple",
+        12.0,
+        3.0,
+        "性能",
+        true,
+        false,
+        ""
+      ],
+      "title": "导演执行器｜《别出声》一分钟"
+    },
+    {
+      "id": 6,
+      "type": "CreateVideo",
+      "pos": [
+        1500,
+        260
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 6
+        },
+        {
+          "localized_name": "帧率",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 7
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        8
+      ]
+    },
+    {
+      "id": 7,
+      "type": "SaveVideo",
+      "pos": [
+        1850,
+        260
+      ],
+      "size": [
+        320,
+        106
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "视频",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 9
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "格式",
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编码器",
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/H3D_1min_r2v",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "PreviewAny",
+      "pos": [
+        1500,
+        470
+      ],
+      "size": [
+        640,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "源",
+          "name": "source",
+          "type": "*",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Director 运行报告",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 9,
+      "type": "PreviewAny",
+      "pos": [
+        1500,
+        720
+      ],
+      "size": [
+        210,
+        122
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "源",
+          "name": "source",
+          "type": "*",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "fps",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 10,
+      "type": "PreviewAny",
+      "pos": [
+        1740,
+        720
+      ],
+      "size": [
+        210,
+        122
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "源",
+          "name": "source",
+          "type": "*",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "frame_count",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 18,
+      "type": "LoadImage",
+      "pos": [
+        -2200,
+        -500
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            101,
+            103,
+            106,
+            109,
+            112,
+            121,
+            127
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "linxia_anchor_v1.png",
+        "image"
+      ],
+      "title": "角色母图｜林夏"
+    },
+    {
+      "id": 19,
+      "type": "LoadImage",
+      "pos": [
+        -2200,
+        -80
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            104,
+            107,
+            110,
+            113,
+            115,
+            118,
+            122,
+            124,
+            128
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "photo_studio_master_v1.png",
+        "image"
+      ],
+      "title": "场景母图｜废弃照相馆"
+    },
+    {
+      "id": 20,
+      "type": "LoadImage",
+      "pos": [
+        -2200,
+        340
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            116,
+            119,
+            125
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "intruder_anchor_v1.png",
+        "image"
+      ],
+      "title": "角色母图｜闯入者"
+    },
+    {
+      "id": 32,
+      "type": "MiniMaxH3DirectorGroupsCombine",
+      "pos": [
+        -40,
+        380
+      ],
+      "size": [
+        290.7515625,
+        126
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "group_0",
+          "localized_name": "groups.group_0",
+          "name": "groups.group_0",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 100
+        },
+        {
+          "label": "group_1",
+          "localized_name": "groups.group_1",
+          "name": "groups.group_1",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 102
+        },
+        {
+          "label": "group_2",
+          "localized_name": "groups.group_2",
+          "name": "groups.group_2",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 105
+        },
+        {
+          "label": "group_3",
+          "localized_name": "groups.group_3",
+          "name": "groups.group_3",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 108
+        },
+        {
+          "label": "group_4",
+          "localized_name": "groups.group_4",
+          "name": "groups.group_4",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 111
+        },
+        {
+          "label": "group_5",
+          "localized_name": "groups.group_5",
+          "name": "groups.group_5",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 114
+        },
+        {
+          "label": "group_6",
+          "localized_name": "groups.group_6",
+          "name": "groups.group_6",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 117
+        },
+        {
+          "label": "group_7",
+          "localized_name": "groups.group_7",
+          "name": "groups.group_7",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 120
+        },
+        {
+          "label": "group_8",
+          "localized_name": "groups.group_8",
+          "name": "groups.group_8",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 123
+        },
+        {
+          "label": "group_9",
+          "localized_name": "groups.group_9",
+          "name": "groups.group_9",
+          "shape": 7,
+          "type": "MMX_DIR_GROUP",
+          "link": 126
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "groups",
+          "name": "groups",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            129
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupsCombine"
+      },
+      "widgets_values": [],
+      "title": "镜头顺序｜S01 → S10"
+    },
+    {
+      "id": 46,
+      "type": "MarkdownNote",
+      "pos": [
+        -2200,
+        780
+      ],
+      "size": [
+        360,
+        320
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "一分钟导演图说明",
+      "properties": {},
+      "widgets_values": [
+        "## 《别出声》｜一分钟导演生产图\n\n- 10 个镜头，1427 帧，约 59.46 秒\n- 每镜头有独立故事节拍、摄影机、动作、声音和 continuity_in/out\n- 林夏、闯入者、照相馆三份母图按镜头显式绑定\n- 单镜失败只重做该 Group，不让随机重跑污染整片\n- 正式批量前先通过 EXP-0002 画质基线与 EXP-0003 双镜一致性"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 100,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1650,
+        -520
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 101
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            100
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n\nTarget shot:\nID: S01. Story beat: 建立雨夜地点，林夏接近照相馆。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: locked 35mm medium-wide exterior with a very slow push-in; eye-level; subject moves from screen-right toward screen-left\nAction: Lin Xia walks under an open deep-red umbrella through heavy rain, stops at the studio door and reaches for the handle.\nContinuity at first frame: Rain already falling; studio warm lamp is visible inside.\nContinuity required at last frame: Her right hand is on the door handle; umbrella remains open above her.\nSynchronized sound: heavy rain, distant traffic, wet footsteps, subtle low suspense tone\nHard quality gates: one Lin Xia only; umbrella is deep red; door position matches interior map; natural walking and hand contact. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        5.167
+      ],
+      "title": "S01｜5.17s"
+    },
+    {
+      "id": 101,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1110,
+        -520
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 103
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 104
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            102
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S02. Story beat: 建立室内空间和关键道具。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: static 28mm interior wide from behind the counter, clear spatial geography, no pan until the final second\nAction: The front door opens inward. Lin Xia enters, closes the red umbrella, places it in the stand left of the door, then looks toward the counter.\nContinuity at first frame: Right hand enters on door handle; red umbrella open.\nContinuity required at last frame: Door closed; red umbrella closed in stand; Lin Xia stands two steps inside facing the counter.\nSynchronized sound: door bell chime, rain muffled after door closes, water dripping from umbrella, quiet room tone\nHard quality gates: umbrella placed left of door; counter and darkroom exit both visible; wardrobe unchanged; door closes physically. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        5.875
+      ],
+      "title": "S02｜5.88s"
+    },
+    {
+      "id": 102,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1650,
+        -220
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 106
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 107
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            105
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S03. Story beat: 电话打破安静。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 50mm medium shot in profile, slow controlled dolly from Lin Xia to the green phone, preserve screen direction\nAction: The green corded phone suddenly rings. Lin Xia stops, turns only her eyes first, then slowly turns her head toward it.\nContinuity at first frame: Lin Xia faces counter; umbrella remains in stand by door.\nContinuity required at last frame: Lin Xia stands beside counter, left hand hovering five centimeters above receiver without touching it.\nSynchronized sound: sharp analog telephone ring twice, faint rain, no music during second ring\nHard quality gates: phone stays muted green; hand does not merge with receiver; umbrella remains at door; reaction remains restrained. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        5.167
+      ],
+      "title": "S03｜5.17s"
+    },
+    {
+      "id": 103,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1110,
+        -220
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 109
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 110
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            108
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S04. Story beat: 陌生声音下达第一个指令。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 85mm close-up, shallow depth of field, subtle push toward right eye, phone edge visible at lower frame\nAction: Lin Xia lifts the receiver with her left hand and listens without speaking. Her breathing slows. A calm male whisper says the dialogue.\nContinuity at first frame: Left hand just above receiver.\nContinuity required at last frame: Receiver at left ear; her gaze moves toward the umbrella and front door.\nSynchronized sound: clean close telephone voice, slight line hiss, quiet controlled breathing\nDialogue: <d>[Chinese] 别出声。把伞放到门边，然后关灯。</d>\nHard quality gates: same mole below right eye; receiver held naturally; no lip movement from Lin Xia; dialogue audible and not rushed. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        5.875
+      ],
+      "title": "S04｜5.88s"
+    },
+    {
+      "id": 104,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1650,
+        80
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 112
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 113
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            111
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S05. Story beat: 林夏执行指令并躲藏。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 35mm lateral tracking shot, single continuous take, movement motivated by Lin Xia crossing from counter to door and back\nAction: Keeping the receiver connected, Lin Xia quietly moves the red umbrella from the stand to lean against the inner edge of the front door, switches off the tungsten desk lamp, then crouches behind the counter.\nContinuity at first frame: Receiver at left ear; umbrella in stand; lamp on.\nContinuity required at last frame: Lamp off; room lit only by cyan rain light; umbrella leans against door; Lin Xia crouches behind counter; receiver remains connected.\nSynchronized sound: soft shoe steps, umbrella tip on wood, lamp switch click, telephone line hiss, rain\nHard quality gates: action order is umbrella then lamp then crouch; receiver cable remains plausible; no teleporting; lighting changes only after switch click. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        6.583
+      ],
+      "title": "S05｜6.58s"
+    },
+    {
+      "id": 105,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1110,
+        80
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 115
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 116
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            114
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\n\nTarget shot:\nID: S06. Story beat: 威胁抵达门外。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 70mm low static shot from Lin Xia's hidden point of view behind counter; foreground edge softly occludes frame\nAction: Through the frosted glass door, a tall dark silhouette approaches and stops. A gloved hand tests the door handle once. Lin Xia remains only partially visible in the foreground, perfectly still.\nContinuity at first frame: Lamp off; umbrella leaning against inner door edge; Lin Xia hidden.\nContinuity required at last frame: Door handle has turned; silhouette stands outside; umbrella still upright against door.\nSynchronized sound: rain against glass, one metal handle movement, quiet breath held, no score\nHard quality gates: intruder face never visible; one handle movement; silhouette remains outside; no camera shake. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        5.875
+      ],
+      "title": "S06｜5.88s"
+    },
+    {
+      "id": 106,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1650,
+        380
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 118
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 119
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            117
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\n\nTarget shot:\nID: S07. Story beat: 红伞制造声响并分散闯入者。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 40mm floor-level shot aimed at the door and umbrella, restrained rack focus from umbrella to intruder boots\nAction: The front door opens inward and knocks the red umbrella onto the wooden floor. The intruder pauses, then bends slightly toward it. Only black raincoat, boots and one gloved hand are visible.\nContinuity at first frame: Door begins opening; umbrella leans against its inner edge.\nContinuity required at last frame: Umbrella lies on floor across doorway; intruder attention is down; path to rear-right exit is clear.\nSynchronized sound: door creak, umbrella clatter, wet boot step, fabric movement\nHard quality gates: door physically causes umbrella fall; no clear intruder face; umbrella shape remains correct; boots do not intersect floor. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        5.875
+      ],
+      "title": "S07｜5.88s"
+    },
+    {
+      "id": 107,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1110,
+        380
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 121
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 122
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            120
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S08. Story beat: 林夏利用空隙逃向暗房侧门。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 50mm medium tracking shot from behind Lin Xia, slow and quiet, ending on rear-right curtain and side exit\nAction: While the intruder is distracted at the front door, Lin Xia rises behind the counter, sets the receiver down so it hangs by the coiled cable, crosses low behind the counter and slips through the black darkroom curtain at rear-right.\nContinuity at first frame: Lin Xia crouched behind counter; intruder looking down at fallen umbrella.\nContinuity required at last frame: Lin Xia has passed through rear-right curtain; receiver hangs from counter; intruder remains near front door.\nSynchronized sound: soft cloth movement, receiver gently tapping counter edge, cautious footsteps, rain\nHard quality gates: rear-right exit location unchanged; Lin Xia stays low and quiet; receiver cable is attached; intruder does not teleport. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        6.583
+      ],
+      "title": "S08｜6.58s"
+    },
+    {
+      "id": 108,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1650,
+        680
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 124
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 125
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            123
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n<Picture 2> is the intruder anchor. Preserve the tall silhouette, plain black raincoat, black boots and black gloves. His face must remain completely unseen.\n\nTarget shot:\nID: S09. Story beat: 闯入者发现电话，危险仍未解除。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 65mm over-the-shoulder from behind intruder, hanging receiver in sharp focus, darkroom curtain in background\nAction: The intruder straightens, notices the receiver hanging from the counter, and slowly turns his head toward the black curtain. His face remains completely obscured.\nContinuity at first frame: Receiver hangs; curtain has just settled; umbrella on floor at door.\nContinuity required at last frame: Intruder faces rear-right curtain, about to follow; receiver still hanging.\nSynchronized sound: telephone line hiss, one wet boot pivot, distant door closing outside\nHard quality gates: no intruder face; phone and cable consistent; umbrella remains visible near front if framed; head turn anatomically plausible. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        5.875
+      ],
+      "title": "S09｜5.88s"
+    },
+    {
+      "id": 109,
+      "type": "MiniMaxH3DirectorGroupReferenceToVideo",
+      "pos": [
+        -1110,
+        680
+      ],
+      "size": [
+        420.56015625,
+        232
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "ref_image_0",
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 127
+        },
+        {
+          "label": "ref_image_1",
+          "localized_name": "ref_images.ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 128
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "localized_name": "ref_video_audios.ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration_sec",
+          "name": "duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "group",
+          "name": "group",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            126
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorGroupReferenceToVideo"
+      },
+      "widgets_values": [
+        "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for Lin Xia: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio: rainy glass entrance at frame-left side of the room, faded paper backdrop and stool in the center, reception desk with muted-green corded telephone and tungsten lamp at frame-right, darkroom side door at rear-right, deep-red umbrella as the only saturated accent. Preserve this floor plan.\n\nTarget shot:\nID: S10. Story beat: 林夏逃入雨巷，电话再次响起，形成余味。\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible mixed cold rain light and warm practical light; fine film grain; no glamour retouching.\nCamera: 35mm exterior alley, handheld only with subtle human weight, tracking backward as Lin Xia runs toward camera; end on hard cut to static empty-studio insert\nAction: Lin Xia bursts from the side exit into the rain and runs down the alley without the red umbrella. She looks back once but keeps moving. At the final second, cut to the empty dark studio where the green phone rings again beside the fallen umbrella.\nContinuity at first frame: Lin Xia emerges from rear-right side exit; no umbrella; intruder remains inside.\nContinuity required at last frame: Lin Xia escapes into rain; studio remains dark; umbrella on floor; phone ringing.\nSynchronized sound: running footsteps and rain, one breath, then hard interior cut to a single analog phone ring\nHard quality gates: Lin Xia has no umbrella; same wardrobe and identity; one motivated look back; final studio insert preserves prop states. No text, no subtitles, no logos, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+        6.583
+      ],
+      "title": "S10｜6.58s"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      5,
+      3,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      1,
+      "VAE"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      2,
+      "VAE"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      1,
+      6,
+      1,
+      "AUDIO"
+    ],
+    [
+      7,
+      5,
+      2,
+      6,
+      2,
+      "FLOAT"
+    ],
+    [
+      8,
+      5,
+      5,
+      8,
+      0,
+      "*"
+    ],
+    [
+      9,
+      6,
+      0,
+      7,
+      0,
+      "VIDEO"
+    ],
+    [
+      10,
+      5,
+      2,
+      9,
+      0,
+      "*"
+    ],
+    [
+      11,
+      5,
+      3,
+      10,
+      0,
+      "*"
+    ],
+    [
+      100,
+      100,
+      0,
+      32,
+      0,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      101,
+      18,
+      0,
+      100,
+      0,
+      "IMAGE"
+    ],
+    [
+      102,
+      101,
+      0,
+      32,
+      1,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      103,
+      18,
+      0,
+      101,
+      0,
+      "IMAGE"
+    ],
+    [
+      104,
+      19,
+      0,
+      101,
+      1,
+      "IMAGE"
+    ],
+    [
+      105,
+      102,
+      0,
+      32,
+      2,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      106,
+      18,
+      0,
+      102,
+      0,
+      "IMAGE"
+    ],
+    [
+      107,
+      19,
+      0,
+      102,
+      1,
+      "IMAGE"
+    ],
+    [
+      108,
+      103,
+      0,
+      32,
+      3,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      109,
+      18,
+      0,
+      103,
+      0,
+      "IMAGE"
+    ],
+    [
+      110,
+      19,
+      0,
+      103,
+      1,
+      "IMAGE"
+    ],
+    [
+      111,
+      104,
+      0,
+      32,
+      4,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      112,
+      18,
+      0,
+      104,
+      0,
+      "IMAGE"
+    ],
+    [
+      113,
+      19,
+      0,
+      104,
+      1,
+      "IMAGE"
+    ],
+    [
+      114,
+      105,
+      0,
+      32,
+      5,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      115,
+      19,
+      0,
+      105,
+      0,
+      "IMAGE"
+    ],
+    [
+      116,
+      20,
+      0,
+      105,
+      1,
+      "IMAGE"
+    ],
+    [
+      117,
+      106,
+      0,
+      32,
+      6,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      118,
+      19,
+      0,
+      106,
+      0,
+      "IMAGE"
+    ],
+    [
+      119,
+      20,
+      0,
+      106,
+      1,
+      "IMAGE"
+    ],
+    [
+      120,
+      107,
+      0,
+      32,
+      7,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      121,
+      18,
+      0,
+      107,
+      0,
+      "IMAGE"
+    ],
+    [
+      122,
+      19,
+      0,
+      107,
+      1,
+      "IMAGE"
+    ],
+    [
+      123,
+      108,
+      0,
+      32,
+      8,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      124,
+      19,
+      0,
+      108,
+      0,
+      "IMAGE"
+    ],
+    [
+      125,
+      20,
+      0,
+      108,
+      1,
+      "IMAGE"
+    ],
+    [
+      126,
+      109,
+      0,
+      32,
+      9,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      127,
+      18,
+      0,
+      109,
+      0,
+      "IMAGE"
+    ],
+    [
+      128,
+      19,
+      0,
+      109,
+      1,
+      "IMAGE"
+    ],
+    [
+      129,
+      32,
+      0,
+      5,
+      5,
+      "MMX_DIR_GROUP"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.23.0",
+    "note": "MiniMax H3 Director · external Image to Video groups",
+    "ds": {
+      "scale": 0.2698803026006778,
+      "offset": [
+        5193.348952790739,
+        961.220883113859
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "assets": {
+    "LIN_XIA_LOOKDEV": {
+      "file": "linxia_anchor_v1.png",
+      "type": "character",
+      "role": "immutable identity and wardrobe anchor",
+      "canonical_prompt": "the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots",
+      "preserve": "face geometry, age, hair length and part, body proportions, garment cut, garment colors and natural skin texture"
+    },
+    "LIN_XIA_DARK_LOOKDEV": {
+      "file": "linxia_dark_anchor_v1.png",
+      "type": "character",
+      "lighting_variant_of": "LIN_XIA_LOOKDEV",
+      "role": "immutable identity and wardrobe anchor conditioned for lamp-off cyan night lighting",
+      "canonical_prompt": "the same 27-year-old East Asian woman with the same oval face, natural shoulder-length black hair, charcoal-gray wool coat, off-white ribbed sweater, black trousers and black ankle boots, photographed under dim cyan side light on a near-black background",
+      "preserve": "the master identity and wardrobe while matching lamp-off low-key exposure; this is a lighting variant, not a different character"
+    },
+    "LIN_XIA_DARK_CROUCH_LOOKDEV": {
+      "file": "linxia_dark_crouch_anchor_v1.png",
+      "type": "character",
+      "lighting_variant_of": "LIN_XIA_LOOKDEV",
+      "pose_variant_of": "LIN_XIA_DARK_LOOKDEV",
+      "role": "immutable identity, wardrobe, lamp-off lighting and deep-crouch pose anchor",
+      "canonical_prompt": "the same 27-year-old East Asian woman in the same charcoal-gray wool coat, off-white sweater, black trousers and black ankle boots, in a physically plausible deep stealth crouch with bent knees, low hips and empty visible hands, under dim cyan side light on a near-black background",
+      "preserve": "master identity and wardrobe, bent-knee low silhouette, empty hands and cyan lamp-off exposure; never reinterpret as a different character or a standing pose"
+    },
+    "INTRUDER_SILHOUETTE_ANCHOR": {
+      "file": "intruder_anchor_v1.png",
+      "type": "character",
+      "role": "intruder silhouette and wardrobe anchor",
+      "canonical_prompt": "the same tall adult male silhouette in a plain matte-black raincoat, black boots and black gloves",
+      "preserve": "height, silhouette, raincoat, boots and gloves; face always fully obscured"
+    },
+    "STUDIO_INTERIOR_ANCHOR": {
+      "file": "photo_studio_master_v1.png",
+      "type": "location",
+      "viewpoint": "interior_master",
+      "role": "immutable interior geography, lighting and art-direction anchor",
+      "canonical_prompt": "the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right",
+      "preserve": "floor plan, door side, counter position, telephone color, lamp position and darkroom-exit position"
+    },
+    "STUDIO_EXTERIOR_ANCHOR": {
+      "file": "photo_studio_exterior_master_v1.png",
+      "type": "location",
+      "viewpoint": "exterior_front",
+      "role": "immutable exterior entrance geography and art-direction anchor",
+      "canonical_prompt": "the exterior of the same abandoned late-1990s portrait studio on a narrow rain-soaked street, viewed from the sidewalk, with the same glass entrance, muted-green telephone and warm tungsten desk lamp visible inside and no readable shop sign",
+      "preserve": "exterior viewpoint, entrance geometry, visible interior landmark alignment, rain direction and absence of readable signage"
+    },
+    "STUDIO_DARK_INTERIOR_ANCHOR": {
+      "file": "photo_studio_dark_master_v1.png",
+      "type": "location",
+      "viewpoint": "interior_master_lamp_off",
+      "role": "immutable lamp-off interior geography and lighting anchor",
+      "canonical_prompt": "the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit",
+      "preserve": "the bright-interior floor plan and props while keeping the lamp physically off and shadow detail readable"
+    },
+    "STUDIO_DARK_REAR_EXIT_ANCHOR": {
+      "file": "photo_studio_dark_rear_exit_v1.png",
+      "type": "location",
+      "viewpoint": "rear_exit_lamp_out_of_frame",
+      "role": "rear-exit geography and prop-state anchor",
+      "canonical_prompt": "the same dark portrait studio in a locked 50mm view of the rear black curtain, with an unobstructed path, counter-left fixed green phone base, receiver hanging by its coiled cord, no visible lamp and only cyan rain light",
+      "preserve": "rear curtain location, clear path, phone base and hanging receiver at frame-left, cyan lamp-off exposure, and complete absence of any visible lamp or foreground pillar"
+    },
+    "STUDIO_SIDE_ALLEY_ANCHOR": {
+      "file": "photo_studio_side_alley_master_v1.png",
+      "type": "location",
+      "viewpoint": "exterior_side_exit_alley",
+      "role": "immutable side-exit alley geography and rainy-night art-direction anchor",
+      "canonical_prompt": "the narrow wet service alley beside the same old portrait studio, with aged masonry, a plain dark side-exit door at frame-right, cyan street light and a clear walkable escape path leading away from the door toward camera",
+      "preserve": "side-door position, aged architecture, path geometry, cyan rainy ambience and absence of readable signage"
+    }
+  }
+}

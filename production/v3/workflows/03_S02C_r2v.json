@@ -1,0 +1,140 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "linxia_anchor_v1.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_master_v1.png"
+    }
+  },
+  "30": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S02C, 2.333s:\nACTION BEATS:\n- 0.0-1.5s: Guide the folded umbrella tip and handle toward the wall-floor corner left of the entrance with both hands in contact.\n- 1.5-2.333s: Let the umbrella lean securely, release both hands, then hold still with the umbrella stationary.\nCAMERA: Locked eye-level 50mm medium shot from the counter side, framing both hands, the folded umbrella, the frame-left wall and floor beside the entrance. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Umbrella fully folded and upright in both hands; tip already touches floor left of entrance.\nCONTINUITY END: Folded red umbrella rests stationary against wall left of entrance; both hands empty; woman turns gaze toward counter.\nSOUND: umbrella tip on wood, soft wet fabric and quiet rain\nPASS ONLY IF: umbrella ends left of entrance; hands release only after stable contact; umbrella remains folded and deep red; no prop teleport\nFAIL IF: umbrella falling; early hand release; umbrella at counter; umbrella reopening; extra prop; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 2.333,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "60": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "30",
+        0
+      ]
+    }
+  },
+  "70": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "r2v_groups": [
+        "60",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "photorealistic restrained live-action suspense, natural skin and anatomy, physically plausible object contact and weight, lighting must follow the bound location reference and continuity state exactly, subtle 35mm grain, controlled contrast, no glamour retouching; no visible text, subtitles, logos or watermarks",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083100,
+      "frame_rate": 24.0,
+      "width": 864,
+      "height": 480,
+      "ref_max_size": 864,
+      "total_frames": 56,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 25,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": false,
+      "export_source_images": false
+    }
+  },
+  "80": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "70",
+        0
+      ],
+      "audio": [
+        "70",
+        1
+      ],
+      "fps": [
+        "70",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "81": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "80",
+        0
+      ],
+      "filename_prefix": "video/v3/S02C/TAKE",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

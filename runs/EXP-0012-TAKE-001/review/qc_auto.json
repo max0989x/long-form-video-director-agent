@@ -1,0 +1,25 @@
+{
+  "video": "runs\\EXP-0012-TAKE-001\\EXP-0012_S08B_fl2v_take001_00001_.mp4",
+  "fps": 24.0,
+  "decoded_frames": 107,
+  "expected_frames": 107,
+  "frame_count_match": true,
+  "shots": [
+    {
+      "shot_id": "S08B",
+      "start_frame": 0,
+      "end_frame": 106,
+      "brightness_mean": 22.469361389746226,
+      "brightness_range": [
+        13.250747492283951,
+        40.98436053240741
+      ],
+      "sharpness_p20": 10.74041755812322,
+      "motion_delta_median": 10.249236111111111,
+      "motion_delta_p95": 32.0490625,
+      "technical_warnings": [
+        "sustained low edge detail / blur"
+      ]
+    }
+  ]
+}

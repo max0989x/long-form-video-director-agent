@@ -1,0 +1,131 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "linxia_anchor_v1.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_master_v1.png"
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "Reference definitions:\n<Picture 1> is the immutable identity and wardrobe anchor for the woman: 27-year-old East Asian woman, shoulder-length straight black hair tucked behind the right ear, charcoal-gray wool coat, off-white knit sweater, black straight-leg trousers, worn black ankle boots. Preserve her face, age, hair, body proportions, garments, colors, and realistic skin texture.\n<Picture 2> is the immutable geography and art-direction anchor for the abandoned late-1990s portrait studio. Extend the exact same glass entrance, rain window, muted-green corded telephone, tungsten lamp, paper backdrop and darkroom layout to a believable exterior view. Use Picture 2 for location continuity only; do not begin with the woman already inside.\n\nTarget shot:\nID: S01. Story beat: establish the rainy-night location immediately before the woman enters the studio.\nVisual style: photorealistic restrained live-action suspense; natural anatomy and object physics; physically plausible cold rain light outside and warm practical light visible through glass; fine film grain; no glamour retouching.\nCamera: the camera is physically OUTSIDE on the rain-soaked sidewalk, facing the studio glass entrance from the street; locked 35mm medium-wide, eye-level, extremely slow push-in; one unbroken shot.\nAction: At the first frame the woman is fully OUTSIDE at screen-right under one open deep-red umbrella. She walks leftward along the wet sidewalk toward the glass entrance while remaining outside for the entire shot. She slows, turns three-quarters away from camera, and only in the final second extends her right hand to grip the EXTERIOR door handle. She does not open the door and does not cross the threshold. The same green telephone and warm table lamp are faintly visible through the glass.\nContinuity at first frame: heavy rain already falling; woman and open umbrella entirely outside; warm studio interior visible through glass.\nContinuity required at last frame: woman still entirely outside; right hand firmly on exterior door handle; umbrella remains open above her; door remains closed, ready for S02 to begin opening inward.\nSynchronized sound: heavy rain, distant traffic, wet footsteps, one subtle metal handle contact at the end, restrained low suspense tone.\nHard quality gates: exterior viewpoint and exterior subject position in every frame; exactly one woman and one deep-red umbrella; same glass door and interior geography as Picture 2; natural walking and hand contact; plain unbranded facade with absolutely no letters, characters, numbers, signs or logos. No text, no subtitles, no watermark, no duplicated people, no teleporting props, no unmotivated camera orbit, no fisheye distortion, no melting surfaces, no extra fingers.",
+      "duration_sec": 5.167,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "r2v_groups": [
+        "20",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083100,
+      "frame_rate": 24.0,
+      "width": 864,
+      "height": 480,
+      "ref_max_size": 864,
+      "total_frames": 124,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 25,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": true,
+      "export_source_images": false
+    }
+  },
+  "60": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "50",
+        0
+      ],
+      "audio": [
+        "50",
+        1
+      ],
+      "fps": [
+        "50",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "61": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "60",
+        0
+      ],
+      "filename_prefix": "video/EXP-0003_take003_S01_exterior_prompt",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

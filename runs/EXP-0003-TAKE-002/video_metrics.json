@@ -1,0 +1,26 @@
+{
+  "video": "/root/autodl-tmp/ComfyUI/output/video/EXP-0003_take002_S01_scene_ref_00001_.mp4",
+  "width": 864,
+  "height": 480,
+  "fps": 24.0,
+  "frame_count": 124,
+  "duration_seconds": 5.166666666666667,
+  "sample_indexes": [
+    0,
+    15,
+    30,
+    46,
+    61,
+    76,
+    92,
+    107,
+    123
+  ],
+  "brightness_mean": 39.722681434327846,
+  "brightness_min": 33.85002170138889,
+  "brightness_max": 42.856522472993824,
+  "sharpness_mean": 91.1777069688321,
+  "sharpness_min": 76.62156631299952,
+  "sample_delta_mean": 20.914279513888886,
+  "sample_delta_max": 26.312430555555554
+}

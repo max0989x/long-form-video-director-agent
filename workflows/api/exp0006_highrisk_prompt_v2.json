@@ -1,0 +1,228 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "linxia_anchor_v1.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_master_v1.png"
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_dark_master_v1.png"
+    }
+  },
+  "13": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_studio_side_alley_master_v1.png"
+    }
+  },
+  "30": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S02A, 3.750s:\nACTION BEATS:\n- 0.0-1.4s: Door rotates inward on its fixed hinge while her right hand keeps contact with the handle.\n- 1.4-3.75s: She crosses the threshold with two natural steps; umbrella passes through without clipping.\nCAMERA: Static eye-level 28mm interior wide from behind the counter; glass entrance at frame-left, counter at frame-right, no pan. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Her right hand is already on the handle outside; umbrella open.\nCONTINUITY END: She stands one step inside; door remains partly open; wet umbrella remains open but clear of the door frame.\nSOUND: door hinge, bell chime, rain and two wet footsteps\nPASS ONLY IF: door opens inward; one continuous threshold crossing; umbrella does not clip; room floor plan matches anchor\nFAIL IF: door teleport; instant closed umbrella; extra people; modern shop interior; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 3.75,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "31": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S02B, 3.750s:\nACTION BEATS:\n- 0.0-1.8s: Collapse the umbrella canopy with ordinary hand mechanics.\n- 1.8-3.75s: Lower its tip to the floor and leave it upright against the wall left of the door.\nCAMERA: Static 40mm medium-wide from the counter side, framing the woman, the frame-left door and the floor immediately beside it. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: She stands one step inside holding the still-open umbrella; door partly open.\nCONTINUITY END: Folded red umbrella is stationary left of the entrance; woman turns her gaze toward the counter.\nSOUND: wet fabric folding, water drops and the door settling closed off-camera\nPASS ONLY IF: umbrella ends left of door; both hands remain anatomically correct; umbrella stays deep red; no prop teleport\nFAIL IF: umbrella vanishing; umbrella changing shape between frames; placing it at the counter; extra doors; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 3.75,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "32": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable interior geography, lighting and art-direction anchor: the same abandoned late-1990s portrait studio with the frosted-glass entrance at frame-left, faded paper backdrop and stool near center, dark wood reception counter at frame-right, muted-green corded telephone and tungsten desk lamp on the counter, and a black-curtained darkroom exit at rear-right.\n\nONE CONTINUOUS SHOT — S05A, 4.458s:\nACTION BEATS:\n- 0.0-2.5s: Right hand travels deliberately from her body to the physical lamp switch.\n- 2.5-3.1s: Right index finger presses the switch exactly once; lamp turns off at contact.\n- 3.1-4.458s: Hold the darkened pose; only cyan rainy light remains.\nCAMERA: Static 50mm medium shot from the counter end, lamp switch, left hand with receiver and the woman's upper body all visible. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Desk lamp on; receiver at left ear; phone base fixed.\nCONTINUITY END: Desk lamp off; receiver still at left ear; right hand remains near switch.\nSOUND: telephone line hiss, one lamp-switch click, rain becomes more apparent\nPASS ONLY IF: lamp changes only at finger contact; exactly one switch press; receiver cable stays attached; no other light source changes\nFAIL IF: premature blackout; floating hand; lamp moving; receiver changing color; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 4.458,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "33": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable lamp-off interior geography and lighting anchor: the same abandoned portrait studio after the tungsten desk lamp has been switched off, with readable but dim cyan rainy light through the frame-left glass entrance, the same center backdrop and stool, frame-right counter and muted-green corded phone, and rear-right darkroom exit.\n\nONE CONTINUOUS SHOT — S05B, 4.458s:\nACTION BEATS:\n- 0.0-3.0s: Bend knees and lower continuously behind the fixed counter, maintaining balance and cable slack.\n- 3.0-4.458s: Settle fully hidden except for a small edge of shoulder; stop moving.\nCAMERA: Low static 40mm medium-wide from the entrance side, counter edge foreground-right and the woman's full crouch path visible; no orbit. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Lamp already off; she stands beside counter; receiver connected.\nCONTINUITY END: She is crouched behind counter, mostly occluded; receiver connected; lamp remains off.\nSOUND: soft fabric, one shoe adjustment, line hiss and rain\nPASS ONLY IF: continuous physically plausible crouch; counter does not move; cable remains plausible; dark detail remains readable\nFAIL IF: teleport behind counter; crushed black image; standing duplicate; camera orbit; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 4.458,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "MiniMaxH3DirectorGroupReferenceToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\n<Picture 1> LOCKS immutable identity and wardrobe anchor: the same 27-year-old East Asian woman with an oval face, natural straight shoulder-length black hair with a subtle side part, calm dark eyes, slim average-height build, charcoal-gray knee-length wool coat, off-white ribbed knit sweater, black straight trousers and worn black ankle boots.\n<Picture 2> LOCKS immutable side-exit alley geography and rainy-night art-direction anchor: the narrow wet service alley beside the same old portrait studio, with aged masonry, a plain dark side-exit door at frame-right, cyan street light and a clear walkable escape path leading away from the door toward camera.\n\nONE CONTINUOUS SHOT — S10A, 4.458s:\nACTION BEATS:\n- 0.0-1.1s: Side door opens from inside and she crosses the threshold without an umbrella.\n- 1.1-3.2s: Run toward camera with natural footfalls and stable wardrobe.\n- 3.2-4.458s: One brief look over left shoulder while feet continue forward; never stop.\nCAMERA: Eye-level 35mm tracking backward in the side alley, subtle human operator weight only; side door starts frame-right and escape path runs toward camera. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: She emerges from the studio rear-right exit; both hands empty; intruder remains inside.\nCONTINUITY END: She continues running toward camera; side door recedes behind; no umbrella.\nSOUND: door release, running footfalls, heavy rain and one controlled breath\nPASS ONLY IF: same identity and clothes; no umbrella; one look back only; physically continuous run; door position matches anchor\nFAIL IF: red umbrella; running backward; stopping for look back; front storefront viewpoint; extra pursuer; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 4.458,
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ]
+    }
+  },
+  "60": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "30",
+        0
+      ],
+      "groups.group_1": [
+        "31",
+        0
+      ],
+      "groups.group_2": [
+        "32",
+        0
+      ],
+      "groups.group_3": [
+        "33",
+        0
+      ],
+      "groups.group_4": [
+        "34",
+        0
+      ]
+    }
+  },
+  "70": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "r2v_groups": [
+        "60",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "photorealistic restrained live-action suspense, natural skin and anatomy, physically plausible object contact and weight, motivated cold rain light and warm practical light, subtle 35mm grain, controlled contrast, no glamour retouching; no visible text, subtitles, logos or watermarks",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083100,
+      "frame_rate": 24.0,
+      "width": 864,
+      "height": 480,
+      "ref_max_size": 864,
+      "total_frames": 501,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 25,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": true,
+      "export_source_images": false
+    }
+  },
+  "80": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "70",
+        0
+      ],
+      "audio": [
+        "70",
+        1
+      ],
+      "fps": [
+        "70",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "81": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "80",
+        0
+      ],
+      "filename_prefix": "video/EXP-0006_highrisk_prompt_v2",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

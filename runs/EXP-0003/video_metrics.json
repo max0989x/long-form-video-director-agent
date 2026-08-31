@@ -1,0 +1,26 @@
+{
+  "video": "/root/autodl-tmp/ComfyUI/output/video/EXP-0003_two_shot_r2v_00001_.mp4",
+  "width": 864,
+  "height": 480,
+  "fps": 24.0,
+  "frame_count": 265,
+  "duration_seconds": 11.041666666666666,
+  "sample_indexes": [
+    0,
+    33,
+    66,
+    99,
+    132,
+    165,
+    198,
+    231,
+    264
+  ],
+  "brightness_mean": 46.761976755401236,
+  "brightness_min": 33.605627893518516,
+  "brightness_max": 69.03322241512346,
+  "sharpness_mean": 144.30417706547755,
+  "sharpness_min": 91.41360183596628,
+  "sample_delta_mean": 24.100399305555555,
+  "sample_delta_max": 41.630069444444445
+}

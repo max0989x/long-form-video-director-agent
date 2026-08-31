@@ -1,0 +1,1205 @@
+{
+  "project_id": "H3D_NEGATIVE_13_V5",
+  "shots": [
+    {
+      "order": 0,
+      "shot_id": "V5_01",
+      "stage": "HOOK",
+      "state_before": {
+        "lin_location": "street_right_of_studio",
+        "lin_pose": "walking",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "entrance_door": "closed",
+        "desk_lamp": "on"
+      },
+      "state_changes": {
+        "lin_location": "approaching_studio_from_right"
+      },
+      "state_after": {
+        "lin_location": "approaching_studio_from_right",
+        "lin_pose": "walking",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 1,
+      "shot_id": "V5_02",
+      "stage": "HOOK",
+      "state_before": {
+        "lin_location": "approaching_studio_from_right",
+        "lin_pose": "walking",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_location": "approaching_studio_from_right",
+        "umbrella": "open_in_lin_right_hand"
+      },
+      "state_changes": {
+        "lin_location": "outside_entrance"
+      },
+      "state_after": {
+        "lin_location": "outside_entrance",
+        "lin_pose": "walking",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 2,
+      "shot_id": "V5_03",
+      "stage": "HOOK",
+      "state_before": {
+        "lin_location": "outside_entrance",
+        "lin_pose": "walking",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_location": "outside_entrance",
+        "entrance_door": "closed"
+      },
+      "state_changes": {
+        "lin_pose": "still_outside_studying_interior"
+      },
+      "state_after": {
+        "lin_location": "outside_entrance",
+        "lin_pose": "still_outside_studying_interior",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 3,
+      "shot_id": "V5_04",
+      "stage": "HOOK",
+      "state_before": {
+        "lin_location": "outside_entrance",
+        "lin_pose": "still_outside_studying_interior",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_left_hand": "empty",
+        "lin_right_hand": "umbrella_handle",
+        "entrance_door": "closed"
+      },
+      "state_changes": {
+        "lin_left_hand": "entrance_handle"
+      },
+      "state_after": {
+        "lin_location": "outside_entrance",
+        "lin_pose": "still_outside_studying_interior",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "entrance_handle",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 4,
+      "shot_id": "V5_05",
+      "stage": "HOOK",
+      "state_before": {
+        "lin_location": "outside_entrance",
+        "lin_pose": "still_outside_studying_interior",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "entrance_handle",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_left_hand": "entrance_handle",
+        "umbrella": "open_in_lin_right_hand"
+      },
+      "state_changes": {
+        "lin_location": "inside_entrance",
+        "entrance_door": "closing_behind_lin",
+        "lin_left_hand": "door_edge"
+      },
+      "state_after": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "still_outside_studying_interior",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "door_edge",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closing_behind_lin",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 5,
+      "shot_id": "V5_06",
+      "stage": "SETUP",
+      "state_before": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "still_outside_studying_interior",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "door_edge",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closing_behind_lin",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_location": "inside_entrance",
+        "entrance_door": "closing_behind_lin",
+        "phone_receiver": "on_base"
+      },
+      "state_changes": {
+        "entrance_door": "closed",
+        "lin_left_hand": "empty",
+        "lin_pose": "standing_inside_entrance"
+      },
+      "state_after": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "standing_inside_entrance",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 6,
+      "shot_id": "V5_07",
+      "stage": "SETUP",
+      "state_before": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "standing_inside_entrance",
+        "lin_right_hand": "umbrella_handle",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "open_in_lin_right_hand",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "umbrella": "open_in_lin_right_hand",
+        "lin_left_hand": "empty",
+        "lin_location": "inside_entrance"
+      },
+      "state_changes": {
+        "umbrella": "folded_leaning_left_of_entrance",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "empty"
+      },
+      "state_after": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "standing_inside_entrance",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 7,
+      "shot_id": "V5_08",
+      "stage": "INCITING",
+      "state_before": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "standing_inside_entrance",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "phone_receiver": "on_base",
+        "phone_line": "silent",
+        "umbrella": "folded_leaning_left_of_entrance"
+      },
+      "state_changes": {
+        "phone_line": "ringing",
+        "lin_pose": "frozen_looking_at_phone"
+      },
+      "state_after": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "frozen_looking_at_phone",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "on_base",
+        "phone_line": "ringing",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 8,
+      "shot_id": "V5_09",
+      "stage": "INCITING",
+      "state_before": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "frozen_looking_at_phone",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "on_base",
+        "phone_line": "ringing",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_pose": "frozen_looking_at_phone",
+        "phone_line": "ringing"
+      },
+      "state_changes": {
+        "lin_pose": "decided_to_answer"
+      },
+      "state_after": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "decided_to_answer",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "on_base",
+        "phone_line": "ringing",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 9,
+      "shot_id": "V5_10",
+      "stage": "INCITING",
+      "state_before": {
+        "lin_location": "inside_entrance",
+        "lin_pose": "decided_to_answer",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "on_base",
+        "phone_line": "ringing",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_pose": "decided_to_answer",
+        "phone_receiver": "on_base",
+        "lin_left_hand": "empty"
+      },
+      "state_changes": {
+        "lin_location": "at_counter",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss"
+      },
+      "state_after": {
+        "lin_location": "at_counter",
+        "lin_pose": "decided_to_answer",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 10,
+      "shot_id": "V5_11",
+      "stage": "INCITING",
+      "state_before": {
+        "lin_location": "at_counter",
+        "lin_pose": "decided_to_answer",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "expects_to_collect_an_old_roll",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss"
+      },
+      "state_changes": {
+        "lin_knowledge": "instructed_not_to_turn_and_to_take_negative"
+      },
+      "state_after": {
+        "lin_location": "at_counter",
+        "lin_pose": "decided_to_answer",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "instructed_not_to_turn_and_to_take_negative",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 11,
+      "shot_id": "V5_12",
+      "stage": "THREAT",
+      "state_before": {
+        "lin_location": "at_counter",
+        "lin_pose": "decided_to_answer",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "instructed_not_to_turn_and_to_take_negative",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "intruder_location": "offscreen_street",
+        "entrance_door": "closed"
+      },
+      "state_changes": {
+        "intruder_location": "outside_entrance_approaching_handle"
+      },
+      "state_after": {
+        "lin_location": "at_counter",
+        "lin_pose": "decided_to_answer",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "instructed_not_to_turn_and_to_take_negative",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "outside_entrance_approaching_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 12,
+      "shot_id": "V5_13",
+      "stage": "THREAT",
+      "state_before": {
+        "lin_location": "at_counter",
+        "lin_pose": "decided_to_answer",
+        "lin_right_hand": "empty",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "instructed_not_to_turn_and_to_take_negative",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "hidden_under_counter",
+        "intruder_location": "outside_entrance_approaching_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_right_hand": "empty",
+        "negative_strip": "hidden_under_counter"
+      },
+      "state_changes": {
+        "lin_pose": "half_crouch_at_counter",
+        "lin_right_hand": "negative_strip",
+        "negative_strip": "in_lin_right_hand"
+      },
+      "state_after": {
+        "lin_location": "at_counter",
+        "lin_pose": "half_crouch_at_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "instructed_not_to_turn_and_to_take_negative",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_approaching_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 13,
+      "shot_id": "V5_14",
+      "stage": "REVERSAL",
+      "state_before": {
+        "lin_location": "at_counter",
+        "lin_pose": "half_crouch_at_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "instructed_not_to_turn_and_to_take_negative",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_approaching_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "negative_strip": "in_lin_right_hand",
+        "desk_lamp": "on",
+        "phone_receiver": "at_lin_left_ear"
+      },
+      "state_changes": {
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone"
+      },
+      "state_after": {
+        "lin_location": "at_counter",
+        "lin_pose": "half_crouch_at_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_approaching_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 14,
+      "shot_id": "V5_15",
+      "stage": "REVERSAL",
+      "state_before": {
+        "lin_location": "at_counter",
+        "lin_pose": "half_crouch_at_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_approaching_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "intruder_location": "outside_entrance_approaching_handle",
+        "entrance_door": "closed"
+      },
+      "state_changes": {
+        "intruder_location": "outside_entrance_at_handle",
+        "lin_pose": "alert_at_counter"
+      },
+      "state_after": {
+        "lin_location": "at_counter",
+        "lin_pose": "alert_at_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_at_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 15,
+      "shot_id": "V5_16",
+      "stage": "REVERSAL",
+      "state_before": {
+        "lin_location": "at_counter",
+        "lin_pose": "alert_at_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "on",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_at_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "desk_lamp": "on",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear"
+      },
+      "state_changes": {
+        "desk_lamp": "off",
+        "lin_pose": "dropping_behind_counter"
+      },
+      "state_after": {
+        "lin_location": "at_counter",
+        "lin_pose": "dropping_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_at_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 16,
+      "shot_id": "V5_17",
+      "stage": "ESCAPE",
+      "state_before": {
+        "lin_location": "at_counter",
+        "lin_pose": "dropping_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_at_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "desk_lamp": "off",
+        "lin_pose": "dropping_behind_counter",
+        "negative_strip": "in_lin_right_hand"
+      },
+      "state_changes": {
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_location": "behind_counter"
+      },
+      "state_after": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_at_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 17,
+      "shot_id": "V5_18",
+      "stage": "ESCAPE",
+      "state_before": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_entrance_at_handle",
+        "entrance_door": "closed",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "intruder_location": "outside_entrance_at_handle",
+        "entrance_door": "closed"
+      },
+      "state_changes": {
+        "entrance_door": "latch_released",
+        "intruder_location": "outside_threshold"
+      },
+      "state_after": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_threshold",
+        "entrance_door": "latch_released",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 18,
+      "shot_id": "V5_19",
+      "stage": "ESCAPE",
+      "state_before": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "outside_threshold",
+        "entrance_door": "latch_released",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "entrance_door": "latch_released",
+        "umbrella": "folded_leaning_left_of_entrance",
+        "intruder_location": "outside_threshold"
+      },
+      "state_changes": {
+        "entrance_door": "partly_open",
+        "umbrella": "folded_on_floor_across_threshold",
+        "intruder_location": "boots_at_threshold"
+      },
+      "state_after": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "boots_at_threshold",
+        "entrance_door": "partly_open",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 19,
+      "shot_id": "V5_20",
+      "stage": "ESCAPE",
+      "state_before": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "phone_receiver_at_left_ear",
+        "lin_knowledge": "negative_appears_to_show_intruder_at_phone",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "at_lin_left_ear",
+        "phone_line": "connected_hiss",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "boots_at_threshold",
+        "entrance_door": "partly_open",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "phone_receiver": "at_lin_left_ear",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip"
+      },
+      "state_changes": {
+        "lin_left_hand": "empty",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "lin_knowledge": "decoy_active"
+      },
+      "state_after": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "boots_at_threshold",
+        "entrance_door": "partly_open",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 20,
+      "shot_id": "V5_21",
+      "stage": "CLIMAX",
+      "state_before": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "boots_at_threshold",
+        "entrance_door": "partly_open",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "intruder_location": "boots_at_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "umbrella": "folded_on_floor_across_threshold"
+      },
+      "state_changes": {
+        "intruder_location": "inside_near_entrance_facing_phone"
+      },
+      "state_after": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 21,
+      "shot_id": "V5_22",
+      "stage": "CLIMAX",
+      "state_before": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "closed",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_location": "behind_counter",
+        "lin_pose": "deep_crouch_behind_counter",
+        "lin_left_hand": "empty",
+        "lin_right_hand": "negative_strip",
+        "intruder_location": "inside_near_entrance_facing_phone"
+      },
+      "state_changes": {
+        "lin_location": "inside_rear_darkroom",
+        "rear_curtain": "settling",
+        "lin_pose": "rising_into_run"
+      },
+      "state_after": {
+        "lin_location": "inside_rear_darkroom",
+        "lin_pose": "rising_into_run",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 22,
+      "shot_id": "V5_23",
+      "stage": "CLIMAX",
+      "state_before": {
+        "lin_location": "inside_rear_darkroom",
+        "lin_pose": "rising_into_run",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_location": "inside_rear_darkroom",
+        "lin_pose": "rising_into_run",
+        "side_door": "closed"
+      },
+      "state_changes": {
+        "lin_location": "at_side_door_inside",
+        "lin_left_hand": "side_door_handle",
+        "lin_pose": "running"
+      },
+      "state_after": {
+        "lin_location": "at_side_door_inside",
+        "lin_pose": "running",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "side_door_handle",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "closed"
+      }
+    },
+    {
+      "order": 23,
+      "shot_id": "V5_24",
+      "stage": "CLIMAX",
+      "state_before": {
+        "lin_location": "at_side_door_inside",
+        "lin_pose": "running",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "side_door_handle",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "closed"
+      },
+      "requirements": {
+        "lin_location": "at_side_door_inside",
+        "lin_left_hand": "side_door_handle",
+        "umbrella": "folded_on_floor_across_threshold",
+        "negative_strip": "in_lin_right_hand"
+      },
+      "state_changes": {
+        "lin_location": "running_in_side_alley",
+        "lin_left_hand": "empty",
+        "side_door": "open_behind_lin",
+        "lin_pose": "running"
+      },
+      "state_after": {
+        "lin_location": "running_in_side_alley",
+        "lin_pose": "running",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "open_behind_lin"
+      }
+    },
+    {
+      "order": 24,
+      "shot_id": "V5_25",
+      "stage": "TWIST",
+      "state_before": {
+        "lin_location": "running_in_side_alley",
+        "lin_pose": "running",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "hanging_by_cord",
+        "phone_line": "connected_hiss_loud",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "open_behind_lin"
+      },
+      "requirements": {
+        "intruder_location": "inside_near_entrance_facing_phone",
+        "phone_receiver": "hanging_by_cord",
+        "umbrella": "folded_on_floor_across_threshold"
+      },
+      "state_changes": {
+        "phone_receiver": "at_intruder_hidden_head",
+        "phone_line": "playing_recorded_warning",
+        "intruder_location": "inside_near_entrance_on_phone"
+      },
+      "state_after": {
+        "lin_location": "running_in_side_alley",
+        "lin_pose": "running",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "at_intruder_hidden_head",
+        "phone_line": "playing_recorded_warning",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_on_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "open_behind_lin"
+      }
+    },
+    {
+      "order": 25,
+      "shot_id": "V5_26",
+      "stage": "TWIST",
+      "state_before": {
+        "lin_location": "running_in_side_alley",
+        "lin_pose": "running",
+        "lin_right_hand": "negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "decoy_active",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "at_intruder_hidden_head",
+        "phone_line": "playing_recorded_warning",
+        "desk_lamp": "off",
+        "negative_strip": "in_lin_right_hand",
+        "intruder_location": "inside_near_entrance_on_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "open_behind_lin"
+      },
+      "requirements": {
+        "lin_location": "running_in_side_alley",
+        "negative_strip": "in_lin_right_hand",
+        "phone_receiver": "at_intruder_hidden_head",
+        "phone_line": "playing_recorded_warning"
+      },
+      "state_changes": {
+        "lin_knowledge": "warning_was_a_recorded_loop",
+        "lin_right_hand": "closed_negative_strip",
+        "negative_strip": "closed_in_lin_right_fist",
+        "phone_line": "ringing_once_then_silent",
+        "lin_location": "escaping_beyond_alley_camera"
+      },
+      "state_after": {
+        "lin_location": "escaping_beyond_alley_camera",
+        "lin_pose": "running",
+        "lin_right_hand": "closed_negative_strip",
+        "lin_left_hand": "empty",
+        "lin_knowledge": "warning_was_a_recorded_loop",
+        "umbrella": "folded_on_floor_across_threshold",
+        "phone_receiver": "at_intruder_hidden_head",
+        "phone_line": "ringing_once_then_silent",
+        "desk_lamp": "off",
+        "negative_strip": "closed_in_lin_right_fist",
+        "intruder_location": "inside_near_entrance_on_phone",
+        "entrance_door": "partly_open",
+        "rear_curtain": "settling",
+        "side_door": "open_behind_lin"
+      }
+    }
+  ]
+}

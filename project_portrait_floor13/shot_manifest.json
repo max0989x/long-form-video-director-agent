@@ -1,0 +1,932 @@
+{
+  "version": 1,
+  "project_id": "H3D_FLOOR_13_PORTRAIT_V1",
+  "title": "不存在的十三层",
+  "fps": 24,
+  "total_frames": 1440,
+  "total_duration_seconds": 60.0,
+  "shots": [
+    {
+      "shot_id": "P01",
+      "stage": "HOOK",
+      "frames": 60,
+      "location": "rain_tower_exterior",
+      "shot_role": "storm_arrival",
+      "refs": [
+        "LIN_PORTRAIT",
+        "TOWER_LOBBY"
+      ],
+      "action": "Lin runs through hard rain toward the aging tower, protecting one red medicine case under her jacket; lightning reveals the elevator deep beyond the glass lobby.",
+      "camera": "28mm low vertical tracking, rain streaks lead upward to the tower",
+      "requires": {
+        "beat": "START"
+      },
+      "sets": {
+        "beat": "P01",
+        "lin_location": "tower_lobby"
+      },
+      "transition": {
+        "in": "blackout_reveal",
+        "out": "match_cut_on_shape",
+        "audio_out": "P_A01"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P02",
+      "stage": "HOOK",
+      "frames": 60,
+      "location": "rain_tower_exterior",
+      "shot_role": "mission_lock",
+      "refs": [
+        "LIN_PORTRAIT",
+        "TOWER_LOBBY"
+      ],
+      "action": "Inside the dark lobby Lin checks the intact case seal, hears one weak cough through her phone, then looks toward the waiting elevator.",
+      "camera": "65mm chest-level portrait, red case foreground and elevator high background",
+      "requires": {
+        "beat": "P01",
+        "lin_location": "tower_lobby",
+        "medicine_case": "closed_and_sealed"
+      },
+      "sets": {
+        "beat": "P02",
+        "emergency_call": "weak_audio_received"
+      },
+      "transition": {
+        "in": "match_cut_on_shape",
+        "out": "hard_cut_on_motion",
+        "audio_in": "P_A01",
+        "audio_out": "P_A02"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P03",
+      "stage": "HOOK",
+      "frames": 60,
+      "location": "rain_tower_exterior",
+      "shot_role": "elevator_invitation",
+      "refs": [
+        "LIN_PORTRAIT",
+        "TOWER_LOBBY"
+      ],
+      "action": "The elevator doors open by themselves; cold light draws a tall rectangle across the wet lobby floor and Lin steps to the threshold without releasing the case.",
+      "camera": "35mm centered symmetry, slow push through the vertical door frame",
+      "requires": {
+        "beat": "P02",
+        "elevator": "waiting_in_lobby"
+      },
+      "sets": {
+        "beat": "P03",
+        "elevator": "doors_open",
+        "lin_location": "elevator_threshold"
+      },
+      "transition": {
+        "in": "hard_cut_on_motion",
+        "out": "eyeline_cut",
+        "audio_in": "P_A02",
+        "audio_out": "P_A03"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P04",
+      "stage": "INCITING",
+      "frames": 60,
+      "location": "elevator_cab",
+      "shot_role": "ascent_begins",
+      "refs": [
+        "LIN_PORTRAIT",
+        "ELEVATOR_CAB"
+      ],
+      "action": "Lin enters, turns toward the doors and braces the red case against her right thigh as the doors close and the cabin begins rising.",
+      "camera": "32mm vertical full-body inside cabin, preserve mirror and door axis",
+      "requires": {
+        "beat": "P03",
+        "lin_location": "elevator_threshold",
+        "elevator": "doors_open"
+      },
+      "sets": {
+        "beat": "P04",
+        "lin_location": "inside_elevator",
+        "elevator": "ascending"
+      },
+      "transition": {
+        "in": "eyeline_cut",
+        "out": "foreground_wipe",
+        "audio_in": "P_A03",
+        "audio_out": "P_A04"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P05",
+      "stage": "INCITING",
+      "frames": 60,
+      "location": "elevator_cab",
+      "shot_role": "power_failure",
+      "refs": [
+        "LIN_PORTRAIT",
+        "ELEVATOR_CAB"
+      ],
+      "action": "The cabin jolts once and stops; white lights die, two cyan emergency strips ignite, and Lin steadies the case before it touches the floor.",
+      "camera": "40mm profile, one controlled jolt then locked frame",
+      "requires": {
+        "beat": "P04",
+        "elevator": "ascending",
+        "power": "storm_outage_flicker"
+      },
+      "sets": {
+        "beat": "P05",
+        "elevator": "stalled_between_floors",
+        "power": "emergency_cyan_only"
+      },
+      "transition": {
+        "in": "foreground_wipe",
+        "out": "sound_bridge_cut",
+        "audio_in": "P_A04",
+        "audio_out": "P_A05"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P06",
+      "stage": "INCITING",
+      "frames": 60,
+      "location": "elevator_cab",
+      "shot_role": "thirteen_clicks",
+      "refs": [
+        "LIN_PORTRAIT",
+        "ELEVATOR_CAB"
+      ],
+      "action": "Thirteen distinct relay clicks climb from below the floor to above the ceiling; Lin follows the sound upward with her eyes while the mirror reflection remains half a beat late.",
+      "camera": "70mm close portrait with tall mirror strip, no visible display",
+      "requires": {
+        "beat": "P05",
+        "elevator": "stalled_between_floors"
+      },
+      "sets": {
+        "beat": "P06",
+        "spectral_guide": "reflection_delay"
+      },
+      "transition": {
+        "in": "sound_bridge_cut",
+        "out": "blackout_reveal",
+        "audio_in": "P_A05",
+        "audio_out": "P_A06"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P07",
+      "stage": "INCITING",
+      "frames": 60,
+      "location": "elevator_cab",
+      "shot_role": "guide_appears",
+      "refs": [
+        "MING_PORTRAIT",
+        "ELEVATOR_CAB"
+      ],
+      "action": "In the mirror only, Ming appears behind Lin holding one red toy airplane; when Lin turns the real cabin is empty, but the mirror boy points toward the doors.",
+      "camera": "55mm mirror composition, rack focus reflection to empty cabin",
+      "requires": {
+        "beat": "P06",
+        "spectral_guide": "reflection_delay",
+        "toy_plane": "beside_real_boy"
+      },
+      "sets": {
+        "beat": "P07",
+        "spectral_guide": "visible_in_mirror_with_plane"
+      },
+      "transition": {
+        "in": "blackout_reveal",
+        "out": "match_cut_on_shape",
+        "audio_in": "P_A06",
+        "audio_out": "P_A07"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P08",
+      "stage": "INCITING",
+      "frames": 60,
+      "location": "elevator_cab",
+      "shot_role": "impossible_opening",
+      "refs": [
+        "LIN_PORTRAIT",
+        "ELEVATOR_CAB"
+      ],
+      "action": "The doors peel open onto an impossibly long wet corridor; Lin keeps one foot inside, lifts the red case, and sees a small blue-pajama silhouette waiting far away.",
+      "camera": "24mm from cabin, elevator frame forms a tall portal",
+      "requires": {
+        "beat": "P07",
+        "elevator": "stalled_between_floors",
+        "spectral_guide": "visible_in_mirror_with_plane"
+      },
+      "sets": {
+        "beat": "P08",
+        "elevator": "open_to_impossible_corridor",
+        "lin_location": "corridor_threshold"
+      },
+      "transition": {
+        "in": "match_cut_on_shape",
+        "out": "hard_cut_on_motion",
+        "audio_in": "P_A07",
+        "audio_out": "P_A08"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P09",
+      "stage": "DEVELOPMENT",
+      "frames": 60,
+      "location": "impossible_corridor",
+      "shot_role": "choice_to_follow",
+      "refs": [
+        "LIN_MING_DUO",
+        "SPECTRAL_CORRIDOR"
+      ],
+      "action": "Ming's spectral silhouette rolls the red toy airplane toward Lin, then retreats; the plane stops at her boot and points nose-first down the corridor.",
+      "camera": "50mm floor-level eyeline, long vertical vanishing point",
+      "requires": {
+        "beat": "P08",
+        "lin_location": "corridor_threshold",
+        "spectral_guide": "visible_in_mirror_with_plane"
+      },
+      "sets": {
+        "beat": "P09",
+        "spectral_guide": "in_corridor",
+        "toy_plane": "spectral_plane_at_lin_boot"
+      },
+      "transition": {
+        "in": "hard_cut_on_motion",
+        "out": "eyeline_cut",
+        "audio_in": "P_A08",
+        "audio_out": "P_A09"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P10",
+      "stage": "DEVELOPMENT",
+      "frames": 60,
+      "location": "impossible_corridor",
+      "shot_role": "corridor_chase",
+      "refs": [
+        "LIN_PORTRAIT",
+        "SPECTRAL_CORRIDOR"
+      ],
+      "action": "Lin follows at a fast controlled walk, red case fixed in her right hand; ceiling lamps extinguish behind her while the boy remains three doorways ahead.",
+      "camera": "35mm backward tracking, vertical lamps compress overhead",
+      "requires": {
+        "beat": "P09",
+        "lin_location": "corridor_threshold",
+        "spectral_guide": "in_corridor"
+      },
+      "sets": {
+        "beat": "P10",
+        "lin_location": "mid_corridor"
+      },
+      "transition": {
+        "in": "eyeline_cut",
+        "out": "foreground_wipe",
+        "audio_in": "P_A09",
+        "audio_out": "P_A10"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P11",
+      "stage": "DEVELOPMENT",
+      "frames": 60,
+      "location": "impossible_corridor",
+      "shot_role": "plane_signal",
+      "refs": [
+        "MING_PORTRAIT",
+        "SPECTRAL_CORRIDOR"
+      ],
+      "action": "The spectral boy kneels, spins one wheel of the red airplane, and sends it under a closed apartment door; he presses one palm to the wood as a faint wheeze answers inside.",
+      "camera": "65mm child-height medium, door fills upper vertical frame",
+      "requires": {
+        "beat": "P10",
+        "toy_plane": "spectral_plane_at_lin_boot"
+      },
+      "sets": {
+        "beat": "P11",
+        "toy_plane": "under_door_1204",
+        "spectral_guide": "at_door_1204"
+      },
+      "transition": {
+        "in": "foreground_wipe",
+        "out": "sound_bridge_cut",
+        "audio_in": "P_A10",
+        "audio_out": "P_A11"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P12",
+      "stage": "REVERSAL",
+      "frames": 60,
+      "location": "impossible_corridor",
+      "shot_role": "real_breath_detected",
+      "refs": [
+        "LIN_PORTRAIT",
+        "SPECTRAL_CORRIDOR"
+      ],
+      "action": "Lin reaches the door, kneels, and hears a real child's strained breath through the lower gap; she sets the red case upright without opening it.",
+      "camera": "85mm tight profile, ear and door gap aligned vertically",
+      "requires": {
+        "beat": "P11",
+        "lin_location": "mid_corridor",
+        "medicine_case": "closed_and_sealed"
+      },
+      "sets": {
+        "beat": "P12",
+        "lin_location": "door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "transition": {
+        "in": "sound_bridge_cut",
+        "out": "blackout_reveal",
+        "audio_in": "P_A11",
+        "audio_out": "P_A12"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P13",
+      "stage": "REVERSAL",
+      "frames": 60,
+      "location": "impossible_corridor",
+      "shot_role": "door_yields",
+      "refs": [
+        "LIN_MING_DUO",
+        "SPECTRAL_CORRIDOR"
+      ],
+      "action": "The spectral boy places his hand over Lin's on the handle; a lightning pulse crosses the corridor and the previously unlatched door swings inward while his hand becomes transparent.",
+      "camera": "50mm hand-to-face tilt, one motivated lightning exposure change",
+      "requires": {
+        "beat": "P12",
+        "door_1204": "unlatched_but_closed",
+        "spectral_guide": "at_door_1204"
+      },
+      "sets": {
+        "beat": "P13",
+        "door_1204": "open",
+        "spectral_guide": "fading_at_threshold"
+      },
+      "transition": {
+        "in": "blackout_reveal",
+        "out": "match_cut_on_shape",
+        "audio_in": "P_A12",
+        "audio_out": "P_A13"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P14",
+      "stage": "REVERSAL",
+      "frames": 60,
+      "location": "apartment_1204",
+      "shot_role": "double_reveal",
+      "refs": [
+        "LIN_MING_DUO",
+        "APARTMENT_DAWN"
+      ],
+      "action": "Inside, the real Ming lies beside the sofa in the same blue pajamas; the spectral guide stands over him for one second, then dissolves into rainlike light.",
+      "camera": "32mm doorway reveal, Lin foreground and both Ming states aligned",
+      "requires": {
+        "beat": "P13",
+        "door_1204": "open",
+        "boy_condition": "acute_breathing_distress"
+      },
+      "sets": {
+        "beat": "P14",
+        "lin_location": "inside_apartment",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible"
+      },
+      "transition": {
+        "in": "match_cut_on_shape",
+        "out": "hard_cut_on_motion",
+        "audio_in": "P_A13",
+        "audio_out": "P_A14"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P15",
+      "stage": "REVERSAL",
+      "frames": 60,
+      "location": "apartment_1204",
+      "shot_role": "case_open",
+      "refs": [
+        "LIN_PORTRAIT",
+        "APARTMENT_DAWN"
+      ],
+      "action": "Lin places the red case flat, breaks only its tamper seal, opens both latches in order, and finds one silver rescue inhaler secured in foam.",
+      "camera": "70mm overhead insert, hands and latch order fully visible",
+      "requires": {
+        "beat": "P14",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case"
+      },
+      "sets": {
+        "beat": "P15",
+        "medicine_case": "open",
+        "silver_inhaler": "visible_in_foam"
+      },
+      "transition": {
+        "in": "hard_cut_on_motion",
+        "out": "eyeline_cut",
+        "audio_in": "P_A14",
+        "audio_out": "P_A15"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P16",
+      "stage": "CLIMAX",
+      "frames": 60,
+      "location": "apartment_1204",
+      "shot_role": "inhaler_prepared",
+      "refs": [
+        "LIN_MING_DUO",
+        "APARTMENT_DAWN"
+      ],
+      "action": "Lin removes the single inhaler with her left hand, supports Ming upright with her right forearm, checks his airway, and brings the spacer gently into position.",
+      "camera": "55mm safe medical two-shot, no glamorized panic",
+      "requires": {
+        "beat": "P15",
+        "medicine_case": "open",
+        "silver_inhaler": "visible_in_foam"
+      },
+      "sets": {
+        "beat": "P16",
+        "silver_inhaler": "in_lin_left_hand",
+        "boy_condition": "supported_for_inhaler"
+      },
+      "transition": {
+        "in": "eyeline_cut",
+        "out": "foreground_wipe",
+        "audio_in": "P_A15",
+        "audio_out": "P_A16"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P17",
+      "stage": "CLIMAX",
+      "frames": 60,
+      "location": "apartment_1204",
+      "shot_role": "medicine_delivered",
+      "refs": [
+        "LIN_MING_DUO",
+        "APARTMENT_DAWN"
+      ],
+      "action": "Lin administers one measured inhaler dose through the spacer and waits; Ming's chest rises slowly while her right hand remains steady behind his shoulders.",
+      "camera": "85mm profile close-up, one complete medically plausible action",
+      "requires": {
+        "beat": "P16",
+        "silver_inhaler": "in_lin_left_hand",
+        "boy_condition": "supported_for_inhaler"
+      },
+      "sets": {
+        "beat": "P17",
+        "silver_inhaler": "one_dose_delivered",
+        "boy_condition": "breath_beginning_to_return"
+      },
+      "transition": {
+        "in": "foreground_wipe",
+        "out": "sound_bridge_cut",
+        "audio_in": "P_A16",
+        "audio_out": "P_A17"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P18",
+      "stage": "CLIMAX",
+      "frames": 60,
+      "location": "apartment_1204",
+      "shot_role": "breath_returns",
+      "refs": [
+        "LIN_MING_DUO",
+        "APARTMENT_DAWN"
+      ],
+      "action": "Ming completes one deeper breath, opens his eyes, and grips Lin's jacket sleeve; Lin relaxes only after seeing his breathing stabilize.",
+      "camera": "70mm intimate vertical two-shot, restrained emotional release",
+      "requires": {
+        "beat": "P17",
+        "boy_condition": "breath_beginning_to_return"
+      },
+      "sets": {
+        "beat": "P18",
+        "boy_condition": "awake_and_stable"
+      },
+      "transition": {
+        "in": "sound_bridge_cut",
+        "out": "blackout_reveal",
+        "audio_in": "P_A17",
+        "audio_out": "P_A18"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P19",
+      "stage": "CLIMAX",
+      "frames": 60,
+      "location": "apartment_1204",
+      "shot_role": "signal_restored",
+      "refs": [
+        "LIN_PORTRAIT",
+        "APARTMENT_DAWN"
+      ],
+      "action": "The apartment emergency lamp turns warm and Lin's phone reconnects; she speaks the location into the call while keeping Ming supported and the open case within reach.",
+      "camera": "50mm medium, warm lamp grows above cool window rain",
+      "requires": {
+        "beat": "P18",
+        "boy_condition": "awake_and_stable",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "sets": {
+        "beat": "P19",
+        "emergency_call": "rescue_team_dispatched",
+        "power": "apartment_emergency_warm"
+      },
+      "transition": {
+        "in": "blackout_reveal",
+        "out": "match_cut_on_shape",
+        "audio_in": "P_A18",
+        "audio_out": "P_A19"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P20",
+      "stage": "PAYOFF",
+      "frames": 60,
+      "location": "apartment_1204",
+      "shot_role": "plane_identity",
+      "refs": [
+        "MING_PORTRAIT",
+        "APARTMENT_DAWN"
+      ],
+      "action": "Ming points weakly toward the red toy airplane beside him; its wet wheels match the spectral plane, and one tiny corridor puddle remains beneath it.",
+      "camera": "90mm prop-and-face insert, rack focus plane to Ming",
+      "requires": {
+        "beat": "P19",
+        "toy_plane": "under_door_1204",
+        "boy_condition": "awake_and_stable"
+      },
+      "sets": {
+        "beat": "P20",
+        "toy_plane": "beside_awake_ming_with_wet_wheels"
+      },
+      "transition": {
+        "in": "match_cut_on_shape",
+        "out": "hard_cut_on_motion",
+        "audio_in": "P_A19",
+        "audio_out": "P_A20"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P21",
+      "stage": "PAYOFF",
+      "frames": 60,
+      "location": "apartment_1204",
+      "shot_role": "normal_floor_return",
+      "refs": [
+        "LIN_PORTRAIT",
+        "APARTMENT_DAWN"
+      ],
+      "action": "Through the open apartment door the impossible corridor shortens into an ordinary landing; the elevator stands open at the correct floor as distant rescue footsteps approach.",
+      "camera": "35mm over Lin's shoulder, corridor perspective visibly normalizes",
+      "requires": {
+        "beat": "P20",
+        "spectral_guide": "dissolved",
+        "emergency_call": "rescue_team_dispatched"
+      },
+      "sets": {
+        "beat": "P21",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light"
+      },
+      "transition": {
+        "in": "hard_cut_on_motion",
+        "out": "eyeline_cut",
+        "audio_in": "P_A20",
+        "audio_out": "P_A21"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P22",
+      "stage": "PAYOFF",
+      "frames": 60,
+      "location": "rain_tower_exterior",
+      "shot_role": "rescue_handoff",
+      "refs": [
+        "LIN_PORTRAIT",
+        "TOWER_LOBBY"
+      ],
+      "action": "Red rescue light washes the rainy tower entrance as responders move upward out of frame; Lin closes the medicine case and walks toward the lobby doors alone.",
+      "camera": "40mm lobby-wide vertical, responders only as cropped silhouettes",
+      "requires": {
+        "beat": "P21",
+        "medicine_case": "open",
+        "boy_condition": "awake_and_stable"
+      },
+      "sets": {
+        "beat": "P22",
+        "medicine_case": "closed_after_use",
+        "lin_location": "dawn_lobby"
+      },
+      "transition": {
+        "in": "eyeline_cut",
+        "out": "foreground_wipe",
+        "audio_in": "P_A21",
+        "audio_out": "P_A22"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P23",
+      "stage": "PAYOFF",
+      "frames": 60,
+      "location": "dawn_lobby",
+      "shot_role": "quiet_exit",
+      "refs": [
+        "LIN_PORTRAIT",
+        "TOWER_LOBBY"
+      ],
+      "action": "At first blue dawn Lin pauses beside the now-normal elevator, hears one toy wheel turn inside her closed red case, and looks down without opening it.",
+      "camera": "65mm portrait with elevator rising behind, slow five-percent pull",
+      "requires": {
+        "beat": "P22",
+        "lin_location": "dawn_lobby",
+        "medicine_case": "closed_after_use"
+      },
+      "sets": {
+        "beat": "P23",
+        "toy_plane": "sound_inside_closed_case"
+      },
+      "transition": {
+        "in": "foreground_wipe",
+        "out": "sound_bridge_cut",
+        "audio_in": "P_A22",
+        "audio_out": "P_A23"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    },
+    {
+      "shot_id": "P24",
+      "stage": "PAYOFF",
+      "frames": 60,
+      "location": "dawn_lobby",
+      "shot_role": "supernatural_tag",
+      "refs": [
+        "LIN_PORTRAIT",
+        "TOWER_LOBBY"
+      ],
+      "action": "Outside under clearing rain, Lin finds a tiny red airplane charm newly attached to the case zipper; it flashes once as the tower's top light goes dark, then cut to black.",
+      "camera": "85mm charm insert rising to Lin and tower, one pulse only",
+      "requires": {
+        "beat": "P23",
+        "toy_plane": "sound_inside_closed_case",
+        "lin_right_hand": "red_medicine_case"
+      },
+      "sets": {
+        "beat": "P24",
+        "toy_plane": "red_charm_on_case",
+        "lin_location": "outside_at_dawn"
+      },
+      "transition": {
+        "in": "sound_bridge_cut",
+        "out": "blackout_reveal",
+        "audio_in": "P_A23",
+        "audio_out": "P_A24"
+      },
+      "pass": [
+        "single clear action",
+        "identity and prop state match",
+        "vertical composition remains readable"
+      ],
+      "fail": [
+        "extra people",
+        "teleporting case or plane",
+        "unsafe anatomy or object contact"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "assets": {
+    "NONO_PORTRAIT": {
+      "type": "character",
+      "file": "p20_nono_anchor.png",
+      "role": "immutable Nono design, wardrobe and proportions",
+      "canonical_prompt": "the same ten-year-old Nono with black twin braids, saffron hooded rain cape, indigo shorts, red boots and round canvas seed pouch",
+      "lookdev_prompt": "One Nono full-body three-quarter paper-craft portrait, saffron cape and red boots, both hands visible, neutral handmade-paper backdrop, locked 70mm vertical camera"
+    },
+    "FOX_PORTRAIT": {
+      "type": "character",
+      "file": "p20_fox_anchor.png",
+      "role": "immutable origami fox shape, scale and palette",
+      "canonical_prompt": "the same small white origami fox, knee-high to Nono, vermilion ear tips, one indigo brushstroke tail and two ink-dot eyes",
+      "lookdev_prompt": "One small white origami fox centered on handmade paper, vermilion ears and indigo tail, folds once and holds shape, locked vertical product portrait"
+    },
+    "NONO_FOX_DUO": {
+      "type": "character",
+      "file": "p20_nono_fox_duo_anchor.png",
+      "role": "immutable Nono and fox scale and interaction",
+      "canonical_prompt": "the same Nono crouched beside the same knee-high origami fox, saffron cape, red boots, white folded fox with vermilion ears",
+      "lookdev_prompt": "Nono crouches beside the origami fox on wet paper pavement, correct scale, both face upward, locked vertical two-shot"
+    },
+    "FLOODED_ALLEY": {
+      "type": "scene",
+      "file": "p20_alley_anchor.png",
+      "role": "flooded alley vertical geography",
+      "canonical_prompt": "the same narrow watercolor alley with blue paper puddles, red drainpipe climbing frame-right, stacked windows above and no readable signs",
+      "lookdev_prompt": "Empty narrow flooded paper-craft alley in 9:16, red drainpipe climbs to high balconies, indigo rain falls, slow 28mm upward tilt"
+    },
+    "BALCONY_BRIDGE": {
+      "type": "scene",
+      "file": "p20_balcony_anchor.png",
+      "role": "stacked balconies and laundry bridge geography",
+      "canonical_prompt": "the same stacked balconies joined by one sagging laundry line bridge, red drainpipe frame-right, paper awnings and deep vertical drop below",
+      "lookdev_prompt": "Empty stacked paper balconies and wet laundry bridge, vertical drop visible, cloth strips move gently, fixed architecture"
+    },
+    "CLOCK_ROOF": {
+      "type": "scene",
+      "file": "p20_clock_roof_anchor.png",
+      "role": "clock roof and wind vane geography",
+      "canonical_prompt": "the same steep blue-paper clock roof with round brass bell, long wind vane and gutter leading upward toward the garden tower",
+      "lookdev_prompt": "Empty steep watercolor clock roof in vertical composition, brass bell and wind vane high in frame, slow controlled tilt, no characters"
+    },
+    "ROOFTOP_GARDEN": {
+      "type": "scene",
+      "file": "p20_garden_anchor.png",
+      "role": "dormant rooftop garden and skyline payoff",
+      "canonical_prompt": "the same circular rooftop garden of folded dry planters, central empty soil bowl, bamboo water wheel and layered city skyline below",
+      "lookdev_prompt": "Empty dormant paper-craft rooftop garden under indigo storm, dry folded plants and central soil bowl, locked 28mm vertical wide"
+    }
+  }
+}

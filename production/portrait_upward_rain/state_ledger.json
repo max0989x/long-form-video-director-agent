@@ -1,0 +1,1026 @@
+{
+  "project_id": "H3D_UPWARD_RAIN_PORTRAIT_V1",
+  "shots": [
+    {
+      "order": 0,
+      "shot_id": "W01",
+      "stage": "HOOK",
+      "state_before": {
+        "beat": "START",
+        "nono_location": "flooded_alley",
+        "nono_right_hand": "empty",
+        "seed": "glowing_in_gutter",
+        "seed_pouch": "closed_and_empty",
+        "fox": "flat_folded_scrap",
+        "rain": "falling_downward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_indigo"
+      },
+      "requirements": {
+        "beat": "START"
+      },
+      "state_changes": {
+        "beat": "W01",
+        "nono_location": "alley_seed_puddle"
+      },
+      "state_after": {
+        "beat": "W01",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "empty",
+        "seed": "glowing_in_gutter",
+        "seed_pouch": "closed_and_empty",
+        "fox": "flat_folded_scrap",
+        "rain": "falling_downward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_indigo"
+      }
+    },
+    {
+      "order": 1,
+      "shot_id": "W02",
+      "stage": "HOOK",
+      "state_before": {
+        "beat": "W01",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "empty",
+        "seed": "glowing_in_gutter",
+        "seed_pouch": "closed_and_empty",
+        "fox": "flat_folded_scrap",
+        "rain": "falling_downward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_indigo"
+      },
+      "requirements": {
+        "beat": "W01",
+        "seed": "glowing_in_gutter"
+      },
+      "state_changes": {
+        "beat": "W02",
+        "seed": "in_nono_right_palm",
+        "nono_right_hand": "glowing_seed"
+      },
+      "state_after": {
+        "beat": "W02",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "glowing_seed",
+        "seed": "in_nono_right_palm",
+        "seed_pouch": "closed_and_empty",
+        "fox": "flat_folded_scrap",
+        "rain": "falling_downward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_indigo"
+      }
+    },
+    {
+      "order": 2,
+      "shot_id": "W03",
+      "stage": "HOOK",
+      "state_before": {
+        "beat": "W02",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "glowing_seed",
+        "seed": "in_nono_right_palm",
+        "seed_pouch": "closed_and_empty",
+        "fox": "flat_folded_scrap",
+        "rain": "falling_downward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_indigo"
+      },
+      "requirements": {
+        "beat": "W02",
+        "rain": "falling_downward",
+        "seed": "in_nono_right_palm"
+      },
+      "state_changes": {
+        "beat": "W03",
+        "rain": "flowing_upward",
+        "sky": "storm_opening_above"
+      },
+      "state_after": {
+        "beat": "W03",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "glowing_seed",
+        "seed": "in_nono_right_palm",
+        "seed_pouch": "closed_and_empty",
+        "fox": "flat_folded_scrap",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 3,
+      "shot_id": "W04",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "W03",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "glowing_seed",
+        "seed": "in_nono_right_palm",
+        "seed_pouch": "closed_and_empty",
+        "fox": "flat_folded_scrap",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W03",
+        "fox": "flat_folded_scrap",
+        "rain": "flowing_upward"
+      },
+      "state_changes": {
+        "beat": "W04",
+        "fox": "awake_origami_fox"
+      },
+      "state_after": {
+        "beat": "W04",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "glowing_seed",
+        "seed": "in_nono_right_palm",
+        "seed_pouch": "closed_and_empty",
+        "fox": "awake_origami_fox",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 4,
+      "shot_id": "W05",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "W04",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "glowing_seed",
+        "seed": "in_nono_right_palm",
+        "seed_pouch": "closed_and_empty",
+        "fox": "awake_origami_fox",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W04",
+        "fox": "awake_origami_fox",
+        "seed": "in_nono_right_palm"
+      },
+      "state_changes": {
+        "beat": "W05",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "nono_right_hand": "empty"
+      },
+      "state_after": {
+        "beat": "W05",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "awake_origami_fox",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 5,
+      "shot_id": "W06",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "W05",
+        "nono_location": "alley_seed_puddle",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "awake_origami_fox",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W05",
+        "seed_pouch": "closed_with_seed"
+      },
+      "state_changes": {
+        "beat": "W06",
+        "nono_location": "lower_balconies",
+        "fox": "guiding_one_level_above"
+      },
+      "state_after": {
+        "beat": "W06",
+        "nono_location": "lower_balconies",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "guiding_one_level_above",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 6,
+      "shot_id": "W07",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "W06",
+        "nono_location": "lower_balconies",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "guiding_one_level_above",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W06",
+        "nono_location": "lower_balconies",
+        "nono_right_hand": "empty"
+      },
+      "state_changes": {
+        "beat": "W07",
+        "nono_location": "middle_balconies"
+      },
+      "state_after": {
+        "beat": "W07",
+        "nono_location": "middle_balconies",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "guiding_one_level_above",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 7,
+      "shot_id": "W08",
+      "stage": "DEVELOPMENT",
+      "state_before": {
+        "beat": "W07",
+        "nono_location": "middle_balconies",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "guiding_one_level_above",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W07",
+        "fox": "guiding_one_level_above"
+      },
+      "state_changes": {
+        "beat": "W08",
+        "fox": "caught_by_tail_clothespin"
+      },
+      "state_after": {
+        "beat": "W08",
+        "nono_location": "middle_balconies",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "caught_by_tail_clothespin",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 8,
+      "shot_id": "W09",
+      "stage": "DEVELOPMENT",
+      "state_before": {
+        "beat": "W08",
+        "nono_location": "middle_balconies",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "caught_by_tail_clothespin",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W08",
+        "fox": "caught_by_tail_clothespin",
+        "nono_location": "middle_balconies"
+      },
+      "state_changes": {
+        "beat": "W09",
+        "fox": "safe_in_nono_right_arm"
+      },
+      "state_after": {
+        "beat": "W09",
+        "nono_location": "middle_balconies",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "safe_in_nono_right_arm",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 9,
+      "shot_id": "W10",
+      "stage": "DEVELOPMENT",
+      "state_before": {
+        "beat": "W09",
+        "nono_location": "middle_balconies",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "safe_in_nono_right_arm",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W09",
+        "fox": "safe_in_nono_right_arm"
+      },
+      "state_changes": {
+        "beat": "W10",
+        "fox": "following_on_bridge",
+        "nono_location": "laundry_bridge_start"
+      },
+      "state_after": {
+        "beat": "W10",
+        "nono_location": "laundry_bridge_start",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "following_on_bridge",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 10,
+      "shot_id": "W11",
+      "stage": "DEVELOPMENT",
+      "state_before": {
+        "beat": "W10",
+        "nono_location": "laundry_bridge_start",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "following_on_bridge",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "intact_but_wet",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W10",
+        "laundry_bridge": "intact_but_wet",
+        "seed_pouch": "closed_with_seed"
+      },
+      "state_changes": {
+        "beat": "W11",
+        "laundry_bridge": "rear_knot_torn",
+        "nono_location": "tilted_bridge_center"
+      },
+      "state_after": {
+        "beat": "W11",
+        "nono_location": "tilted_bridge_center",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "following_on_bridge",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "rear_knot_torn",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 11,
+      "shot_id": "W12",
+      "stage": "REVERSAL",
+      "state_before": {
+        "beat": "W11",
+        "nono_location": "tilted_bridge_center",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "closed_with_seed",
+        "fox": "following_on_bridge",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "rear_knot_torn",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W11",
+        "fox": "following_on_bridge",
+        "laundry_bridge": "rear_knot_torn"
+      },
+      "state_changes": {
+        "beat": "W12",
+        "fox": "origami_glider",
+        "seed_pouch": "supported_by_fox_glider"
+      },
+      "state_after": {
+        "beat": "W12",
+        "nono_location": "tilted_bridge_center",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "supported_by_fox_glider",
+        "fox": "origami_glider",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "rear_knot_torn",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 12,
+      "shot_id": "W13",
+      "stage": "REVERSAL",
+      "state_before": {
+        "beat": "W12",
+        "nono_location": "tilted_bridge_center",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "supported_by_fox_glider",
+        "fox": "origami_glider",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "rear_knot_torn",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W12",
+        "nono_location": "tilted_bridge_center",
+        "fox": "origami_glider"
+      },
+      "state_changes": {
+        "beat": "W13",
+        "nono_location": "clock_roof_gutter",
+        "laundry_bridge": "hanging_from_front_rope"
+      },
+      "state_after": {
+        "beat": "W13",
+        "nono_location": "clock_roof_gutter",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "supported_by_fox_glider",
+        "fox": "origami_glider",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 13,
+      "shot_id": "W14",
+      "stage": "REVERSAL",
+      "state_before": {
+        "beat": "W13",
+        "nono_location": "clock_roof_gutter",
+        "nono_right_hand": "empty",
+        "seed": "inside_seed_pouch",
+        "seed_pouch": "supported_by_fox_glider",
+        "fox": "origami_glider",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W13",
+        "seed_pouch": "supported_by_fox_glider",
+        "seed": "inside_seed_pouch"
+      },
+      "state_changes": {
+        "beat": "W14",
+        "seed": "airborne_above_clock_roof",
+        "seed_pouch": "open_and_empty"
+      },
+      "state_after": {
+        "beat": "W14",
+        "nono_location": "clock_roof_gutter",
+        "nono_right_hand": "empty",
+        "seed": "airborne_above_clock_roof",
+        "seed_pouch": "open_and_empty",
+        "fox": "origami_glider",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 14,
+      "shot_id": "W15",
+      "stage": "REVERSAL",
+      "state_before": {
+        "beat": "W14",
+        "nono_location": "clock_roof_gutter",
+        "nono_right_hand": "empty",
+        "seed": "airborne_above_clock_roof",
+        "seed_pouch": "open_and_empty",
+        "fox": "origami_glider",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W14",
+        "seed": "airborne_above_clock_roof",
+        "fox": "origami_glider"
+      },
+      "state_changes": {
+        "beat": "W15",
+        "fox": "fox_form_on_wind_vane",
+        "seed": "redirected_toward_nono"
+      },
+      "state_after": {
+        "beat": "W15",
+        "nono_location": "clock_roof_gutter",
+        "nono_right_hand": "empty",
+        "seed": "redirected_toward_nono",
+        "seed_pouch": "open_and_empty",
+        "fox": "fox_form_on_wind_vane",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 15,
+      "shot_id": "W16",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "W15",
+        "nono_location": "clock_roof_gutter",
+        "nono_right_hand": "empty",
+        "seed": "redirected_toward_nono",
+        "seed_pouch": "open_and_empty",
+        "fox": "fox_form_on_wind_vane",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W15",
+        "seed": "redirected_toward_nono",
+        "nono_location": "clock_roof_gutter"
+      },
+      "state_changes": {
+        "beat": "W16",
+        "seed": "secured_in_both_hands",
+        "nono_location": "clock_roof_edge_safe"
+      },
+      "state_after": {
+        "beat": "W16",
+        "nono_location": "clock_roof_edge_safe",
+        "nono_right_hand": "empty",
+        "seed": "secured_in_both_hands",
+        "seed_pouch": "open_and_empty",
+        "fox": "fox_form_on_wind_vane",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 16,
+      "shot_id": "W17",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "W16",
+        "nono_location": "clock_roof_edge_safe",
+        "nono_right_hand": "empty",
+        "seed": "secured_in_both_hands",
+        "seed_pouch": "open_and_empty",
+        "fox": "fox_form_on_wind_vane",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "silent",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W16",
+        "clock_bell": "silent",
+        "fox": "fox_form_on_wind_vane"
+      },
+      "state_changes": {
+        "beat": "W17",
+        "clock_bell": "rung_once",
+        "fox": "on_bell_rope"
+      },
+      "state_after": {
+        "beat": "W17",
+        "nono_location": "clock_roof_edge_safe",
+        "nono_right_hand": "empty",
+        "seed": "secured_in_both_hands",
+        "seed_pouch": "open_and_empty",
+        "fox": "on_bell_rope",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 17,
+      "shot_id": "W18",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "W17",
+        "nono_location": "clock_roof_edge_safe",
+        "nono_right_hand": "empty",
+        "seed": "secured_in_both_hands",
+        "seed_pouch": "open_and_empty",
+        "fox": "on_bell_rope",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W17",
+        "seed": "secured_in_both_hands",
+        "clock_bell": "rung_once"
+      },
+      "state_changes": {
+        "beat": "W18",
+        "nono_location": "garden_tower_lip"
+      },
+      "state_after": {
+        "beat": "W18",
+        "nono_location": "garden_tower_lip",
+        "nono_right_hand": "empty",
+        "seed": "secured_in_both_hands",
+        "seed_pouch": "open_and_empty",
+        "fox": "on_bell_rope",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 18,
+      "shot_id": "W19",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "W18",
+        "nono_location": "garden_tower_lip",
+        "nono_right_hand": "empty",
+        "seed": "secured_in_both_hands",
+        "seed_pouch": "open_and_empty",
+        "fox": "on_bell_rope",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W18",
+        "nono_location": "garden_tower_lip",
+        "garden": "dry_and_dormant"
+      },
+      "state_changes": {
+        "beat": "W19",
+        "nono_location": "rooftop_garden_center"
+      },
+      "state_after": {
+        "beat": "W19",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "secured_in_both_hands",
+        "seed_pouch": "open_and_empty",
+        "fox": "on_bell_rope",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 19,
+      "shot_id": "W20",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "W19",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "secured_in_both_hands",
+        "seed_pouch": "open_and_empty",
+        "fox": "on_bell_rope",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W19",
+        "seed": "secured_in_both_hands",
+        "garden": "dry_and_dormant"
+      },
+      "state_changes": {
+        "beat": "W20",
+        "seed": "planted_in_center_bowl",
+        "fox": "curled_as_windbreak"
+      },
+      "state_after": {
+        "beat": "W20",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "planted_in_center_bowl",
+        "seed_pouch": "open_and_empty",
+        "fox": "curled_as_windbreak",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 20,
+      "shot_id": "W21",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "W20",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "planted_in_center_bowl",
+        "seed_pouch": "open_and_empty",
+        "fox": "curled_as_windbreak",
+        "rain": "flowing_upward",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W20",
+        "seed": "planted_in_center_bowl",
+        "rain": "flowing_upward"
+      },
+      "state_changes": {
+        "beat": "W21",
+        "rain": "falling_gently_on_garden",
+        "seed": "germinating"
+      },
+      "state_after": {
+        "beat": "W21",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "germinating",
+        "seed_pouch": "open_and_empty",
+        "fox": "curled_as_windbreak",
+        "rain": "falling_gently_on_garden",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 21,
+      "shot_id": "W22",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "W21",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "germinating",
+        "seed_pouch": "open_and_empty",
+        "fox": "curled_as_windbreak",
+        "rain": "falling_gently_on_garden",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "dry_and_dormant",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W21",
+        "seed": "germinating",
+        "garden": "dry_and_dormant"
+      },
+      "state_changes": {
+        "beat": "W22",
+        "garden": "fully_bloomed",
+        "seed": "luminous_tree"
+      },
+      "state_after": {
+        "beat": "W22",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "luminous_tree",
+        "seed_pouch": "open_and_empty",
+        "fox": "curled_as_windbreak",
+        "rain": "falling_gently_on_garden",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "fully_bloomed",
+        "sky": "storm_opening_above"
+      }
+    },
+    {
+      "order": 22,
+      "shot_id": "W23",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "W22",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "luminous_tree",
+        "seed_pouch": "open_and_empty",
+        "fox": "curled_as_windbreak",
+        "rain": "falling_gently_on_garden",
+        "drainpipe": "overflowing",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "fully_bloomed",
+        "sky": "storm_opening_above"
+      },
+      "requirements": {
+        "beat": "W22",
+        "garden": "fully_bloomed",
+        "rain": "falling_gently_on_garden"
+      },
+      "state_changes": {
+        "beat": "W23",
+        "sky": "indigo_clearing",
+        "drainpipe": "clean_water_downward"
+      },
+      "state_after": {
+        "beat": "W23",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "luminous_tree",
+        "seed_pouch": "open_and_empty",
+        "fox": "curled_as_windbreak",
+        "rain": "falling_gently_on_garden",
+        "drainpipe": "clean_water_downward",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "fully_bloomed",
+        "sky": "indigo_clearing"
+      }
+    },
+    {
+      "order": 23,
+      "shot_id": "W24",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "W23",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "luminous_tree",
+        "seed_pouch": "open_and_empty",
+        "fox": "curled_as_windbreak",
+        "rain": "falling_gently_on_garden",
+        "drainpipe": "clean_water_downward",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "fully_bloomed",
+        "sky": "indigo_clearing"
+      },
+      "requirements": {
+        "beat": "W23",
+        "garden": "fully_bloomed",
+        "fox": "curled_as_windbreak"
+      },
+      "state_changes": {
+        "beat": "W24",
+        "fox": "resting_on_nono_shoulder",
+        "rain": "stopped",
+        "sky": "clear_with_one_new_star"
+      },
+      "state_after": {
+        "beat": "W24",
+        "nono_location": "rooftop_garden_center",
+        "nono_right_hand": "empty",
+        "seed": "luminous_tree",
+        "seed_pouch": "open_and_empty",
+        "fox": "resting_on_nono_shoulder",
+        "rain": "stopped",
+        "drainpipe": "clean_water_downward",
+        "laundry_bridge": "hanging_from_front_rope",
+        "clock_bell": "rung_once",
+        "garden": "fully_bloomed",
+        "sky": "clear_with_one_new_star"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "samples": 121,
+  "start": "2026/08/30 16:00:26.684",
+  "end": "2026/08/30 16:04:36.158",
+  "memory_peak_mib": 32099.0,
+  "memory_total_mib": 32607.0,
+  "gpu_util_mean_percent": 75.57851239669421,
+  "gpu_util_peak_percent": 100.0,
+  "power_mean_w": 450.1851239669422,
+  "power_peak_w": 579.46
+}

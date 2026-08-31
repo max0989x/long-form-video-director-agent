@@ -1,0 +1,140 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "S08A_start_v2.png"
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3DirectorGroupImageToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\nNo image reference.\n\nONE CONTINUOUS SHOT — S08A, 4.458s:\nACTION BEATS:\n- 0.0-3.1s: Left hand lowers receiver in continuous contact over the fixed counter edge.\n- 3.1-4.458s: Fingers release; receiver descends a short distance and comes to a gentle cable-supported stop.\nCAMERA: Locked 65mm close medium from behind the counter, framing her left hand, receiver, counter edge and cyan-lit shoulder; intruder remains out of focus at far-left background. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Woman crouched; receiver at left ear; intruder distracted by umbrella.\nCONTINUITY END: Receiver hangs from counter by attached cable; woman remains crouched with left hand empty.\nSOUND: line hiss, soft receiver tap, rain and distant coat fabric\nPASS ONLY IF: receiver remains attached; left hand releases only at end; woman remains low; phone base stays on counter\nFAIL IF: cable disconnect; receiver floating; phone base moving; intruder teleport; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 4.458,
+      "first_frame": [
+        "10",
+        0
+      ],
+      "last_frame": [
+        "11",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "20",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "i2v_groups": [
+        "40",
+        0
+      ],
+      "task_type": "fl2v — 首尾帧生视频(First-Last Frame)",
+      "global_prompt": "photorealistic restrained live-action suspense, natural skin and anatomy, physically plausible object contact and weight, lighting must follow the bound location reference and continuity state exactly, subtle 35mm grain, controlled contrast, no glamour retouching; begin from the supplied first frame exactly; no visible text, subtitles, logos or watermarks",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083110,
+      "frame_rate": 24.0,
+      "width": 864,
+      "height": 480,
+      "ref_max_size": 864,
+      "total_frames": 107,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 25,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": true,
+      "export_source_images": false
+    }
+  },
+  "60": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "50",
+        0
+      ],
+      "audio": [
+        "50",
+        1
+      ],
+      "fps": [
+        "50",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "61": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "60",
+        0
+      ],
+      "filename_prefix": "video/EXP-0010_S08A_fl2v_take001",
+      "format": "auto",
+      "codec": "auto"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "S08A_target_last_v2.png"
+    }
+  }
+}

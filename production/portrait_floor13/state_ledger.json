@@ -1,0 +1,1072 @@
+{
+  "project_id": "H3D_FLOOR_13_PORTRAIT_V1",
+  "shots": [
+    {
+      "order": 0,
+      "shot_id": "P01",
+      "stage": "HOOK",
+      "state_before": {
+        "beat": "START",
+        "lin_location": "rain_tower_exterior",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "waiting_in_lobby",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "not_connected"
+      },
+      "requirements": {
+        "beat": "START"
+      },
+      "state_changes": {
+        "beat": "P01",
+        "lin_location": "tower_lobby"
+      },
+      "state_after": {
+        "beat": "P01",
+        "lin_location": "tower_lobby",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "waiting_in_lobby",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "not_connected"
+      }
+    },
+    {
+      "order": 1,
+      "shot_id": "P02",
+      "stage": "HOOK",
+      "state_before": {
+        "beat": "P01",
+        "lin_location": "tower_lobby",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "waiting_in_lobby",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "not_connected"
+      },
+      "requirements": {
+        "beat": "P01",
+        "lin_location": "tower_lobby",
+        "medicine_case": "closed_and_sealed"
+      },
+      "state_changes": {
+        "beat": "P02",
+        "emergency_call": "weak_audio_received"
+      },
+      "state_after": {
+        "beat": "P02",
+        "lin_location": "tower_lobby",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "waiting_in_lobby",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 2,
+      "shot_id": "P03",
+      "stage": "HOOK",
+      "state_before": {
+        "beat": "P02",
+        "lin_location": "tower_lobby",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "waiting_in_lobby",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P02",
+        "elevator": "waiting_in_lobby"
+      },
+      "state_changes": {
+        "beat": "P03",
+        "elevator": "doors_open",
+        "lin_location": "elevator_threshold"
+      },
+      "state_after": {
+        "beat": "P03",
+        "lin_location": "elevator_threshold",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "doors_open",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 3,
+      "shot_id": "P04",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "P03",
+        "lin_location": "elevator_threshold",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "doors_open",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P03",
+        "lin_location": "elevator_threshold",
+        "elevator": "doors_open"
+      },
+      "state_changes": {
+        "beat": "P04",
+        "lin_location": "inside_elevator",
+        "elevator": "ascending"
+      },
+      "state_after": {
+        "beat": "P04",
+        "lin_location": "inside_elevator",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "ascending",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 4,
+      "shot_id": "P05",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "P04",
+        "lin_location": "inside_elevator",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "ascending",
+        "power": "storm_outage_flicker",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P04",
+        "elevator": "ascending",
+        "power": "storm_outage_flicker"
+      },
+      "state_changes": {
+        "beat": "P05",
+        "elevator": "stalled_between_floors",
+        "power": "emergency_cyan_only"
+      },
+      "state_after": {
+        "beat": "P05",
+        "lin_location": "inside_elevator",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "stalled_between_floors",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 5,
+      "shot_id": "P06",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "P05",
+        "lin_location": "inside_elevator",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "stalled_between_floors",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "absent",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P05",
+        "elevator": "stalled_between_floors"
+      },
+      "state_changes": {
+        "beat": "P06",
+        "spectral_guide": "reflection_delay"
+      },
+      "state_after": {
+        "beat": "P06",
+        "lin_location": "inside_elevator",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "stalled_between_floors",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "reflection_delay",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 6,
+      "shot_id": "P07",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "P06",
+        "lin_location": "inside_elevator",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "stalled_between_floors",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "reflection_delay",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P06",
+        "spectral_guide": "reflection_delay",
+        "toy_plane": "beside_real_boy"
+      },
+      "state_changes": {
+        "beat": "P07",
+        "spectral_guide": "visible_in_mirror_with_plane"
+      },
+      "state_after": {
+        "beat": "P07",
+        "lin_location": "inside_elevator",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "stalled_between_floors",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "visible_in_mirror_with_plane",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 7,
+      "shot_id": "P08",
+      "stage": "INCITING",
+      "state_before": {
+        "beat": "P07",
+        "lin_location": "inside_elevator",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "stalled_between_floors",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "visible_in_mirror_with_plane",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P07",
+        "elevator": "stalled_between_floors",
+        "spectral_guide": "visible_in_mirror_with_plane"
+      },
+      "state_changes": {
+        "beat": "P08",
+        "elevator": "open_to_impossible_corridor",
+        "lin_location": "corridor_threshold"
+      },
+      "state_after": {
+        "beat": "P08",
+        "lin_location": "corridor_threshold",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "visible_in_mirror_with_plane",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 8,
+      "shot_id": "P09",
+      "stage": "DEVELOPMENT",
+      "state_before": {
+        "beat": "P08",
+        "lin_location": "corridor_threshold",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "visible_in_mirror_with_plane",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "beside_real_boy",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P08",
+        "lin_location": "corridor_threshold",
+        "spectral_guide": "visible_in_mirror_with_plane"
+      },
+      "state_changes": {
+        "beat": "P09",
+        "spectral_guide": "in_corridor",
+        "toy_plane": "spectral_plane_at_lin_boot"
+      },
+      "state_after": {
+        "beat": "P09",
+        "lin_location": "corridor_threshold",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "in_corridor",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "spectral_plane_at_lin_boot",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 9,
+      "shot_id": "P10",
+      "stage": "DEVELOPMENT",
+      "state_before": {
+        "beat": "P09",
+        "lin_location": "corridor_threshold",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "in_corridor",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "spectral_plane_at_lin_boot",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P09",
+        "lin_location": "corridor_threshold",
+        "spectral_guide": "in_corridor"
+      },
+      "state_changes": {
+        "beat": "P10",
+        "lin_location": "mid_corridor"
+      },
+      "state_after": {
+        "beat": "P10",
+        "lin_location": "mid_corridor",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "in_corridor",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "spectral_plane_at_lin_boot",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 10,
+      "shot_id": "P11",
+      "stage": "DEVELOPMENT",
+      "state_before": {
+        "beat": "P10",
+        "lin_location": "mid_corridor",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "in_corridor",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "spectral_plane_at_lin_boot",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P10",
+        "toy_plane": "spectral_plane_at_lin_boot"
+      },
+      "state_changes": {
+        "beat": "P11",
+        "toy_plane": "under_door_1204",
+        "spectral_guide": "at_door_1204"
+      },
+      "state_after": {
+        "beat": "P11",
+        "lin_location": "mid_corridor",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "at_door_1204",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "weak_audio_received"
+      }
+    },
+    {
+      "order": 11,
+      "shot_id": "P12",
+      "stage": "REVERSAL",
+      "state_before": {
+        "beat": "P11",
+        "lin_location": "mid_corridor",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "at_door_1204",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "weak_audio_received"
+      },
+      "requirements": {
+        "beat": "P11",
+        "lin_location": "mid_corridor",
+        "medicine_case": "closed_and_sealed"
+      },
+      "state_changes": {
+        "beat": "P12",
+        "lin_location": "door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "state_after": {
+        "beat": "P12",
+        "lin_location": "door_1204",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "at_door_1204",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      }
+    },
+    {
+      "order": 12,
+      "shot_id": "P13",
+      "stage": "REVERSAL",
+      "state_before": {
+        "beat": "P12",
+        "lin_location": "door_1204",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "at_door_1204",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "unlatched_but_closed",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "requirements": {
+        "beat": "P12",
+        "door_1204": "unlatched_but_closed",
+        "spectral_guide": "at_door_1204"
+      },
+      "state_changes": {
+        "beat": "P13",
+        "door_1204": "open",
+        "spectral_guide": "fading_at_threshold"
+      },
+      "state_after": {
+        "beat": "P13",
+        "lin_location": "door_1204",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "fading_at_threshold",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      }
+    },
+    {
+      "order": 13,
+      "shot_id": "P14",
+      "stage": "REVERSAL",
+      "state_before": {
+        "beat": "P13",
+        "lin_location": "door_1204",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "fading_at_threshold",
+        "boy_location": "apartment_1204_floor",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "requirements": {
+        "beat": "P13",
+        "door_1204": "open",
+        "boy_condition": "acute_breathing_distress"
+      },
+      "state_changes": {
+        "beat": "P14",
+        "lin_location": "inside_apartment",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible"
+      },
+      "state_after": {
+        "beat": "P14",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      }
+    },
+    {
+      "order": 14,
+      "shot_id": "P15",
+      "stage": "REVERSAL",
+      "state_before": {
+        "beat": "P14",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "requirements": {
+        "beat": "P14",
+        "medicine_case": "closed_and_sealed",
+        "silver_inhaler": "inside_case"
+      },
+      "state_changes": {
+        "beat": "P15",
+        "medicine_case": "open",
+        "silver_inhaler": "visible_in_foam"
+      },
+      "state_after": {
+        "beat": "P15",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "visible_in_foam",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      }
+    },
+    {
+      "order": 15,
+      "shot_id": "P16",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "P15",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "visible_in_foam",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "acute_breathing_distress",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "requirements": {
+        "beat": "P15",
+        "medicine_case": "open",
+        "silver_inhaler": "visible_in_foam"
+      },
+      "state_changes": {
+        "beat": "P16",
+        "silver_inhaler": "in_lin_left_hand",
+        "boy_condition": "supported_for_inhaler"
+      },
+      "state_after": {
+        "beat": "P16",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "in_lin_left_hand",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "supported_for_inhaler",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      }
+    },
+    {
+      "order": 16,
+      "shot_id": "P17",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "P16",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "in_lin_left_hand",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "supported_for_inhaler",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "requirements": {
+        "beat": "P16",
+        "silver_inhaler": "in_lin_left_hand",
+        "boy_condition": "supported_for_inhaler"
+      },
+      "state_changes": {
+        "beat": "P17",
+        "silver_inhaler": "one_dose_delivered",
+        "boy_condition": "breath_beginning_to_return"
+      },
+      "state_after": {
+        "beat": "P17",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "breath_beginning_to_return",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      }
+    },
+    {
+      "order": 17,
+      "shot_id": "P18",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "P17",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "breath_beginning_to_return",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "requirements": {
+        "beat": "P17",
+        "boy_condition": "breath_beginning_to_return"
+      },
+      "state_changes": {
+        "beat": "P18",
+        "boy_condition": "awake_and_stable"
+      },
+      "state_after": {
+        "beat": "P18",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      }
+    },
+    {
+      "order": 18,
+      "shot_id": "P19",
+      "stage": "CLIMAX",
+      "state_before": {
+        "beat": "P18",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_to_impossible_corridor",
+        "power": "emergency_cyan_only",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "requirements": {
+        "beat": "P18",
+        "boy_condition": "awake_and_stable",
+        "emergency_call": "real_breath_confirmed"
+      },
+      "state_changes": {
+        "beat": "P19",
+        "emergency_call": "rescue_team_dispatched",
+        "power": "apartment_emergency_warm"
+      },
+      "state_after": {
+        "beat": "P19",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_to_impossible_corridor",
+        "power": "apartment_emergency_warm",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "rescue_team_dispatched"
+      }
+    },
+    {
+      "order": 19,
+      "shot_id": "P20",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "P19",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_to_impossible_corridor",
+        "power": "apartment_emergency_warm",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "under_door_1204",
+        "emergency_call": "rescue_team_dispatched"
+      },
+      "requirements": {
+        "beat": "P19",
+        "toy_plane": "under_door_1204",
+        "boy_condition": "awake_and_stable"
+      },
+      "state_changes": {
+        "beat": "P20",
+        "toy_plane": "beside_awake_ming_with_wet_wheels"
+      },
+      "state_after": {
+        "beat": "P20",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_to_impossible_corridor",
+        "power": "apartment_emergency_warm",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "beside_awake_ming_with_wet_wheels",
+        "emergency_call": "rescue_team_dispatched"
+      }
+    },
+    {
+      "order": 20,
+      "shot_id": "P21",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "P20",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_to_impossible_corridor",
+        "power": "apartment_emergency_warm",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "beside_awake_ming_with_wet_wheels",
+        "emergency_call": "rescue_team_dispatched"
+      },
+      "requirements": {
+        "beat": "P20",
+        "spectral_guide": "dissolved",
+        "emergency_call": "rescue_team_dispatched"
+      },
+      "state_changes": {
+        "beat": "P21",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light"
+      },
+      "state_after": {
+        "beat": "P21",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "beside_awake_ming_with_wet_wheels",
+        "emergency_call": "rescue_team_dispatched"
+      }
+    },
+    {
+      "order": 21,
+      "shot_id": "P22",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "P21",
+        "lin_location": "inside_apartment",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "open",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "beside_awake_ming_with_wet_wheels",
+        "emergency_call": "rescue_team_dispatched"
+      },
+      "requirements": {
+        "beat": "P21",
+        "medicine_case": "open",
+        "boy_condition": "awake_and_stable"
+      },
+      "state_changes": {
+        "beat": "P22",
+        "medicine_case": "closed_after_use",
+        "lin_location": "dawn_lobby"
+      },
+      "state_after": {
+        "beat": "P22",
+        "lin_location": "dawn_lobby",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_after_use",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "beside_awake_ming_with_wet_wheels",
+        "emergency_call": "rescue_team_dispatched"
+      }
+    },
+    {
+      "order": 22,
+      "shot_id": "P23",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "P22",
+        "lin_location": "dawn_lobby",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_after_use",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "beside_awake_ming_with_wet_wheels",
+        "emergency_call": "rescue_team_dispatched"
+      },
+      "requirements": {
+        "beat": "P22",
+        "lin_location": "dawn_lobby",
+        "medicine_case": "closed_after_use"
+      },
+      "state_changes": {
+        "beat": "P23",
+        "toy_plane": "sound_inside_closed_case"
+      },
+      "state_after": {
+        "beat": "P23",
+        "lin_location": "dawn_lobby",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_after_use",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "sound_inside_closed_case",
+        "emergency_call": "rescue_team_dispatched"
+      }
+    },
+    {
+      "order": 23,
+      "shot_id": "P24",
+      "stage": "PAYOFF",
+      "state_before": {
+        "beat": "P23",
+        "lin_location": "dawn_lobby",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_after_use",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "sound_inside_closed_case",
+        "emergency_call": "rescue_team_dispatched"
+      },
+      "requirements": {
+        "beat": "P23",
+        "toy_plane": "sound_inside_closed_case",
+        "lin_right_hand": "red_medicine_case"
+      },
+      "state_changes": {
+        "beat": "P24",
+        "toy_plane": "red_charm_on_case",
+        "lin_location": "outside_at_dawn"
+      },
+      "state_after": {
+        "beat": "P24",
+        "lin_location": "outside_at_dawn",
+        "lin_right_hand": "red_medicine_case",
+        "medicine_case": "closed_after_use",
+        "silver_inhaler": "one_dose_delivered",
+        "elevator": "open_on_normal_floor",
+        "power": "normal_landing_emergency_light",
+        "spectral_guide": "dissolved",
+        "boy_location": "apartment_floor_visible",
+        "boy_condition": "awake_and_stable",
+        "door_1204": "open",
+        "toy_plane": "red_charm_on_case",
+        "emergency_call": "rescue_team_dispatched"
+      }
+    }
+  ]
+}

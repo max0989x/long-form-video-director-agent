@@ -1,0 +1,26 @@
+{
+  "video": "/root/autodl-tmp/ComfyUI/output/video/EXP-0002_lookdev_t2v_00001_.mp4",
+  "width": 864,
+  "height": 480,
+  "fps": 24.0,
+  "frame_count": 124,
+  "duration_seconds": 5.166666666666667,
+  "sample_indexes": [
+    0,
+    15,
+    30,
+    46,
+    61,
+    76,
+    92,
+    107,
+    123
+  ],
+  "brightness_mean": 51.704873971193415,
+  "brightness_min": 48.51798562885803,
+  "brightness_max": 53.562157600308645,
+  "sharpness_mean": 206.23152194803413,
+  "sharpness_min": 143.376651659836,
+  "sample_delta_mean": 7.054878472222223,
+  "sample_delta_max": 9.95875
+}

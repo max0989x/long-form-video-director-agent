@@ -1,0 +1,37 @@
+{
+  "NONO_PORTRAIT": {
+    "workflow": "production\\portrait_upward_rain\\bootstrap\\p20_nono_anchor.json",
+    "anchor_file": "p20_nono_anchor.png",
+    "extract_frame": 36
+  },
+  "FOX_PORTRAIT": {
+    "workflow": "production\\portrait_upward_rain\\bootstrap\\p20_fox_anchor.json",
+    "anchor_file": "p20_fox_anchor.png",
+    "extract_frame": 36
+  },
+  "NONO_FOX_DUO": {
+    "workflow": "production\\portrait_upward_rain\\bootstrap\\p20_nono_fox_duo_anchor.json",
+    "anchor_file": "p20_nono_fox_duo_anchor.png",
+    "extract_frame": 36
+  },
+  "FLOODED_ALLEY": {
+    "workflow": "production\\portrait_upward_rain\\bootstrap\\p20_alley_anchor.json",
+    "anchor_file": "p20_alley_anchor.png",
+    "extract_frame": 36
+  },
+  "BALCONY_BRIDGE": {
+    "workflow": "production\\portrait_upward_rain\\bootstrap\\p20_balcony_anchor.json",
+    "anchor_file": "p20_balcony_anchor.png",
+    "extract_frame": 36
+  },
+  "CLOCK_ROOF": {
+    "workflow": "production\\portrait_upward_rain\\bootstrap\\p20_clock_roof_anchor.json",
+    "anchor_file": "p20_clock_roof_anchor.png",
+    "extract_frame": 36
+  },
+  "ROOFTOP_GARDEN": {
+    "workflow": "production\\portrait_upward_rain\\bootstrap\\p20_garden_anchor.json",
+    "anchor_file": "p20_garden_anchor.png",
+    "extract_frame": 36
+  }
+}

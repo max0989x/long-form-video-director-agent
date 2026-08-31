@@ -1,0 +1,32 @@
+{
+  "cartoon_pip_anchor": {
+    "workflow": "production\\cartoon\\bootstrap\\cartoon_pip_anchor.json",
+    "anchor_file": "cartoon_pip_anchor.png",
+    "extract_frame": 36
+  },
+  "cartoon_tick_anchor": {
+    "workflow": "production\\cartoon\\bootstrap\\cartoon_tick_anchor.json",
+    "anchor_file": "cartoon_tick_anchor.png",
+    "extract_frame": 36
+  },
+  "cartoon_post_square_anchor": {
+    "workflow": "production\\cartoon\\bootstrap\\cartoon_post_square_anchor.json",
+    "anchor_file": "cartoon_post_square_anchor.png",
+    "extract_frame": 36
+  },
+  "cartoon_market_bridge_anchor": {
+    "workflow": "production\\cartoon\\bootstrap\\cartoon_market_bridge_anchor.json",
+    "anchor_file": "cartoon_market_bridge_anchor.png",
+    "extract_frame": 36
+  },
+  "cartoon_rooftops_tower_anchor": {
+    "workflow": "production\\cartoon\\bootstrap\\cartoon_rooftops_tower_anchor.json",
+    "anchor_file": "cartoon_rooftops_tower_anchor.png",
+    "extract_frame": 36
+  },
+  "cartoon_tower_top_anchor": {
+    "workflow": "production\\cartoon\\bootstrap\\cartoon_tower_top_anchor.json",
+    "anchor_file": "cartoon_tower_top_anchor.png",
+    "extract_frame": 36
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "shot_id": "S02A",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "door opens inward",
+      "one continuous threshold crossing",
+      "umbrella does not clip",
+      "room floor plan matches anchor"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S02B",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "umbrella ends left of door",
+      "both hands remain anatomically correct",
+      "umbrella stays deep red",
+      "no prop teleport"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S05A",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "lamp changes only at finger contact",
+      "exactly one switch press",
+      "receiver cable stays attached",
+      "no other light source changes"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S05B",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "continuous physically plausible crouch",
+      "counter does not move",
+      "cable remains plausible",
+      "dark detail remains readable"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S10A",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "same identity and clothes",
+      "no umbrella",
+      "one look back only",
+      "physically continuous run",
+      "door position matches anchor"
+    ],
+    "notes": []
+  }
+]

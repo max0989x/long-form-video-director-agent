@@ -1,0 +1,26 @@
+{
+  "experiment": "EXP-0016",
+  "profile": "draft",
+  "width": 640,
+  "height": 352,
+  "steps": 12,
+  "frames": 1114,
+  "video_seconds": 46.4167,
+  "wall_seconds": 203.825,
+  "frame_count_match": true,
+  "oom": false,
+  "decisions": {
+    "S01": "PROCEED_FINAL",
+    "S02B": "PROCEED_FINAL",
+    "S02C": "PROCEED_FINAL",
+    "S03": "CONDITIONAL_FRAME_REVIEW",
+    "S04": "PROCEED_FINAL",
+    "S05A": "PROCEED_FINAL",
+    "S05B": "PROCEED_FINAL",
+    "S06": "CONDITIONAL_FRAME_REVIEW",
+    "S07": "REJECT_ESCALATE_ATOMIC_OR_FL2V",
+    "S09": "PROCEED_FINAL",
+    "S10A": "REJECT_ADD_ALLEY_ANCHOR_AND_BRIDGE",
+    "S10B": "REJECT_I2V_FL2V_STATE_KEYFRAME"
+  }
+}

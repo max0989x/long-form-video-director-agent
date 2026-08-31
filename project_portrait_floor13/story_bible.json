@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "project_id": "H3D_FLOOR_13_PORTRAIT_V1",
+  "title": "不存在的十三层",
+  "fps": 24,
+  "duration_seconds": 60,
+  "orientation": "portrait",
+  "delivery_resolution": "480x864 native; 720x1280 conform",
+  "format": "photorealistic vertical supernatural rescue micro-thriller",
+  "logline": "暴雨停电夜，药品配送员林遥被一个幽灵般的男孩引出故障电梯，穿过不存在的楼层，及时救回公寓里真正缺氧的孩子。",
+  "style_prompt": "photorealistic restrained vertical live-action supernatural rescue thriller, consistent East Asian cast and wardrobe, realistic child anatomy and safe medical handling, wet concrete tower at night, cool cyan emergency light with controlled red medicine-case accent, strong 9:16 foreground depth and vertical architecture, natural 35mm texture, physically plausible hands and objects, no visible text, no subtitles, no logos, no watermark",
+  "narrative_contract": {
+    "hook_by_seconds": 7,
+    "inciting_by_seconds": 15,
+    "reversal_window_seconds": [
+      27,
+      36
+    ],
+    "climax_window_seconds": [
+      40,
+      52
+    ],
+    "payoff_window_seconds": [
+      54,
+      60
+    ],
+    "shot_count_range": [
+      24,
+      28
+    ],
+    "required_locations": [
+      "rain_tower_exterior",
+      "elevator_cab",
+      "impossible_corridor",
+      "apartment_1204",
+      "dawn_lobby"
+    ],
+    "required_transition_families": [
+      "hard_cut",
+      "match_cut",
+      "foreground_wipe",
+      "blackout",
+      "sound_bridge",
+      "eyeline_cut"
+    ]
+  },
+  "characters": {
+    "LIN_YAO": "28-year-old East Asian emergency pharmacy courier, compact athletic build, short black bob tucked behind left ear, olive waterproof jacket over charcoal uniform, black cargo trousers, reflective ankle boots, red insulated medicine case",
+    "MING": "eight-year-old East Asian boy, straight black bowl-cut hair, pale blue cotton pajamas printed only with tiny white cloud shapes, red toy airplane, same face in spectral guide and real child"
+  },
+  "initial_state": {
+    "beat": "START",
+    "lin_location": "rain_tower_exterior",
+    "lin_right_hand": "red_medicine_case",
+    "medicine_case": "closed_and_sealed",
+    "silver_inhaler": "inside_case",
+    "elevator": "waiting_in_lobby",
+    "power": "storm_outage_flicker",
+    "spectral_guide": "absent",
+    "boy_location": "apartment_1204_floor",
+    "boy_condition": "acute_breathing_distress",
+    "door_1204": "unlatched_but_closed",
+    "toy_plane": "beside_real_boy",
+    "emergency_call": "not_connected"
+  },
+  "audio_motifs": {
+    "RAIN": "hard rain, distant transformer hum",
+    "ELEVATOR": "cable groan and thirteen soft relay clicks",
+    "BOY": "one toy-airplane wheel and faint breath",
+    "RESCUE": "case latch, inhaler click, breath returning"
+  }
+}

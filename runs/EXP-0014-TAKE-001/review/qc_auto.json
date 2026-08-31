@@ -1,0 +1,27 @@
+{
+  "video": "runs\\EXP-0014-TAKE-001\\EXP-0014_S08B_fl2v_locked_camera_00001_.mp4",
+  "fps": 24.0,
+  "decoded_frames": 107,
+  "expected_frames": 107,
+  "frame_count_match": true,
+  "shots": [
+    {
+      "shot_id": "S08B",
+      "start_frame": 0,
+      "end_frame": 106,
+      "brightness_mean": 7.461308566958161,
+      "brightness_range": [
+        7.270153356481481,
+        7.7279393325617285
+      ],
+      "sharpness_p20": 9.328537092471954,
+      "motion_delta_median": 0.14881944444444445,
+      "motion_delta_p95": 0.4195833333333333,
+      "technical_warnings": [
+        "near-crushed blacks",
+        "sustained low edge detail / blur",
+        "possible frozen or near-static output"
+      ]
+    }
+  ]
+}

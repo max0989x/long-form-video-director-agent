@@ -1,0 +1,44 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# ComfyUI runtime data and model weights
+models/
+input/
+output/
+temp/
+user/
+comfyui.log
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Local publishing and sync bundles
+draft_*_folder/
+*.tar.gz
+*.tgz
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

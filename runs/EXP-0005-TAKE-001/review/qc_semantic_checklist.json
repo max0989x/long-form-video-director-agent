@@ -1,0 +1,252 @@
+[
+  {
+    "shot_id": "S01",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "one Lin Xia only",
+      "umbrella is deep red",
+      "door position matches interior map",
+      "natural walking and hand contact"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S02",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "umbrella placed left of door",
+      "counter and darkroom exit both visible",
+      "wardrobe unchanged",
+      "door closes physically"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S03",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "phone stays muted green",
+      "hand does not merge with receiver",
+      "umbrella remains at door",
+      "reaction remains restrained"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S04",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "same mole below right eye",
+      "receiver held naturally",
+      "no lip movement from Lin Xia",
+      "dialogue audible and not rushed"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S05",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "action order is umbrella then lamp then crouch",
+      "receiver cable remains plausible",
+      "no teleporting",
+      "lighting changes only after switch click"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S06",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "intruder face never visible",
+      "one handle movement",
+      "silhouette remains outside",
+      "no camera shake"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S07",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "door physically causes umbrella fall",
+      "no clear intruder face",
+      "umbrella shape remains correct",
+      "boots do not intersect floor"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S08",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "rear-right exit location unchanged",
+      "Lin Xia stays low and quiet",
+      "receiver cable is attached",
+      "intruder does not teleport"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S09",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "no intruder face",
+      "phone and cable consistent",
+      "umbrella remains visible near front if framed",
+      "head turn anatomically plausible"
+    ],
+    "notes": []
+  },
+  {
+    "shot_id": "S10",
+    "decision": "UNREVIEWED",
+    "take": null,
+    "semantic_gates": {
+      "identity_and_wardrobe": null,
+      "location_geography": null,
+      "primary_action_completed": null,
+      "timed_beats_in_order": null,
+      "camera_and_screen_direction": null,
+      "first_frame_continuity": null,
+      "last_frame_continuity": null,
+      "anatomy_and_object_physics": null,
+      "lighting_and_exposure": null,
+      "unwanted_text_or_logo": null,
+      "sound_and_dialogue": null
+    },
+    "acceptance_gates": [
+      "Lin Xia has no umbrella",
+      "same wardrobe and identity",
+      "one motivated look back",
+      "final studio insert preserves prop states"
+    ],
+    "notes": []
+  }
+]

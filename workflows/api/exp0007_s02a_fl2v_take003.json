@@ -1,0 +1,140 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "S01_take001_last.png"
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3DirectorGroupImageToVideo",
+    "inputs": {
+      "prompt": "REFERENCE LOCKS:\nNo image reference.\n\nONE CONTINUOUS SHOT — S02A, 3.750s:\nACTION BEATS:\n- 0.0-0.6s: Immediately lean forward toward the room; do not hold position or turn back toward camera.\n- 0.6-2.8s: Take two clear forward steps away from camera through the already open doorway; umbrella passes through without clipping.\n- 2.8-3.75s: Continue until the complete body and both feet are inside, leaving no person standing on the sidewalk.\nCAMERA: Continue the locked eye-level 35mm exterior sidewalk viewpoint from S01 with the same restrained push-in; the glass entrance stays frame-left and the camera never crosses the threshold. Preserve screen direction and the 180-degree axis.\nCONTINUITY START: Door already partly open; she stands outside at the threshold with umbrella open and body facing into the room.\nCONTINUITY END: Seen from outside, she stands one step inside; door remains partly open; wet umbrella remains open but clear of the door frame.\nSOUND: door hinge, bell chime, rain and two wet footsteps\nPASS ONLY IF: immediate forward motion away from camera; one continuous threshold crossing; umbrella does not clip; both feet end inside; sidewalk is empty at last frame\nFAIL IF: holding position at the doorway; turning toward camera; walking backward; umbrella clipping; person remaining on sidewalk; visible text, subtitles, logos or watermarks.",
+      "duration_sec": 3.75,
+      "first_frame": [
+        "10",
+        0
+      ],
+      "last_frame": [
+        "11",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "MiniMaxH3DirectorGroupsCombine",
+    "inputs": {
+      "groups.group_0": [
+        "20",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "i2v_groups": [
+        "40",
+        0
+      ],
+      "task_type": "fl2v — 首尾帧生视频(First-Last Frame)",
+      "global_prompt": "photorealistic restrained live-action suspense, natural skin and anatomy, physically plausible object contact and weight, lighting must follow the bound location reference and continuity state exactly, subtle 35mm grain, controlled contrast, no glamour retouching; begin from the supplied first frame exactly; no visible text, subtitles, logos or watermarks",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 2026083100,
+      "frame_rate": 24.0,
+      "width": 864,
+      "height": 480,
+      "ref_max_size": 864,
+      "total_frames": 90,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样 Advanced",
+      "steps": 25,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能 Performance",
+      "clear_vram_between_segments": true,
+      "export_source_images": false
+    }
+  },
+  "60": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "50",
+        0
+      ],
+      "audio": [
+        "50",
+        1
+      ],
+      "fps": [
+        "50",
+        2
+      ],
+      "bit_depth": 8
+    }
+  },
+  "61": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "60",
+        0
+      ],
+      "filename_prefix": "video/EXP-0007_S02A_fl2v_take003",
+      "format": "auto",
+      "codec": "auto"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "S02A_target_last_v1.png"
+    }
+  }
+}

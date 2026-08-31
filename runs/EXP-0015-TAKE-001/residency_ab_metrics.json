@@ -1,0 +1,11 @@
+{
+  "baseline": "runs\\EXP-0009-TAKE-001\\EXP-0009_highrisk_v3_00001_.mp4",
+  "candidate": "runs\\EXP-0015-TAKE-001\\EXP-0015A_resident_4shot_25_00001_.mp4",
+  "frames": 360,
+  "mean_absolute_error_8bit": 0.008109063321616369,
+  "max_absolute_error_8bit": 34,
+  "mse_8bit": 0.022652534865112026,
+  "psnr_db": 64.57963553356456,
+  "mean_luma_correlation": 0.9999926991264717,
+  "decoded_pixels_identical": false
+}

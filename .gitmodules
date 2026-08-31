@@ -1,0 +1,3 @@
+[submodule "vendor/ComfyUI_MiniMaxH3_Director"]
+	path = vendor/ComfyUI_MiniMaxH3_Director
+	url = https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director.git

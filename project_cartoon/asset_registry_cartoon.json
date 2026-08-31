@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "assets": {
+    "PIP_CARTOON_ANCHOR": {
+      "type": "character",
+      "file": "cartoon_pip_anchor.png",
+      "role": "immutable Pip identity, proportions, wardrobe and palette anchor",
+      "canonical_prompt": "the same small young red-panda mail courier Pip with rust-orange fur, cream muzzle and cheeks, dark brown legs and ringed tail, large amber eyes, short mustard scarf, navy cross-body mail satchel with a brass crescent clasp, teal courier cap, rounded premium 3D animated proportions"
+    },
+    "TICK_CARTOON_ANCHOR": {
+      "type": "character",
+      "file": "cartoon_tick_anchor.png",
+      "role": "immutable Tick design, scale, materials and palette anchor",
+      "canonical_prompt": "the same tiny round clockwork bluebird Tick, only one quarter of Pip's height, enamel-blue body, cream face plate, brass beak and wing hinges, one short winding key, cyan glass eyes, premium stylized 3D animation"
+    },
+    "CARTOON_POST_SQUARE": {
+      "type": "scene",
+      "file": "cartoon_post_square_anchor.png",
+      "role": "floating post-square geography and art-direction anchor",
+      "canonical_prompt": "the same handcrafted floating-town post square at sunset, rounded painted-wood houses on small cloud islands, tiny red post office with circular door at frame-left, brass postbox and wind chimes near the steps, rope bridge leading toward the market, warm coral sky and no readable signs"
+    },
+    "CARTOON_MARKET_BRIDGE": {
+      "type": "scene",
+      "file": "cartoon_market_bridge_anchor.png",
+      "role": "market lane and rope-bridge geography anchor",
+      "canonical_prompt": "the same whimsical wind market of striped canvas awnings, round fruit cart and paper pinwheels, narrowing into one wooden rope bridge between cloud islands, sunset light from frame-right, premium handcrafted 3D animation, no crowds and no readable signs"
+    },
+    "CARTOON_ROOFTOPS_TOWER": {
+      "type": "scene",
+      "file": "cartoon_rooftops_tower_anchor.png",
+      "role": "clock-rooftop chase geography and scale anchor",
+      "canonical_prompt": "the same layered painted-wood rooftops climbing toward a huge round brass clock face, one broad minute hand reachable from the roof ridge, external crank landing and folded spiral stair panels, coral sunset shifting to indigo, premium stylized 3D animation"
+    },
+    "CARTOON_TOWER_TOP": {
+      "type": "scene",
+      "file": "cartoon_tower_top_anchor.png",
+      "role": "tower-top mailbox, moon direction and final composition anchor",
+      "canonical_prompt": "the same tiny circular clock-tower platform above clouds with a crescent-shaped brass sky mailbox on a short pedestal, lever at its side, railing, distant floating town below and open sky toward the rising moon, premium handcrafted 3D animation"
+    }
+  }
+}

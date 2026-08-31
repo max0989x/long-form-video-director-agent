@@ -1,0 +1,177 @@
+{
+  "video": "runs\\EXP-0016-TAKE-001\\H3D_v4_DRAFT_PRECHECK_00001_.mp4",
+  "fps": 24.0,
+  "decoded_frames": 1114,
+  "expected_frames": 1114,
+  "frame_count_match": true,
+  "shots": [
+    {
+      "shot_id": "S01",
+      "start_frame": 0,
+      "end_frame": 123,
+      "brightness_mean": 68.68283727203998,
+      "brightness_range": [
+        61.54507723721591,
+        72.93798828125
+      ],
+      "sharpness_p20": 146.6879650612311,
+      "motion_delta_median": 6.653263888888889,
+      "motion_delta_p95": 7.604572916666666,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S02B",
+      "start_frame": 124,
+      "end_frame": 179,
+      "brightness_mean": 35.657231635551945,
+      "brightness_range": [
+        34.13571999289773,
+        37.155686257102275
+      ],
+      "sharpness_p20": 155.12270104868156,
+      "motion_delta_median": 2.3586805555555554,
+      "motion_delta_p95": 3.6636249999999997,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S02C",
+      "start_frame": 180,
+      "end_frame": 235,
+      "brightness_mean": 47.39409782112419,
+      "brightness_range": [
+        47.17978515625,
+        47.618781072443184
+      ],
+      "sharpness_p20": 223.61662972544048,
+      "motion_delta_median": 1.4631944444444445,
+      "motion_delta_p95": 1.8467777777777774,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S03",
+      "start_frame": 236,
+      "end_frame": 325,
+      "brightness_mean": 65.68322879354001,
+      "brightness_range": [
+        28.173401988636364,
+        68.47145330255682
+      ],
+      "sharpness_p20": 367.23143746744506,
+      "motion_delta_median": 0.6778819444444444,
+      "motion_delta_p95": 9.517159722222218,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S04",
+      "start_frame": 326,
+      "end_frame": 432,
+      "brightness_mean": 49.10528445259891,
+      "brightness_range": [
+        40.324915660511365,
+        57.91878107244318
+      ],
+      "sharpness_p20": 44.21497727945817,
+      "motion_delta_median": 13.045555555555556,
+      "motion_delta_p95": 22.9453125,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S05A",
+      "start_frame": 433,
+      "end_frame": 539,
+      "brightness_mean": 63.63690896596171,
+      "brightness_range": [
+        28.265065696022727,
+        92.56579811789773
+      ],
+      "sharpness_p20": 112.86599703200396,
+      "motion_delta_median": 0.9226388888888889,
+      "motion_delta_p95": 12.434253472222222,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S05B",
+      "start_frame": 540,
+      "end_frame": 646,
+      "brightness_mean": 57.04532762521044,
+      "brightness_range": [
+        55.838006036931816,
+        58.40936612215909
+      ],
+      "sharpness_p20": 211.66223469499323,
+      "motion_delta_median": 1.5771527777777776,
+      "motion_delta_p95": 2.5991840277777776,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S06",
+      "start_frame": 647,
+      "end_frame": 736,
+      "brightness_mean": 41.09658762814971,
+      "brightness_range": [
+        20.157173295454545,
+        42.882084517045456
+      ],
+      "sharpness_p20": 224.42414427020333,
+      "motion_delta_median": 1.4929513888888888,
+      "motion_delta_p95": 2.350197916666666,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S07",
+      "start_frame": 737,
+      "end_frame": 826,
+      "brightness_mean": 45.11335883460968,
+      "brightness_range": [
+        19.345192649147727,
+        47.33967950994318
+      ],
+      "sharpness_p20": 217.23122603668656,
+      "motion_delta_median": 2.815798611111111,
+      "motion_delta_p95": 4.55801736111111,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S09",
+      "start_frame": 827,
+      "end_frame": 916,
+      "brightness_mean": 52.19055127532114,
+      "brightness_range": [
+        18.142240767045454,
+        54.84007901278409
+      ],
+      "sharpness_p20": 319.25178914090617,
+      "motion_delta_median": 1.8577083333333333,
+      "motion_delta_p95": 4.893263888888888,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S10A",
+      "start_frame": 917,
+      "end_frame": 1023,
+      "brightness_mean": 62.4141987912984,
+      "brightness_range": [
+        48.37341530539773,
+        84.36109730113637
+      ],
+      "sharpness_p20": 170.14195053973475,
+      "motion_delta_median": 16.913020833333334,
+      "motion_delta_p95": 24.136232638888888,
+      "technical_warnings": []
+    },
+    {
+      "shot_id": "S10B",
+      "start_frame": 1024,
+      "end_frame": 1113,
+      "brightness_mean": 16.056478507905137,
+      "brightness_range": [
+        14.315988991477273,
+        31.473579545454545
+      ],
+      "sharpness_p20": 113.23691790266273,
+      "motion_delta_median": 0.3120833333333333,
+      "motion_delta_p95": 7.467718749999995,
+      "technical_warnings": []
+    }
+  ]
+}

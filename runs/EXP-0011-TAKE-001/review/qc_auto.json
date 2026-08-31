@@ -1,0 +1,25 @@
+{
+  "video": "runs\\EXP-0011-TAKE-001\\EXP-0011_S08B_pose_state_r2v_00001_.mp4",
+  "fps": 24.0,
+  "decoded_frames": 107,
+  "expected_frames": 107,
+  "frame_count_match": true,
+  "shots": [
+    {
+      "shot_id": "S08B",
+      "start_frame": 0,
+      "end_frame": 106,
+      "brightness_mean": 31.641322570158895,
+      "brightness_range": [
+        9.822077546296295,
+        51.611012249228395
+      ],
+      "sharpness_p20": 11.856613341931654,
+      "motion_delta_median": 16.461145833333333,
+      "motion_delta_p95": 26.77690972222222,
+      "technical_warnings": [
+        "sustained low edge detail / blur"
+      ]
+    }
+  ]
+}

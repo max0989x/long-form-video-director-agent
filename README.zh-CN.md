@@ -102,8 +102,8 @@ vendor/                    上游H3 Director自定义节点子模块
 要求：Python 3.10+、ComfyUI、NVIDIA GPU、FFmpeg，以及上游节点所需的 MiniMax H3 模型文件。模型权重不在本仓库中。
 
 ```bash
-git clone --recurse-submodules https://github.com/max0989x/h3-director-comfyui.git
-cd h3-director-comfyui
+git clone --recurse-submodules https://github.com/max0989x/long-form-video-director-agent.git
+cd long-form-video-director-agent
 python -m pip install -r requirements.txt
 python tools/validate_portrait_cases.py
 ```
@@ -111,9 +111,9 @@ python tools/validate_portrait_cases.py
 把两个自定义节点包链接到 ComfyUI，并安装可解释流程画布：
 
 ```bash
-ln -s /path/to/h3-director-comfyui/vendor/ComfyUI_MiniMaxH3_Director /path/to/ComfyUI/custom_nodes/ComfyUI_MiniMaxH3_Director
-ln -s /path/to/h3-director-comfyui/custom_nodes/ComfyUI_H3DirectorWorkbench /path/to/ComfyUI/custom_nodes/ComfyUI_H3DirectorWorkbench
-export H3_DIRECTOR_PROJECT_ROOT=/path/to/h3-director-comfyui
+ln -s /path/to/long-form-video-director-agent/vendor/ComfyUI_MiniMaxH3_Director /path/to/ComfyUI/custom_nodes/ComfyUI_MiniMaxH3_Director
+ln -s /path/to/long-form-video-director-agent/custom_nodes/ComfyUI_H3DirectorWorkbench /path/to/ComfyUI/custom_nodes/ComfyUI_H3DirectorWorkbench
+export H3_DIRECTOR_PROJECT_ROOT=/path/to/long-form-video-director-agent
 cp workflows/ui/H3D_END_TO_END_DIRECTOR_WORKBENCH.json /path/to/ComfyUI/user/default/workflows/
 ```
 

@@ -120,9 +120,9 @@ PERFORMANCE_ARCHITECTURE.md
 Link both custom-node packages into ComfyUI, set the project root, and copy the explanatory canvas into the user's workflow directory:
 
 ```bash
-ln -s /path/to/h3-director-comfyui/vendor/ComfyUI_MiniMaxH3_Director /path/to/ComfyUI/custom_nodes/ComfyUI_MiniMaxH3_Director
-ln -s /path/to/h3-director-comfyui/custom_nodes/ComfyUI_H3DirectorWorkbench /path/to/ComfyUI/custom_nodes/ComfyUI_H3DirectorWorkbench
-export H3_DIRECTOR_PROJECT_ROOT=/path/to/h3-director-comfyui
+ln -s /path/to/long-form-video-director-agent/vendor/ComfyUI_MiniMaxH3_Director /path/to/ComfyUI/custom_nodes/ComfyUI_MiniMaxH3_Director
+ln -s /path/to/long-form-video-director-agent/custom_nodes/ComfyUI_H3DirectorWorkbench /path/to/ComfyUI/custom_nodes/ComfyUI_H3DirectorWorkbench
+export H3_DIRECTOR_PROJECT_ROOT=/path/to/long-form-video-director-agent
 cp workflows/ui/H3D_END_TO_END_DIRECTOR_WORKBENCH.json /path/to/ComfyUI/user/default/workflows/
 ```
 
@@ -140,8 +140,8 @@ Restart ComfyUI, open `http://127.0.0.1:8188`, and load `H3D_END_TO_END_DIRECTOR
 Clone with the upstream custom node:
 
 ```bash
-git clone --recurse-submodules https://github.com/max0989x/h3-director-comfyui.git
-cd h3-director-comfyui
+git clone --recurse-submodules https://github.com/max0989x/long-form-video-director-agent.git
+cd long-form-video-director-agent
 python -m pip install -r requirements.txt
 ```
 

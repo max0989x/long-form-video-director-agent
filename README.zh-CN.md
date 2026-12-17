@@ -1,4 +1,4 @@
-# H3 Director for ComfyUI
+# 长视频导演 Agent
 
 [English](README.md)
 

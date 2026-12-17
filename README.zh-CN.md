@@ -6,6 +6,17 @@
 
 > 仓库包含工作流、编排代码、实验记录和小体积预览证据，不包含 MiniMax H3 模型权重。两个竖屏案例均已在 RTX 5090 实渲，并按真实视觉门禁结果记录。
 
+## 本项目新增的导演机制
+
+本项目基于 MiniMax H3 和 AIMixer 的 ComfyUI 节点，开发并验证了以下导演层机制。
+
+1. **剧本到分镜的编译。** 将剧本拆解成镜头约定，明确每个镜头的前置条件、结束状态和资产约束。
+2. **跨镜状态账本。** 在提交 GPU 任务前检查人物、场景和道具的状态交接，通过共享锚点保持跨镜一致性。
+3. **按镜头选择性返工。** 根据人物、动作、物理连续性、光照和叙事要求逐镜质检，保留已通过的镜头并针对被拒镜头重新生成。
+4. **可编辑导演台与精确成片。** 通过自有[编译器](tools/director_compiler_v5.py)和 [ComfyUI 工作台节点](custom_nodes/ComfyUI_H3DirectorWorkbench)编排上述步骤，按精确帧数生成剪辑决策表和成片。
+
+MiniMax H3 提供视频生成能力，AIMixer 节点提供上游模型接口。自有导演层的实现见[架构说明](DIRECTOR_ARCHITECTURE_V5.md)，实际结果及质量限制见下方实验案例。
+
 ## 当前进展
 
 | 里程碑 | 状态 | 规模 | 已验证效果 |
@@ -147,5 +158,7 @@ Windows通过SSH隧道访问远端ComfyUI：
 - 工作流编译通过不等于画面通过。
 
 ## 上游与许可
+
+自有代码、工作流和文档采用 [Apache-2.0](LICENSE)。授权范围和上游署名见 [NOTICE](NOTICE)。
 
 `vendor/ComfyUI_MiniMaxH3_Director` 指向 [AIMixer/ComfyUI_MiniMaxH3_Director](https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director)，上游采用 Apache-2.0。模型权重和模型许可相互独立，本仓库不分发权重；生产使用前请核对模型与输出条款。

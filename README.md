@@ -6,6 +6,17 @@ A reproducible director layer for building coherent one-minute narrative videos 
 
 > This repository contains workflows, orchestration code, experiment evidence, and small preview assets. It does **not** redistribute MiniMax H3 model weights. Both portrait cases have now been rendered on an RTX 5090 and are reported with their actual visual-gate outcomes.
 
+## What this project adds
+
+The project-authored director layer introduces four mechanisms on top of MiniMax H3 and the AIMixer ComfyUI node.
+
+1. **Script-to-shot compiler.** A script becomes explicit shot contracts with preconditions, end-state changes, and asset locks.
+2. **Continuity ledger.** A world-state check catches incompatible handoffs before GPU work. Shared character, location, and prop anchors carry identity across shots.
+3. **Selective rerender.** Shot-level review gates track identity, action, physical continuity, light, and story. An isolated rejected shot can be re-rendered while accepted shots remain available.
+4. **ComfyUI workbench and exact cuts.** The project's [compiler](tools/director_compiler_v5.py) and [workbench nodes](custom_nodes/ComfyUI_H3DirectorWorkbench) expose the workflow and produce an edit decision list with an exact frame count.
+
+MiniMax H3 supplies video generation. The AIMixer node supplies the upstream H3 interface. See the [director architecture](DIRECTOR_ARCHITECTURE_V5.md) and the recorded previews below for the scope and results of the director layer.
+
 ## What works today
 
 | Milestone | Status | Scale | Evidence-backed result |
@@ -208,6 +219,8 @@ ComfyUI then appears locally at `http://127.0.0.1:8188`. Keep the PowerShell win
 - A compiled workflow is never reported as a rendered or visually accepted film.
 
 ## Upstream and licensing
+
+Project-authored source code, workflows, and documentation are available under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for scope and upstream attribution.
 
 The custom node under `vendor/ComfyUI_MiniMaxH3_Director` points to [AIMixer/ComfyUI_MiniMaxH3_Director](https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director), licensed by its authors under Apache-2.0. Model weights and their licenses are separate and are not distributed here. Other files remain subject to their respective notices; verify model and output usage terms before production deployment.
 
